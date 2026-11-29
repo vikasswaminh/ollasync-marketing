@@ -160,4 +160,17 @@ for (const [, url] of llms.matchAll(/\]\((https:\/\/www\.ollasync\.com\/[^)]+)\)
 const security = readFileSync(join(root, '.well-known', 'security.txt'), 'utf8');
 assert.ok(security.includes('Contact: mailto:security@ollasync.com'), 'security.txt contact missing');
 assert.ok(Date.parse(security.match(/^Expires:\s*(.+)$/m)?.[1] || '') > Date.now(), 'security.txt has expired');
+
+// Brand rule (2026-11-25): no gradient colours anywhere on the static site — solid fills only.
+function* builtAssets(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) yield* builtAssets(path);
+    else if (/\.(html|css|svg)$/.test(entry.name)) yield path;
+  }
+}
+const gradient = /\b(?:repeating-)?(?:linear|radial|conic)-gradient\s*\(|<(?:linear|radial)Gradient\b/i;
+for (const file of builtAssets(root)) {
+  assert.ok(!gradient.test(readFileSync(file, 'utf8')), `${relative(root, file)}: uses a gradient — the site uses solid colours only`);
+}
 console.log(`SEO checks passed: ${pages} pages, ${breadcrumbs} breadcrumbs, ${listingPages.length} blog listing pages, ${listedArticles.size} unique articles, ${topicListings} topic listing pages, ${internalLinks} checked internal links, ${contextualArticleLinks} articles with contextual links, and discovery files.`);

@@ -9,7 +9,6 @@ const isActive = (g: typeof NAV[number]) => {
 };
 ---
 <a class="annbar" href={SITE.appUrl}>
-  <span class="annbar__shine" aria-hidden="true"></span>
   <span class="annbar__inner">
     <span class="annbar__item">AI Powered Multilingual Video Meeting</span>
     <span class="annbar__sep" aria-hidden="true">•</span>
@@ -70,12 +69,11 @@ const isActive = (g: typeof NAV[number]) => {
 </header>
 
 <style>
-  /* Full-bleed announcement bar: shining super dark black with lustrous light sweep */
+  /* Full-bleed announcement bar: solid near-black (no gradients on the site) */
   .annbar {
     position: relative;
     display: block;
-    background: #030305;
-    background: linear-gradient(90deg, #020203 0%, #08080c 25%, #0e0e14 50%, #08080c 75%, #020203 100%);
+    background: #08080c;
     color: #f1f3f7;
     text-align: center;
     padding: 10px 16px;
@@ -88,37 +86,12 @@ const isActive = (g: typeof NAV[number]) => {
     box-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 4px 16px rgba(0, 0, 0, .45);
   }
 
-  /* Animated metallic shine across the super dark black surface */
-  .annbar__shine {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 20%,
-      rgba(255, 255, 255, 0.04) 38%,
-      rgba(255, 255, 255, 0.22) 50%,
-      rgba(255, 255, 255, 0.04) 62%,
-      transparent 80%
-    );
-    background-size: 200% 100%;
-    animation: annbarShine 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes annbarShine {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
 
   .annbar:hover {
     color: #ffffff;
     background: #000000;
-    background: linear-gradient(90deg, #000 0%, #0c0d13 35%, #151620 50%, #0c0d13 65%, #000 100%);
   }
 
-  .annbar:hover .annbar__shine {
-    animation-duration: 3s;
-  }
 
   .annbar__inner {
     position: relative;
@@ -160,12 +133,6 @@ const isActive = (g: typeof NAV[number]) => {
     line-height: 1.4;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .annbar__shine {
-      animation: none;
-      background: none;
-    }
-  }
 
   @media (max-width: 768px) {
     .annbar {

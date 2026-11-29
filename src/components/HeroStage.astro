@@ -2,7 +2,7 @@
 // The hero visual, as real HTML/CSS on the design tokens (no PNG): one trainer tile speaking English with a live
 // caption, two honest panels under it (live captions, AI class notes — the product's real surfaces), and six learner
 // tiles each following in their own language. Faces reuse the existing assets; learners without a photo get an
-// initials avatar on the accent gradient. Every language shown is a SHIPPED translate target (src/data/languages.ts).
+// initials avatar on the solid accent blue. Every language shown is a SHIPPED translate target (src/data/languages.ts).
 // Pure CSS, no client JS; every message reads with animation disabled (prefers-reduced-motion at the bottom).
 import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
@@ -112,7 +112,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 
   /* learners */
   .learners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 12px; height: 100%; }
   .lr { display: grid; grid-template-rows: auto auto auto 1fr; padding: 8px 8px 10px; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: var(--sh-card); }
-  .lr__face { border-radius: var(--r-sm); overflow: hidden; background: var(--grad-accent); aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .lr__face { border-radius: var(--r-sm); overflow: hidden; background: var(--blue); aspect-ratio: 4 / 3; display: grid; place-items: center; }
   .lr__face :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .lr__ini { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: .04em; }
   .lr__lang { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink); }

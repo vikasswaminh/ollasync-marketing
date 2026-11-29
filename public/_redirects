@@ -42,3 +42,14 @@
 /features/messaging/    /security/    301
 /vs/teams    /vs/microsoft-teams/    301
 /vs/teams/    /vs/microsoft-teams/    301
+
+# Thin meeting-keyword stubs folded into the canonical feature pages (2026-11-25): one URL per search intent.
+# multilingual-video-conferencing goes to the homepage, which owns the multilingual video-meeting category.
+/features/real-time-voice-translation    /features/live-translation/    301
+/features/real-time-voice-translation/    /features/live-translation/    301
+/features/ai-meeting-notes    /features/ai/    301
+/features/ai-meeting-notes/    /features/ai/    301
+/features/ai-live-captions    /features/live-captions/    301
+/features/ai-live-captions/    /features/live-captions/    301
+/features/multilingual-video-conferencing    /    301
+/features/multilingual-video-conferencing/    /    301

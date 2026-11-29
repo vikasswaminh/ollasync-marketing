@@ -52,10 +52,7 @@
   --red-150:   rgba(218, 41, 28, .20);
   --tint-blue: #eff6ff;   /* the blog soft-blue panel */
 
-  /* ---- gradients ---- */
-  --grad-accent: linear-gradient(150deg, #1f4fd8, #163fae);
-  --grad-text:   linear-gradient(105deg, #1f4fd8 0%, #1f4fd8 55%, #da291c 100%);
-  --grad-teal:   linear-gradient(150deg, #0f8a5f, #0c6f4c);
+  /* No gradients anywhere on the site (2026-11-25): every fill is a single solid colour. */
 
   /* ---- type ---- */
   --font-sans: Lato, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -146,10 +143,7 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
 .h3 { font-size: clamp(20px, 2.2vw, 25px); letter-spacing: -.02em; font-weight: 700; }
 .lead { font-size: clamp(16.5px, 1.7vw, 19px); line-height: 1.6; color: var(--muted); }
 .muted { color: var(--muted); }
-.gradient-text {
-  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.gradient-text--teal { background: var(--grad-teal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.accent-text { color: var(--blue); }
 .mono { font-family: var(--font-mono); }
 .prose p { color: var(--ink-2); }
 .prose p + p { margin-top: 1.05em; }
@@ -219,14 +213,14 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
 
 /* ---------- panels / feature split ---------- */
 .panel {
-  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  background: var(--panel);
   border: 1px solid var(--line-2); border-radius: var(--r-xl);
   box-shadow: var(--sh-float);
 }
 /* The in-call mock keeps a dark chrome on purpose — a video UI reads as a video UI,
    and it anchors the white page. It opts out of the light .panel it shares. */
 .callmock__frame.panel {
-  background: linear-gradient(180deg, #23252c, #16181d);
+  background: #1c1e24;
   border-color: rgba(31, 27, 77, .22);
 }
 
@@ -278,14 +272,13 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
 
 /* ---------- aurora background ---------- */
 /* Background: pure white ground with subtle neutral square grid — 40px cells,
-   crisp and continuous like networkershome.com architectural styling. */
+   crisp and continuous like networkershome.com architectural styling. Drawn as an SVG tile, not
+   CSS gradients (no gradients on the site); the stroke matches --grid-line (black at 4.5%). */
 .aurora { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; background: var(--bg); }
 .aurora .blob, .aurora .fade { display: none; }
 .aurora .grid-mask {
   position: absolute; inset: 0;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 .5H40M.5 0V40' fill='none' stroke='%23000' stroke-opacity='.045'/%3E%3C/svg%3E");
   background-size: var(--grid-cell) var(--grid-cell);
 }
 
@@ -303,7 +296,7 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- marquee ---------- */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee { overflow: hidden; }
 .marquee__track { display: flex; gap: 42px; width: max-content; animation: marq 32s linear infinite; }
 .marquee__track span { color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 42px; white-space: nowrap; }
 

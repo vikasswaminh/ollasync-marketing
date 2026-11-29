@@ -12,7 +12,7 @@ export const topics = {
       { slug: 'how-to-run-a-multilingual-town-hall-meeting', reason: 'Make Q&A work across languages' },
       { slug: 'is-there-a-meeting-platform-that-translates-audio-in-real-time', reason: 'Understand live translated audio' },
     ],
-    product: { href: '/features/real-time-voice-translation/', label: 'Explore real-time voice translation' },
+    product: { href: '/features/live-translation/', label: 'Explore real-time voice translation' },
   },
   'global-training': {
     title: 'Global training',

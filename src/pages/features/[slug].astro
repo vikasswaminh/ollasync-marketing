@@ -6,6 +6,7 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
+import TranslationPricing from '../../components/TranslationPricing.astro';
 import { FEATURES } from '../../data/features';
 import { USE_CASES } from '../../data/useCases';
 import { SITE } from '../../consts';
@@ -52,7 +53,7 @@ const schema = {
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow-label">How it works</span>
-          <h2 class="h2" style="margin-top:12px">Three steps, no setup per learner</h2>
+          <h2 class="h2" style="margin-top:12px">Three steps, no setup per participant</h2>
         </div>
         <ol class="steps" data-reveal>
           {f.steps.map((st, i) => (
@@ -107,6 +108,21 @@ const schema = {
     </section>
   ))}
 
+  {/* The live-translation page carries the sourced Zoom / Teams / Meet / Webex comparison (data/vs.ts), since
+      that is where "real-time meeting translation" searches land; /vs/ keeps the full brand comparisons. */}
+  {f.slug === 'live-translation' && (
+    <section class="section" style="padding-top:34px">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow-label">Compared</span>
+          <h2 class="h2" style="margin-top:12px">Live translation in Zoom, Teams, Google Meet and Webex</h2>
+          <p class="lead" style="margin-top:12px;max-width:62ch">Where the big meeting suites offer translation, which plan or add-on it needs, and what it costs per user. <a href="/vs/">See the full comparisons →</a></p>
+        </div>
+        <div data-reveal><TranslationPricing /></div>
+      </div>
+    </section>
+  )}
+
   <!-- SECURITY NOTE -->
   <section class="section" style="padding-top:34px">
     <div class="container">
@@ -155,7 +171,7 @@ const schema = {
   .step { position: relative; padding-top: 22px; }
   .step__n {
     position: absolute; top: -14px; left: 18px; width: 30px; height: 30px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--grad-accent); color: #fff; font-weight: 900; font-size: 13px; box-shadow: var(--sh-btn);
+    display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 900; font-size: 13px; box-shadow: var(--sh-btn);
   }
   .deep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
   .deep__list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }

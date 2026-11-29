@@ -22,7 +22,7 @@ const { eyebrow, eyebrowIcon, title, titleAccent, lead, crumbs, align = 'left' }
       </span>
     )}
     <h1 class="display" data-reveal style="margin-top:18px;font-size:clamp(34px,5vw,52px)">
-      {title}{titleAccent && <> <span class="gradient-text">{titleAccent}</span></>}
+      {title}{titleAccent && <> <span class="accent-text">{titleAccent}</span></>}
     </h1>
     {lead && <p class="lead" data-reveal style={`margin-top:20px;max-width:60ch${align === 'center' ? ';margin-inline:auto' : ''}`}>{lead}</p>}
     <slot />

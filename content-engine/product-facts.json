@@ -103,8 +103,8 @@
     },
     {
       "id": "F21",
-      "text": "Video classes: HD video with screen sharing, a whiteboard, breakout rooms, background blur and full host controls.",
-      "source": "src/data/features.ts video-meetings"
+      "text": "Video meetings: HD video up to 4K, with screen sharing, a whiteboard, breakout rooms, background blur and full host controls.",
+      "source": "src/data/features.ts video-meetings; 4K confirmed by the product owner 2026-11-11"
     },
     {
       "id": "F22",

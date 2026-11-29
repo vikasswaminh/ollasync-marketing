@@ -2,14 +2,13 @@
 // The floating "encrypted call" visual — 4 participant tiles with real faces.
 import Icon from './Icon.astro';
 const tiles = [
-  { img: '/hero-face-jane.png', name: 'Jane D.', bg: 'linear-gradient(140deg,#3b2f66,var(--blue-dark))', alt: 'Jane on an end-to-end encrypted OllaSync video call in 4K' },
-  { img: '/hero-face-bob.png', name: 'Bob S.', bg: 'linear-gradient(140deg,#25405e,#3d6b8f)', alt: 'Bob on an end-to-end encrypted OllaSync video call in 4K' },
-  { img: '/hero-face-aisha.png', name: 'Aïsha K.', bg: 'linear-gradient(140deg,#2f5a4c,var(--teal-dim))', alt: 'Aïsha on an end-to-end encrypted OllaSync video call in 4K' },
-  { img: '/hero-face-you.png', name: 'You', bg: 'linear-gradient(140deg,var(--muted-2),var(--muted))', alt: 'You on an end-to-end encrypted OllaSync video call in 4K', me: true },
+  { img: '/hero-face-jane.png', name: 'Jane D.', bg: '#3b2f66', alt: 'Jane on an end-to-end encrypted OllaSync video call in 4K' },
+  { img: '/hero-face-bob.png', name: 'Bob S.', bg: '#25405e', alt: 'Bob on an end-to-end encrypted OllaSync video call in 4K' },
+  { img: '/hero-face-aisha.png', name: 'Aïsha K.', bg: '#2f5a4c', alt: 'Aïsha on an end-to-end encrypted OllaSync video call in 4K' },
+  { img: '/hero-face-you.png', name: 'You', bg: 'var(--muted)', alt: 'You on an end-to-end encrypted OllaSync video call in 4K', me: true },
 ];
 ---
 <div class="callmock">
-  <div class="callmock__glow" aria-hidden="true"></div>
   <div class="callmock__float">
     <div class="panel callmock__frame">
       <div class="callmock__bar">
@@ -37,7 +36,6 @@ const tiles = [
 
 <style>
   .callmock { position: relative; }
-  .callmock__glow { position: absolute; inset: -14% -8%; background: radial-gradient(circle at 60% 40%, var(--violet-150), transparent 62%); filter: blur(30px); z-index: -1; animation: pulseGlow 6s ease-in-out infinite; }
   .callmock__float { animation: floaty 8s ease-in-out infinite; }
   .callmock__frame { overflow: hidden; }
   .callmock__bar { display: flex; align-items: center; gap: 10px; padding: 13px 17px; border-bottom: 1px solid var(--line); }
