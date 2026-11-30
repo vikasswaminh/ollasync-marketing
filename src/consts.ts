@@ -11,7 +11,9 @@ export const SITE = {
   tagline: 'Meet beyond language.',
   description:
     `Browser-based video meetings with live translation in ${LANG_COUNT} languages, captions, screen sharing, recordings and AI meeting notes.`,
-  ogImage: '/og-meeting.png',
+  ogImage: '/og-meeting.png', // fallback blog cover
+  // Link-preview image for every page (WhatsApp, LinkedIn, X, Slack…). Portrait 4:5, kept small for WhatsApp.
+  shareImage: { src: '/og-ollasync-social.jpg?v=1', width: 1080, height: 1350, alt: 'OllaSync: multilingual video meetings with translated captions, voice translation, AI meeting notes and local recording' },
   email: 'hello@ollasync.com',
   salesEmail: 'sales@ollasync.com',
 };

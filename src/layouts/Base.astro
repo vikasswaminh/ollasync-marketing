@@ -32,7 +32,8 @@ const {
 let _canonPath = Astro.url.pathname;
 if (!_canonPath.endsWith('/')) _canonPath += '/';
 const canonicalURL = canonical || new URL(_canonPath, SITE.url).href;
-const ogImageURL = new URL(ogImage, SITE.url).href;
+// One share image for the whole site (product owner 2026-11-30); ogImage still feeds page content such as blog covers.
+const ogImageURL = new URL(SITE.shareImage.src, SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
 
 const orgSchema = {
@@ -77,14 +78,18 @@ const schemas = [orgSchema, siteSchema, ...extra];
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageURL} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:secure_url" content={ogImageURL} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content={String(SITE.shareImage.width)} />
+  <meta property="og:image:height" content={String(SITE.shareImage.height)} />
+  <meta property="og:image:alt" content={SITE.shareImage.alt} />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageURL} />
+  <meta name="twitter:image:alt" content={SITE.shareImage.alt} />
 
   {/* Hosted icon FILES, not a data: URI: Google's SERP favicon fetcher (and bookmark/apple-touch
       consumers) only read a fetchable file — the inline data: ring meant search results kept showing
