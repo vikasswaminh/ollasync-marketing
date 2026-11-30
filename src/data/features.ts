@@ -62,7 +62,7 @@ export const FEATURES: Feature[] = [
         bullets: ['Participants switch language mid-meeting without interrupting the speaker', 'One meeting, one delivery, every region follows', 'Captions to read, spoken audio on top for listening — each person decides'] },
       { eyebrow: 'Honest about the edges', title: 'Machine translation of live speech — great for meetings, not certified interpretation.',
         body: 'Translation follows a beat behind the speaker. Recognition quality follows microphone quality: a headset in a quiet room translates far better than a laptop mic in a café. For legal or medical settings where a certified interpreter is required, use one — we say that plainly rather than let you discover it in the wrong meeting.',
-        bullets: [`Up to ${LANGS_PER_SESSION} distinct languages per meeting`, 'End-to-end encrypted meetings have no server-readable audio, so translation is not available in them', 'Translated voice: 2 hours a month on Free, 20 on Pro, unlimited on Business — see pricing'] },
+        bullets: [`Up to ${LANGS_PER_SESSION} distinct languages per meeting`, 'End-to-end encrypted meetings have no server-readable audio, so translation is not available in them', 'Translated voice: 4 hours a month on Free, 20 on Pro, unlimited on Business — see pricing'] },
     ],
     related: ['live-captions', 'video-meetings', 'ai', '/languages'],
     securityNote: 'Translation runs on the meeting’s live audio on our hosted service and is not stored as audio; captions are delivered live to the participants who asked for them. An end-to-end encrypted meeting has no server-readable audio, so translation is not available inside it — hosts choose per meeting.',
@@ -179,7 +179,7 @@ export const FEATURES: Feature[] = [
       { q: 'Do participants need to install anything?', a: 'No. Meetings run in any modern browser with no download. Invited guests can join from a link without an account, gated by your waiting room.' },
       { q: 'Do I need a 4K camera?', a: 'To send 4K you need a camera that captures it and a connection that can carry it. Video adapts down automatically when either is missing, and a low-data mode is there for weak networks.' },
       { q: 'Are meetings end-to-end encrypted?', a: 'Meeting media is always encrypted in transit. End-to-end encryption is optional per meeting and covers video, chat and screen share; an end-to-end encrypted meeting cannot be recorded, transcribed or translated. See the security page for each layer.' },
-      { q: 'How many people can join?', a: 'Up to 100 people on Pro and Business, and 20 on Free. See the pricing page for each plan’s limits.' },
+      { q: 'How many people can join?', a: 'Up to 100 people on Pro and Business, and 50 on Free. See the pricing page for each plan’s limits.' },
     ],
   },
   {

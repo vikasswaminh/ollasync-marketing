@@ -2,6 +2,7 @@
 import { NAV, SITE } from '../consts';
 import Icon from './Icon.astro';
 import BrandMark from './BrandMark.astro';
+import { LANG_COUNT } from '../data/languages';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (g: typeof NAV[number]) => {
   if (g.href) return path === g.href || path.startsWith(g.href + '/');
@@ -10,17 +11,7 @@ const isActive = (g: typeof NAV[number]) => {
 ---
 <a class="annbar" href={SITE.appUrl}>
   <span class="annbar__inner">
-    <span class="annbar__item">AI Powered Multilingual Video Meeting</span>
-    <span class="annbar__sep" aria-hidden="true">•</span>
-    <span class="annbar__item">AI Notes</span>
-    <span class="annbar__sep" aria-hidden="true">•</span>
-    <span class="annbar__item">AI Attendance</span>
-    <span class="annbar__sep" aria-hidden="true">•</span>
-    <span class="annbar__item">AI Live Captions</span>
-    <span class="annbar__sep" aria-hidden="true">•</span>
-    <span class="annbar__item annbar__item--badge"><span class="badge-tag">Coming Soon</span> 8K Recording &amp; AI Editor</span>
-    <span class="annbar__sep" aria-hidden="true">•</span>
-    <span class="annbar__item">AI Webinars</span>
+    <span class="annbar__item">Live translated voice in {LANG_COUNT} languages — free for up to 50 people →</span>
   </span>
 </a>
 
@@ -110,40 +101,13 @@ const isActive = (g: typeof NAV[number]) => {
     align-items: center;
     gap: 6px;
     color: #f1f3f7;
-    white-space: nowrap;
+    text-align: center;
   }
-
-  .annbar__sep {
-    color: rgba(255, 255, 255, 0.35);
-    font-size: 11px;
-    user-select: none;
-  }
-
-  .badge-tag {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    background: rgba(255, 255, 255, .15);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, .25);
-    line-height: 1.4;
-  }
-
 
   @media (max-width: 768px) {
     .annbar {
       font-size: 11.5px;
       padding: 8px 12px;
-    }
-    .annbar__inner {
-      gap: 6px 10px;
-    }
-    .annbar__sep {
-      display: none;
     }
   }
 

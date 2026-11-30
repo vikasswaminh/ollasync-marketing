@@ -5,53 +5,72 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { SITE } from '../consts';
+import { LANG_COUNT } from '../data/languages';
 
 const title = 'Video Meeting Pricing — Live Translation, Per Seat';
 const description =
-  'Per-seat pricing for browser meetings with live translation, recordings and AI notes. Free to start, then Pro $5 and Business $19 per seat a month.';
+  'Per-seat pricing for browser meetings with live translation, recordings and AI notes. Free for 50 people; Pro from $3.50 and Business from $13 per seat a month billed annually.';
 
+// Prices set by the product owner 2026-11-30: annual billing is ~30% off monthly (Business rounded to $13).
+// Only what differs between plans is listed per tier; everything shared goes in the "every plan includes" row.
 const tiers = [
   {
-    name: 'Free', price: '$0', unit: 'free forever', tag: '',
-    blurb: 'For tutors getting started — free, no credit card.',
-    cta: { label: 'Start free', href: SITE.appUrl }, primary: false,
-    features: ['1 meeting at a time, up to 30 min', 'Up to 20 people', 'Captions & translated captions', 'Local recording & AI notes', '2 h translated voice a month'],
+    name: 'Free', tag: '',
+    monthly: { price: '$0', unit: 'free forever' },
+    annual: { price: '$0', unit: 'free forever' },
+    blurb: 'Try it in your next meeting.',
+    features: ['30-minute meetings', 'Up to 50 people', '4 h translated voice a month'],
   },
   {
-    name: 'Pro', price: '$5', unit: '/ seat · mo', tag: 'Most popular',
-    blurb: 'For trainers and academies teaching at scale.',
-    cta: { label: 'Start free', href: SITE.appUrl }, primary: true,
-    features: ['Everything in Free', '1 meeting at a time, up to 8 h', 'Up to 100 people', 'Cloud recording & AI notes', '20 h translated voice a month'],
+    name: 'Pro', tag: 'Most popular',
+    monthly: { price: '$5', unit: '/ seat · mo' },
+    annual: { price: '$3.50', unit: '/ seat · mo', was: '$5', note: '$42 billed yearly · save $18 a year' },
+    blurb: 'For people who meet every day.',
+    features: ['8-hour meetings', 'Up to 100 people', '20 h translated voice a month', 'Cloud recording'],
   },
   {
-    name: 'Business', price: '$19', unit: '/ seat · mo', tag: '',
-    blurb: 'For teams that need a seat for every host, with SSO.',
-    cta: { label: 'Contact us', href: `mailto:${SITE.salesEmail}` }, primary: false,
-    features: ['Everything in Pro', '1 meeting per seat, up to 8 h', 'Up to 100 people', 'Unlimited translated voice', 'Seats for your team', 'SSO (OIDC)'],
+    name: 'Business', tag: '',
+    monthly: { price: '$19', unit: '/ seat · mo' },
+    annual: { price: '$13', unit: '/ seat · mo', was: '$19', note: '$156 billed yearly · save $72 a year' },
+    blurb: 'For teams that need control.',
+    features: ['8-hour meetings', 'Up to 100 people', 'Unlimited translated voice', 'SSO (OIDC) and team admin'],
+    sales: true,
   },
+];
+
+const included = [
+  `Translated captions in ${LANG_COUNT} languages`,
+  'Video up to 4K in the browser',
+  'Screen sharing & whiteboard',
+  'Local recording',
+  'AI notes after the meeting',
 ];
 
 const faq = [
-  { q: 'Is there a free trial?', a: 'The Free plan is not a trial — it stays free, with no credit card. Upgrade to Pro or Business when you need more, and try everything before you commit.' },
+  { q: 'Is there a free trial?', a: 'Every plan starts free. The Free plan stays free with no time limit; Pro and Business can be started free too, and you choose monthly or annual billing when you upgrade.' },
+  { q: 'How much does annual billing save?', a: 'About 30%. Pro is $3.50 per seat a month billed annually ($42 a year) instead of $5, and Business is $13 per seat a month ($156 a year) instead of $19.' },
+  { q: 'Do guests need a seat?', a: 'No. Seats are for the people who host meetings. Participants and guests join from a link in the browser at no cost.' },
+  { q: 'Are AI notes included?', a: 'Yes — AI transcripts, notes and action items are included on every plan. They are produced after the meeting from the recording; end-to-end-encrypted meetings are excluded by design.' },
   { q: 'Do you offer a dedicated deployment?', a: 'Yes — enterprises can run on dedicated / single-tenant cloud infrastructure with a DPA and a custom SLA. Tell us your scale and we’ll size it with you.' },
-  { q: 'Are AI notes included?', a: 'Yes — AI transcripts, notes and action items are included on every plan. They run on the meetings you record; end-to-end-encrypted meetings are excluded by design.' },
-  { q: 'Where is our data hosted?', a: 'On our hosted service, in private storage with access control and a DPA. Dedicated single-tenant deployments are available for enterprises.' },
 ];
 
+const offer = (name: string, price: string, period: string) => ({
+  '@type': 'Offer', name, price, priceCurrency: 'USD', availability: 'https://schema.org/InStock',
+  ...(period && { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitText: period } }),
+});
 const offerSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'OllaSync',
-  description: description,
+  description,
   brand: { '@type': 'Brand', name: 'OllaSync' },
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    lowPrice: '0',
-    highPrice: '19',
-    offerCount: '3',
-    availability: 'https://schema.org/InStock',
-  },
+  offers: [
+    offer('Free', '0', ''),
+    offer('Pro — monthly', '5', 'per seat per month'),
+    offer('Pro — annual', '42', 'per seat per year'),
+    offer('Business — monthly', '19', 'per seat per month'),
+    offer('Business — annual', '156', 'per seat per year'),
+  ],
 };
 ---
 <Base title={title} description={description} schema={offerSchema}>
@@ -61,26 +80,46 @@ const offerSchema = {
     crumbs={[{ label: 'Pricing' }]}
     title="Simple pricing that"
     titleAccent="starts at free"
-    lead="Free to start, no credit card. Pro is $5 and Business $19, per seat per month."
+    lead="Every plan starts free. Pay yearly and save 30%."
     align="center"
   />
   <section class="section" style="padding-top:24px">
-    <div class="container">
+    <div class="container pricing" data-billing="annual">
+      <div class="billing" role="group" aria-label="Billing period" data-reveal>
+        <button type="button" class="billing__opt" data-set="monthly" aria-pressed="false">Monthly</button>
+        <button type="button" class="billing__opt" data-set="annual" aria-pressed="true">Annual <span class="billing__save">Save 30%</span></button>
+      </div>
       <div class="tiers" data-reveal>
         {tiers.map((t) => (
-          <div class={`tier ${t.primary ? 'tier--pop' : ''}`}>
+          <div class={`tier ${t.tag ? 'tier--pop' : ''}`}>
             {t.tag && <span class="tier__tag mono">{t.tag}</span>}
             <h2 class="h3">{t.name}</h2>
-            <div class="tier__price"><span class="tier__amount">{t.price}</span>{t.unit && <span class="tier__unit">{t.unit}</span>}</div>
-            <p class="muted" style="font-size:14px;min-height:40px">{t.blurb}</p>
-            <a href={t.cta.href} class={`btn ${t.primary ? 'btn-primary' : 'btn-ghost'}`} style="width:100%;margin-block:6px 20px">{t.cta.label}</a>
+            {(['monthly', 'annual'] as const).map((period) => {
+              const p = t[period];
+              return (
+                <div class={`tier__cost tier__cost--${period}`}>
+                  <div class="tier__price">
+                    {'was' in p && <s class="tier__was">{p.was}</s>}
+                    <span class="tier__amount">{p.price}</span><span class="tier__unit">{p.unit}</span>
+                  </div>
+                  <p class="tier__note">{'note' in p ? p.note : period === 'monthly' && t.name !== 'Free' ? 'Billed monthly' : ' '}</p>
+                </div>
+              );
+            })}
+            <p class="muted" style="font-size:14px">{t.blurb}</p>
+            <a href={SITE.appUrl} class={`btn ${t.tag ? 'btn-primary' : 'btn-ghost'}`} style="width:100%;margin-block:14px 4px">Start free</a>
+            <p class="tier__sales">{t.sales ? <a href={`mailto:${SITE.salesEmail}`}>or talk to sales →</a> : ' '}</p>
             <ul class="check-list">
               {t.features.map((f) => <li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{f}</li>)}
             </ul>
           </div>
         ))}
       </div>
-      <p class="center muted" style="margin-top:26px;font-size:14px">Every plan includes end-to-end encryption. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Prices exclude tax.</p>
+      <div class="included" data-reveal>
+        <span class="eyebrow-label">Every plan includes</span>
+        <ul>{included.map((i) => <li><Icon name="check-circle" size={16} stroke="var(--teal)" /> {i}</li>)}</ul>
+      </div>
+      <p class="center muted" style="margin-top:22px;font-size:14px">Guests join free from a link. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Prices in USD, excluding tax.</p>
       <p class="center muted" style="margin-top:8px;font-size:14px"><a href="/vs/#translation-pricing">Compare what Zoom, Teams, Meet and Webex charge for translation →</a></p>
     </div>
   </section>
@@ -88,14 +127,41 @@ const offerSchema = {
   <Cta />
 </Base>
 
+<script>
+  // Monthly / annual toggle. Both prices are in the HTML; this only flips which one shows.
+  const root = document.querySelector<HTMLElement>('.pricing');
+  root?.querySelectorAll<HTMLButtonElement>('.billing__opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.dataset.billing = btn.dataset.set;
+      root.querySelectorAll('.billing__opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+</script>
+
 <style>
+  .billing { display: flex; width: max-content; margin: 0 auto 34px; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 100px; background: var(--panel); }
+  .billing__opt { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 18px; border: 0; border-radius: 100px; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .billing__opt[aria-pressed='true'] { background: var(--blue); color: #fff; }
+  .billing__save { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 100px; background: var(--teal-050); color: var(--teal); }
+  .billing__opt[aria-pressed='true'] .billing__save { background: #fff; color: var(--blue-dark); }
+
+  .pricing[data-billing='annual'] .tier__cost--monthly,
+  .pricing[data-billing='monthly'] .tier__cost--annual { display: none; }
+
   .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
   .tier { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; background: var(--panel); position: relative; }
   .tier--pop { border-color: var(--violet-300); background: var(--tint-blue); box-shadow: 0 24px 60px -34px var(--violet-300); }
   .tier__tag { position: absolute; top: -11px; left: 28px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--blue); padding: 4px 11px; border-radius: 100px; }
-  .tier__price { margin: 12px 0 8px; display: flex; align-items: baseline; gap: 6px; }
+  .tier__price { margin: 12px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+  .tier__was { color: var(--muted); font-size: 18px; }
   .tier__amount { font-size: 38px; font-weight: 660; letter-spacing: -.03em; }
   .tier__unit { color: var(--muted); font-size: 14px; }
+  .tier__note { font-size: 13px; color: var(--teal); font-weight: 600; min-height: 20px; margin-bottom: 8px; }
+  .tier__sales { font-size: 13px; text-align: center; min-height: 20px; margin-bottom: 14px; }
   .tier .check-list li { font-size: 14px; }
+
+  .included { margin-top: 26px; padding: 22px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); text-align: center; }
+  .included ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+  .included li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
   @media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } }
 </style>

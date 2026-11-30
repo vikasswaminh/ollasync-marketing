@@ -199,7 +199,7 @@ export const TRANSLATION_PRICING: TranslationPriceRow[] = [
   {
     name: 'OllaSync',
     captions: 'Included on every plan',
-    voice: `Included: 2 h a month on Free, 20 h on Pro, unlimited on Business`,
+    voice: `Included: 4 h a month on Free, 20 h on Pro, unlimited on Business`,
     price: 'Free, or from $5',
     priceNote: 'Per host seat. Guests and learners join free and hear the translation.',
     sources: [{ label: 'OllaSync pricing', url: '/pricing/' }],

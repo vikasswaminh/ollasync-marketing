@@ -98,8 +98,8 @@
     },
     {
       "id": "F20",
-      "text": "Meetings hold up to 100 people on Pro and Business (20 on Free). Webinars and large broadcast events are not offered.",
-      "source": "src/pages/pricing.astro tiers"
+      "text": "Meetings hold up to 100 people on Pro and Business (50 on Free). Webinars and large broadcast events are not offered.",
+      "source": "src/pages/pricing.astro tiers; Free raised to 50 people by the product owner 2026-11-30"
     },
     {
       "id": "F21",
@@ -108,8 +108,8 @@
     },
     {
       "id": "F22",
-      "text": "Pricing is per seat: Free ($0; 30-minute meetings, 20 people), Pro ($5 per seat a month), Business ($19 per seat a month). Learners and guests need no seat. Translated voice: 2 h a month on Free, 20 h on Pro, unlimited on Business.",
-      "source": "src/pages/pricing.astro tiers"
+      "text": "Pricing per seat a month: Free $0 (30-minute meetings, 50 people), Pro $5, Business $19; billed annually (30% off) Pro $3.50 ($42/yr), Business $13 ($156/yr). Every plan starts free; guests need no seat. Translated voice a month: 4 h Free, 20 h Pro, unlimited Business.",
+      "source": "src/pages/pricing.astro tiers; Free limits, annual prices and Business self-serve set by the product owner 2026-11-30"
     },
     {
       "id": "F23",

@@ -20,62 +20,25 @@ export type NavItem = { label: string; href: string; desc?: string };
 export type NavGroup = { label: string; href?: string; items?: NavItem[] };
 
 export const NAV: NavGroup[] = [
-  // Mockup shape (2026-09-06): Product ▾ / Use cases ▾ / Pricing / Resources ▾ — every dropdown item is a REAL page
-  // (Nav.astro renders `items` as a dropdown; the group's top link goes to the first item).
-  {
-    label: 'Product',
-    items: [
-      { label: 'Meeting capabilities', href: '/features' },
-      { label: 'Meetings for training', href: '/virtual-classroom-software', desc: 'Teach live with meeting tools and translation' },
-      { label: 'Live translation', href: '/features/live-translation', desc: `${LANG_COUNT} languages, captions or spoken audio` },
-      { label: 'Live captions', href: '/features/live-captions' },
-      { label: 'Local recording', href: '/features/local-recording', desc: 'On your device, in your language' },
-      { label: 'Video meetings', href: '/features/video-meetings' },
-      { label: 'AI meeting notes', href: '/features/ai' },
-      { label: 'Meeting recordings', href: '/features/recordings' },
-      { label: 'Windows app', href: '/download', desc: 'Download, release notes and checksums' },
-    ],
-  },
-  {
-    label: 'Use cases',
-    items: [
-      { label: 'All use cases', href: '/use-cases' },
-      { label: 'Tutors', href: '/use-cases/tutors' },
-      { label: 'Professional trainers', href: '/use-cases/trainers' },
-      { label: 'Academies & bootcamps', href: '/use-cases/academies' },
-      { label: 'Employee onboarding', href: '/use-cases/onboarding' },
-      { label: 'Healthcare', href: '/use-cases/healthcare' },
-      { label: 'Legal', href: '/use-cases/legal' },
-      { label: 'Finance', href: '/use-cases/finance' },
-      { label: 'Public sector', href: '/use-cases/government' },
-    ],
-  },
+  // Minimal core menu (2026-11-30): four flat links, no dropdowns. Nav.astro still renders `items` as a dropdown
+  // if a group ever needs one again.
+  { label: 'Features', href: '/features' },
   { label: 'Pricing', href: '/pricing' },
-  {
-    label: 'Compare',
-    items: [
-      { label: 'vs Zoom', href: '/alternatives/zoom' },
-      { label: 'vs Microsoft Teams', href: '/alternatives/microsoft-teams' },
-      { label: 'vs Google Meet', href: '/alternatives/google-meet' },
-      { label: 'vs Webex', href: '/alternatives/webex' },
-    ],
-  },
+  { label: 'Compare', href: '/vs' },
+  { label: 'Download', href: '/download' },
 ];
 
 export const FOOTER: { title: string; links: NavItem[] }[] = [
+  // Minimal core footer (2026-11-30). The Industries & Roles column was dropped with it: those pages stay live and
+  // are reached from /use-cases and the sitemap.
   {
     title: 'Product',
     links: [
-      { label: 'Meetings for training', href: '/virtual-classroom-software' },
       { label: 'Live translation', href: '/features/live-translation' },
       { label: 'Live captions', href: '/features/live-captions' },
-      { label: 'Local recording', href: '/features/local-recording' },
-      { label: 'Languages', href: '/languages' },
-      { label: 'For trainers', href: '/use-cases/trainers' },
-      { label: 'AI notes & transcripts', href: '/features/ai' },
       { label: 'Video meetings', href: '/features/video-meetings' },
-      { label: 'Meeting recordings', href: '/features/recordings' },
-      { label: 'All features', href: '/features' },
+      { label: 'AI meeting notes', href: '/features/ai' },
+      { label: 'Recordings', href: '/features/recordings' },
       { label: 'Windows app', href: '/download' },
       { label: 'Pricing', href: '/pricing' },
     ],
@@ -90,33 +53,13 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    // Industries column restored for internal-link equity (the phase-1 sweep dropped it and the four
-    // live use-case pages were left with almost no internal links). Labels match what the pages say.
-    title: 'Industries & Roles',
+    title: 'Company',
     links: [
-      { label: 'Healthcare Compliance', href: '/industries/healthcare-compliance-training' },
-      { label: 'Franchise Training', href: '/industries/franchise-training-software' },
-      { label: 'Manufacturing Safety', href: '/industries/manufacturing-safety-training' },
-      { label: 'Tech Startup Onboarding', href: '/industries/tech-startup-onboarding' },
-      { label: 'Non-Profit Training', href: '/industries/non-profit-volunteer-training' },
-      { label: 'L&D Professionals', href: '/roles/learning-and-development' },
-      { label: 'HR Global Onboarding', href: '/roles/hr-global-onboarding' },
-      { label: 'Customer Success', href: '/roles/customer-success-meetings' },
-      { label: 'Sales Enablement', href: '/roles/sales-enablement-coaching' },
-      { label: 'All use cases', href: '/use-cases' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'Meeting links in your LMS', href: '/integrations/lms-video-translation' },
-      { label: 'Attendance Tracking', href: '/integrations/automated-attendance-tracking' },
-      { label: 'Security', href: '/security' },
-      { label: 'Developers', href: '/developers' },
-      { label: 'Compliance', href: '/compliance' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Docs', href: '/docs' },
       { label: 'About', href: '/about' },
+      { label: 'Use cases', href: '/use-cases' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Security', href: '/security' },
+      { label: 'Docs', href: '/docs' },
       { label: 'Contact', href: '/contact' },
     ],
   },
