@@ -90,9 +90,11 @@ const schemas = [orgSchema, siteSchema, ...extra];
       consumers) only read a fetchable file — the inline data: ring meant search results kept showing
       the retired mark while /favicon.ico 404'd. Same paths as BrandMark.astro; the .ico and
       apple-touch PNG are rendered from favicon.svg by scripts/build-brand-icons.mjs. */}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  {/* ?v= busts the week-long edge/browser cache when the mark changes — bump it with every logo change
+      (v=2: red mark → dark blue, 2026-11-30). */}
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
   {schemas.map((s) => (
     <script type="application/ld+json" set:html={JSON.stringify(s)} />
