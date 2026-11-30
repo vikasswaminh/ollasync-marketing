@@ -61,7 +61,7 @@ When organizations rely on monolingual video infrastructure, they incur three co
 ┌───────────────────────────────┐           ┌───────────────────────────────┐
 │ Host speaks English           │           │ Host speaks English           │
 │                               │           │                               │
-│ ❌ Non-native cognitive drain │    VS     │ ✅ 19-Language Native Pipeline│
+│ ❌ Non-native cognitive drain │    VS     │ ✅ 19-Language Live Translation│
 │ ❌ $1,500/hr human RSI costs  │           │ ✅ Live translated voice/subs │
 │ ❌ 40% attendee churn         │           │ ✅ From $5 per seat a month   │
 │ ❌ 3rd-party bot latency lag  │           │ ✅ Zero external add-ons      │
@@ -154,8 +154,7 @@ Teams routes audio through Microsoft Azure Speech Services.
 * **The Failure Mode:** Administrative lock-in, rigid compliance configurations, and high baseline costs per user before you host a single event.
 
 #### 3. Native Integrated Architecture (OllaSync)
-OllaSync consolidates the ingestion, ASR, NMT, and video delivery layers into a unified pipeline.
-* **The Architecture:** Translation is built into the meeting itself rather than added through middleware or third-party bots, so OllaSync delivers live translation natively across 19 languages.
+* **The Approach:** Translation is built into the meeting itself rather than added through middleware or third-party bots, with 19 languages available (up to 5 in one meeting).
 * **The Pricing:** Live voice translation is included in per-seat plans from $5 a month.
 
 ---
@@ -202,7 +201,7 @@ Native AI translation compresses this workflow into a single configuration toggl
 | **Platform Add-on / Bridge** | $1,200 / month | $500 – $1,500 / month | **Included in the plan** |
 | **Preparation / Setup Time** | 2–3 weeks lead time | 48 hours | **Instant (Zero lead time)** |
 | **Hardware / In-Booth Tech** | $1,000+ per event | $0 | **$0** |
-| **Language Coverage** | 5 languages max (budget-capped) | 4–8 basic languages | **19 native languages** |
+| **Language Coverage** | 5 languages max (budget-capped) | 4–8 basic languages | **19 languages (up to 5 per meeting)** |
 | **Average Cost per Event** | **$9,500+** | **~$800** | **Per-seat plan, from $5 a month** |
 
 By removing human scheduling dependencies and legacy vendor markups, native AI platforms collapse the unit cost of multilingual broadcasting. 
@@ -293,7 +292,7 @@ When evaluating platforms, ditch bolted-on third-party apps that sit on top of l
 
 For organizations running multi-region meetings and partner sessions of up to 100 people, **OllaSync** is an online meeting platform with native 19-language AI translation that removes the need for an interpretation agency. 
 
-Instead of routing streams through complex third-party transcription APIs, OllaSync handles translation directly within the presentation layer. Attendees select their preferred language, receiving live captions and translated audio without requiring plugins, add-on apps, or separate audio feeds.
+Instead of adding third-party transcription tools, OllaSync builds translation into the meeting. Attendees select their preferred language, receiving live captions and translated audio without requiring plugins, add-on apps, or separate audio feeds.
 
 ---
 
@@ -339,14 +338,14 @@ For industry jargon, platforms utilizing custom prompt injections and glossary m
 ### How does OllaSync's pricing work for multilingual meetings?
 Legacy platforms were built before real-time inference became cost-effective. To offer translation, they rely on complex licensing arrangements, per-minute consumption metrics, or third-party marketplace apps that pass enterprise API markups back to the customer. 
 
-OllaSync builds native AI translation across 19 languages directly into the meeting, so there are no intermediate vendors or interpretation agency fees. Pricing is per seat: Free, Pro at $5 a month, and Business at $19 a month, with guests joining without a paid seat.
+OllaSync builds AI translation into the meeting (19 languages available), so there is no separate add-on or interpretation agency fee. Pricing is per seat: Free, Pro at $5 a month, and Business at $19 a month, with guests joining without a paid seat.
 
 ```
 LEGACY STACK:
 [Presenter] ──> [Platform Fee] ──> [Third-Party App] ──> [Cloud API Surcharge] ──> [High Cost Per User]
 
 OLLASYNC STACK:
-[Presenter] ──> [Native 19-Language Pipeline] ──> [End-User Subtitle / Audio]   ──> [Per-Seat Cost]
+[Presenter] ──> [OllaSync live translation] ──> [End-User Caption / Audio]   ──> [Per-Seat Cost]
 ```
 
 ### How do native AI translation platforms handle data privacy and enterprise compliance?

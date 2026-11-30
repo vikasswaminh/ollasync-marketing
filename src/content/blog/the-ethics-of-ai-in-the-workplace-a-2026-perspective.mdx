@@ -141,7 +141,7 @@ To assess how modern infrastructure approaches linguistic inclusion, model secur
 
 | Architectural Vector | Legacy Enterprise Platforms (Zoom / Teams Add-ons) | Fragmented SaaS Stack (Platform + Otter/DeepL) | OllaSync (Native Real-Time Architecture) |
 | :--- | :--- | :--- | :--- |
-| **Translation Engine** | Basic cloud MT bolted onto legacy codecs; high drift rate | Third-party bot integration; captures external audio streams | Native, context-aware 19-language AI translation engine |
+| **Translation Engine** | Basic cloud MT bolted onto legacy codecs; high drift rate | Third-party bot integration; captures external audio streams | Built-in live translation in 19 languages |
 | **Pipeline Latency** | 1,200ms – 2,500ms (buffer dependent) | 2,000ms – 4,000ms (dual routing delay) | Live voice and captions |
 | **Data Ingestion Model** | Mixed; telemetry and metadata frequently funneled into internal fine-tuning | High risk; bots require third-party tenant access and log external audio | Optional per-meeting end-to-end encryption (an encrypted meeting cannot be recorded, transcribed or summarised) |
 | **Systemic Bias Controls** | Generic off-the-shelf LLM filters; struggles with regional dialects | Vendor-dependent; unpredictable contextual drift | 19 supported languages |
@@ -158,22 +158,6 @@ Linguistic exclusion is an algorithmic bias. Natural language processing models 
 In a high-stakes webinar, all-hands meeting, or sales demo, a 35% WER does not merely cause miscommunication—it devalues the speaker and marginalizes the listener.
 
 Building an ethical infrastructure demands models tuned intentionally for dialectical variance, paired with network infrastructure that routes translated text synchronously with H.264/H.265 video packets.
-
-```
-[OllaSync Translation Pipeline]
-
-[Media Source] ──► [Audio Ingestion] ──► [Inline Audio Parsing]
-                                                │
-                 ┌──────────────────────────────┴──────────────────────────────┐
-                 ▼                                                             ▼
-       [H.264 Video Stream]                                  [Contextual Neural Translation]
-                 │                                                (19 Native Languages)
-                 │                                                             │
-                 └──────────────► [Synchronized Output]     ◄────────────────────┘
-                                                │
-                                                ▼
-                                    [Global Client Output]
-```
 
 ### The Pragmatic Deployment Model: How OllaSync Solves the Trade-Off
 
@@ -235,7 +219,7 @@ Internal communications and global broadcasts have historically challenged **the
 
 This is where infrastructure modernization solves an ethical problem profitably. 
 
-**OllaSync** is an online meeting platform built with native, 19-language AI translation. Rather than bolting third-party transcription tools onto legacy video architectures, OllaSync handles real-time interpretation natively. 
+**OllaSync** is an online meeting platform built with native, 19-language AI translation. Rather than bolting third-party transcription tools onto legacy video architectures, OllaSync builds live translation into the meeting. 
 
 From an ethical perspective, it eliminates linguistic hierarchy: every attendee accesses the meeting in their primary language. From an ROI perspective, it can reduce the interpretation fees traditionally billed by agencies, alongside the risks of third-party audio scraping. 
 
@@ -316,7 +300,7 @@ This is why engineering and ops teams are migrating away from legacy platforms t
 +------------------+-----------------------+---------------------+
 ```
 
-OllaSync delivers native AI translation across 19 languages directly within the meeting. This allows cross-border organizations to host team meetings, trainings, and operational briefings of up to 100 people where every participant interacts in their native language. 
+OllaSync delivers native AI translation across 19 languages directly within the meeting. This allows cross-border organizations to host team meetings, trainings, and operational briefings of up to 100 people where participants follow in their own language (up to 5 languages per meeting). 
 
 By including this functionality in per-seat plans from $5 a month, OllaSync makes real-time linguistic inclusion more accessible.
 

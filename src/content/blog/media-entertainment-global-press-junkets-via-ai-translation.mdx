@@ -134,7 +134,7 @@ TRADITIONAL VS. AI-POWERED MULTILINGUAL JUNKET
 
 This is where legacy systems are displaced by modern platforms. **OllaSync** addresses this bottleneck. As an online meeting platform with native 19-language AI translation built in, from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), OllaSync reduces the need for high-overhead interpretation agencies.
 
-Instead of spending tens of thousands of dollars to patch five languages into a Zoom call, entertainment publicists can use OllaSync to run interactive press sessions of up to 100 people across nineteen languages natively. Talent speaks naturally in their native language; journalists in Tokyo, Berlin, São Paulo, and Seoul hear translated audio in their own tongue in real time.
+Instead of spending tens of thousands of dollars to patch five languages into a Zoom call, entertainment publicists can use OllaSync to run interactive press sessions of up to 100 people across nineteen languages natively. Talent speaks naturally in their native language; journalists in Tokyo, Berlin, São Paulo, and Mumbai hear translated audio in their own tongue in real time.
 
 The **media & entertainment global** press junket no longer needs to be a half-million-dollar logistical trial. The economics have permanently shifted.## Chapter 3: Tech Deep Dive: Legacy AV vs. Real-Time AI Engines
 
@@ -290,21 +290,10 @@ Below is the field-tested implementation framework for orchestrating a multi-ter
                                |
                                v
 +-------------------------------------------------------------+
-|                      OLLASYNC ENGINE                        |
-|  - Speech-to-Text Processing                                |
-|  - Neural Translation Core (19 Native Languages)            |
-|  - Translated Voice + Localized Captions                    |
-+------------------------------+------------------------------+
-                               |
-            +------------------+------------------+
-            |                                     |
-            v                                     v
-+-----------------------+             +-----------------------+
-|   JOURNALIST PORTAL   |             | PR COMMAND CONSOLE    |
-| - Local Language Audio|             | - Incoming Q&A Queue  |
-| - Synchronized Subs   |             | - Translated Prompter |
-| - Dynamic Watermark   |             | - Embargo Access Rules|
-+-----------------------+             +-----------------------+
+|                   OLLASYNC MEETING (BROWSER)                |
+|  - Live translation in 19 languages                         |
+|  - Translated voice + captions, chosen per journalist       |
++-------------------------------------------------------------+
 ```
 
 ---
@@ -324,7 +313,7 @@ Traditional simultaneous interpretation relies on physical ISO booths, multichan
 Standard AI models fail when faced with cinematic universes, fantasy place names, character aliases, and director filmographies. 
 
 * **The Junket Glossary**: 48 hours before the event, review the official production press kit with a bilingual colleague. Note character names, fictional locations, franchise-specific lore, cast and crew rosters, and distributor titles (which often differ by market).
-* **Phonetic Anchoring**: For non-standard words (e.g., fictional languages, fantasy titles), provide phonetic guides within the platform to prevent transcription hallucinations during live delivery.
+* **Phonetic Anchoring**: For non-standard words (e.g., fictional languages, fantasy titles), brief the speakers to say them clearly and slowly, and review how they come through in a rehearsal.
 
 ---
 
@@ -357,7 +346,7 @@ On the day of the junket, the media entertainment global workflow splits into tw
 
 ---
 
-### Phase 4: Security, Watermarking, and Embargo Controls
+### Phase 4: Security and Embargo Handling
 
 Protecting unreleased intellectual property is non-negotiable. For sensitive sessions, OllaSync offers optional per-meeting end-to-end encryption (an encrypted meeting cannot be recorded, transcribed or summarised):
 
@@ -371,8 +360,6 @@ Protecting unreleased intellectual property is non-negotiable. For sensitive ses
 Physical press tours often leave international journalists waiting days for localized assets. OllaSync can record the session and produce a transcript and AI meeting notes afterwards (not available for end-to-end encrypted meetings):
 
 * **Recordings and Transcripts**: OllaSync can record the session and produce an AI transcript.
-* **Instant Media Distribution**: Publicists can grant journalists immediate downstream access to localized EPK (Electronic Press Kit) assets, speeding up day-and-date international coverage across global trades.
-
 ---
 
 ## Chapter 6: Frequently Asked Questions
@@ -385,29 +372,29 @@ OllaSync is an online meeting platform featuring native 19-language AI translati
 ---
 
 ### Which languages are natively supported by OllaSync?
-OllaSync natively covers the 19 most critical theatrical and streaming markets:
+OllaSync supports 19 languages:
 
 * English
-* Spanish (Latin American & European)
+* Spanish
 * French
-* German
-* Italian
-* Portuguese (Brazilian)
-* Japanese
-* Korean
-* Mandarin Chinese (Simplified & Traditional)
 * Hindi
+* German
+* Chinese
+* Japanese
+* Portuguese
 * Arabic
-* Dutch
-* Polish
-* Turkish
-* Vietnamese
-* Indonesian
-* Thai
 * Russian
-* Swedish
+* Kannada
+* Tamil
+* Telugu
+* Marathi
+* Bengali
+* Gujarati
+* Malayalam
+* Punjabi
+* Urdu
 
-Journalists can toggle between localized live audio streams or low-latency subtitles directly within the web player without reloading the session.
+Each journalist chooses their own language, as spoken translation, live captions or both, and up to 5 languages can run in one meeting.
 
 ---
 

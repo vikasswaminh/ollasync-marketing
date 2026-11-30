@@ -365,100 +365,33 @@ When evaluating **secure translated client webinar platforms** for financial ser
 4. **Data Sovereignty by Region:** In-region processing nodes that comply with local regulatory boundaries (EU/DORA, Switzerland, APAC).
 5. **Sub-800ms WebRTC Infrastructure:** Real-time bi-directional audio sync that supports dynamic interactive Q&A without cross-language collision.# Chapter 4: The Enterprise Solution & Implementation Blueprint
 
-Financial institutions no longer have to accept the operational risks of fragmented third-party interpretation plugins, nor the compliance vulnerabilities of consumer-grade video software. When evaluating **secure translated client webinar platforms**, wealth managers, private equity funds, sovereign wealth advisors, and multinational banks require a dedicated infrastructure built from the ground up for strict regulatory adherence and low-latency, cross-lingual execution.
-
-This chapter details why **OllaSync** represents the definitive enterprise standard for secure, multilingual client engagement, examines its architectural compliance controls, and provides an implementation roadmap for global financial institutions.
+Financial institutions have to weigh fragmented third-party interpretation plugins against the compliance questions raised by consumer-grade video software. This chapter says plainly where OllaSync fits and where it does not.
 
 ---
 
-## 4.1 Why OllaSync is the Definitive Platform for Financial Institutions
+## 4.1 Where OllaSync Fits
 
-Legacy web conferencing platforms treat language translation and regulatory compliance as disparate, bolt-on features. In contrast, OllaSync was engineered specifically to solve the intersection of multi-jurisdictional compliance, enterprise information security, and ultra-low-latency financial language processing.
+OllaSync is an online meeting platform with live translation, used in the browser. Each participant can follow a meeting in their own language, as live captions or as spoken audio, with 19 languages available and up to 5 in one meeting. Meetings hold up to 100 people. Webinars and large broadcast events are not offered, so it suits client briefings and meetings rather than large public events.
 
-```
-+-----------------------------------------------------------------------------------+
-|                           OLLASYNC ENTERPRISE ARCHITECTURE                        |
-+-----------------------------------------------------------------------------------+
-|  [Institutional Tier Security] SOC 2 Type II | ISO 27001 | FedRAMP-Aligned        |
-|  [Real-Time Financial Translation Engine] Real-Time Subtitles & AI Voice Synthesis |
-|  [Dual-Channel Audit & Archival] SEC 17a-4 | FINRA 2210 & 4511 | MiFID II WORM    |
-+-----------------------------------------------------------------------------------+
-```
+It is machine translation of the speaker's live voice: excellent for following a conversation, but not a substitute for a certified interpreter where a regulatory or legal record is required.
 
-### 1. Purpose-Built Financial Lexicon Engines
-Standard consumer AI translation models frequently misinterpret financial vernacular, mistranslating terms like *equities*, *yield curves*, *derivatives*, *drawdowns*, and *EBITDA*. OllaSync deploys fine-tuned, domain-specific Natural Language Processing (NLP) models trained explicitly on global institutional finance glossaries. 
+## 4.2 What It Does Not Provide
 
-*   **Context-Aware Disclaimers:** Preserves the legally binding nuances of mandatory safe harbor statements and forward-looking risk warnings across 40+ languages.
-*   **Precision Ticker & Metric Retention:** Prevents the accidental translation of stock tickers (e.g., translating "Target" or "Block" into foreign verbs) and maintains numeric formatting integrity across European and American standards (e.g., swapping commas and periods in currency representations).
+OllaSync holds no certifications and does not provide regulatory archiving. It does not offer SEC Rule 17a-4 or FINRA WORM archiving, integrations with compliance vaults, or a finance-specific translation model. Firms with recordkeeping obligations should keep their own archive process.
 
-### 2. Zero-Trust Security & Data Sovereignty
-Financial client communications involve material non-public information (MNPI) and high-net-worth client identities. OllaSync eliminates data leakage vectors through:
+## 4.3 What It Offers on Security and Data
 
-*   **Ephemerality by Design:** Live translation streams are processed entirely in-memory with zero data retention (ZDR) on translation nodes.
-*   **Sovereign Cloud Routing:** In-region data processing nodes ensure European client audio never leaves EU boundaries (GDPR Chapter V compliance), with parallel dedicated enclaves for North American, APAC, and Middle Eastern jurisdictions.
-*   **Zero-Footprint Client Access:** Tier-1 encryption (AES-256 in transit and at rest) with client-side browser join capabilities—preventing friction and malicious executable downloads for institutional investors.
+* Encryption in transit, access control and audit logging are described on the [security page](/security/), and a data-processing agreement is available at [/dpa/](/dpa/).
+* Recordings and transcripts live in the workspace under access control, and recording is explicit and visible to everyone in the meeting.
+* Meetings can optionally be end-to-end encrypted; an encrypted meeting cannot be recorded, transcribed or summarised.
+* A self-hosted option is offered for regulated industries including finance.
 
-### 3. Integrated Regulatory Archival (WORM Storage)
-While standard meeting tools record only the primary audio stream, OllaSync automatically generates simultaneous, time-stamped transcripts and audio recordings for **every individual translated language channel**. These assets are compiled into an immutable audit package delivered directly into your firm's compliance vault (e.g., Global Relay, Smarsh, Bloomberg Vault) under SEC Rule 17a-4 and FINRA Rule 4511 WORM (Write Once, Read Many) protocols.
+Pricing is per seat a month: Free $0 (30-minute meetings, up to 50 people), Pro $5 and Business $19. Guests join without a paid seat.
 
 ---
 
-## 4.2 Feature Matrix: Enterprise Financial Requirements vs. Platform Capabilities
+## 4.4 Conclusion
 
-When auditing **secure translated client webinar platforms**, procurement and compliance committees should benchmark capabilities against institutional standards:
+Selecting a platform for cross-border client communication is an IT, compliance and language decision. Use the checklist above, and confirm any archiving and certification requirement against the vendor's own documentation before you commit.
 
-| Capability / Requirement | Traditional Video Platforms + 3rd-Party Plugins | OllaSync Institutional Platform |
-| :--- | :--- | :--- |
-| **Financial Terminology Precision** | Generic NLP; high error rate on financial acronyms & tickers | Proprietary, finance-trained contextual NLP engine |
-| **SEC Rule 17a-4 & FINRA Compliance** | Manual transcript exports; unverified 3rd-party audio retention | Native, automated WORM export for all language streams simultaneously |
-| **End-to-End Latency** | 4–8 seconds (destroys Q&A pacing) | Sub-second (&lt;800ms) synchronous voice & subtitle translation |
-| **Data Residency Controls** | Variable; often routes traffic through centralized international nodes | Granular, policy-based sovereign routing (US, EU, UK, APAC, MENA) |
-| **Simultaneous AI Voice Synthesis** | Robotic text-to-speech with no natural cadence control | Studio-grade, natural voice inflection calibrated for executive delivery |
-| **Integrated Pre-Approved Disclaimers** | Static slides with no language synchronization | Dynamic, synchronized multilingual compliance overlays |
-
----
-
-## 4.3 Deployment Blueprint: Four-Phase Implementation
-
-Deploying OllaSync across private wealth management, investment banking, or investor relations divisions follows a structured four-phase governance model:
-
-```
-Phase 1: Compliance & InfoSec Audit (Days 1–15)
- └── Map data residency policies, configure SSO/SAML, integrate compliance vaults.
-
-Phase 2: Custom Lexicon & Glossary Ingestion (Days 16–30)
- └── Upload proprietary product sheets, ticker lists, and regional regulatory disclosures.
-
-Phase 3: Executive Pilot & Dry-Run Roadshow (Days 31–45)
- └── Conduct multi-jurisdictional test sessions with cross-border internal teams.
-
-Phase 4: Global Institutional Rollout (Days 46+)
- └── Full production enablement for cross-border AGMs, fund launches, and private briefings.
-```
-
-1. **Information Security Integration:** Connect OllaSync to your enterprise Identity Provider (Okta, Azure AD, Ping) with mandatory Hardware Security Key (FIDO2) Multi-Factor Authentication. Establish automated webhooks to pipe encrypted session logs to your SIEM/SOC and compliance archives.
-2. **Custom Lexicon Ingestion:** Train your dedicated enterprise tenant on your firm’s unique fund names, proprietary index structures, and specialized terminology to achieve near-100% contextual accuracy.
-3. **Compliance Officer Sign-Off:** Establish deterministic guardrails where multilingual disclaimers display automatically when specific asset classes or risk profiles are discussed.
-4. **Institutional Launch:** Deploy friction-free client links to global counterparties, enabling them to select their native language, subtitle preferences, and audio channels instantly upon entry.
-
----
-
-## 4.4 Conclusion: The Future of Cross-Border Financial Communication
-
-Global capital flows are inherently cross-lingual, yet financial institutions have long been constrained by linguistic barriers and regulatory risk. Selecting from available **secure translated client webinar platforms** is no longer merely an IT efficiency decision—it is a strategic growth vector and a core risk-mitigation mandate.
-
-Firms that embrace native, compliant, and synchronous translation unlock immediate operational advantages:
-* **Accelerated Capital Allocation:** Shorten cross-border private equity syndication and fund roadshows by weeks.
-* **Elevated Wealth Client Retention:** Provide ultra-high-net-worth investors with native-language white-glove market updates, regardless of their location.
-* **Elimination of Enforcement Risk:** Eradicate the audit gaps and compliance fines associated with unmonitored human interpretation or non-compliant consumer AI tools.
-
-OllaSync eliminates the compromise between international accessibility and institutional compliance, establishing the category standard for real-time financial translation.
-
----
-
-## Elevate Your Cross-Border Client Engagement with OllaSync
-
-Transform how your institution communicates with global investors, clients, and counterparties. Deliver ultra-low-latency, perfectly translated webinars backed by institutional-grade security, automated SEC/FINRA-compliant archival, and financial-grade linguistic precision.
-
-### [Request a Private Institutional Demo of OllaSync](/contact/)
-*Speak with our Financial Solutions Architecture Team to review security documentation, run a live lexicon test, and benchmark our compliance-native infrastructure.*
+### [Talk to us about your requirements](/contact/)

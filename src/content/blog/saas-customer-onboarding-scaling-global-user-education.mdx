@@ -181,8 +181,7 @@ To scale global user education without ballooning headcount, your tech stack mus
 #### 3. Native Multilingual AI Streaming
 *Tools: OllaSync*
 
-* **Mechanism:** An ultra-low latency WebRTC pipeline that ingests a single audio/video stream, runs high-accuracy speech-to-text (STT), passes tokens through specialized enterprise neural machine translation (NMT) models, and synthesizes localized voice and subtitles in real time to the end user.
-* **Latency:** Sub-second execution (&lt;800ms pipeline).
+* **Mechanism:** The presenter speaks once; each participant follows in their own language as live captions or spoken audio. Translation runs a beat behind the speaker, like listening through an interpreter.
 * **The Advantage:** A single CSM hosts a session in their native language; participants receive dynamic, synchronized audio and captions in their own language simultaneously.
 
 ---
@@ -200,31 +199,9 @@ To scale global user education without ballooning headcount, your tech stack mus
 
 ---
 
-### Technical Deep Dive: The Real-Time Translation Pipeline
+### What to Look For in Live Translation
 
-Legacy video systems were not built to handle multi-tenant neural translation on edge networks. Attempting to bolt external translation apps onto legacy platforms introduces audio drift, desynchronized lip movements, and dropped frames.
-
-For high-retention SaaS onboarding, the processing pipeline must follow three strict engineering phases:
-
-```
-[Host Audio: English WebRTC] 
-   │
-   ▼
-[Phase 1: Edge Audio Ingestion & Acoustic Normalization]
-   │
-   ▼
-[Phase 2: Fast-Whisper STT Engine + Context-Aware NMT] 
-   │ (Maintains technical SaaS lexicon, avoids literal translation errors)
-   ▼
-[Phase 3: Multi-Track Synthetic TTS Distribution]
-   │
-   ▼
-[End User: Low-latency Audio Stream in Native Language (1 of 19)]
-```
-
-1. **Edge Audio Ingestion:** The host’s audio is normalized to eliminate background noise, packet loss, and jitter.
-2. **Context-Aware NMT:** Standard translation APIs fail at B2B jargon (e.g., translating "sandbox," "token bucket," or "SSO" literally). The pipeline must preserve enterprise-specific glossaries while translating grammar structures on the fly.
-3. **Multi-Track Distribution:** Rather than forcing users into standard subtitle-only modes—which decimate user engagement during complex UI walkthroughs—the platform must split the master stream into 19 discrete, synchronized synthetic voice channels.
+Bolting external translation apps onto legacy platforms can introduce audio drift and desynchronized slides. B2B jargon (for example "sandbox," "token bucket," or "SSO") should stay recognisable rather than be translated literally, and attendees should be able to choose captions or spoken audio in their own language.
 
 ---
 
@@ -303,11 +280,11 @@ This is where **OllaSync** helps.
 OllaSync is an online meeting platform that includes live translation, which addresses the cost of multi-region user training. Instead of paying for translation integrations, you use the translation built into the meeting.
 
 #### Key Architectural Advantages:
-* **Native 19-Language AI Translation:** OllaSync provides live voice translation and translated captions across 19 languages in the web browser. The presenter speaks in English; enterprise users in Munich hear German audio, while teams in Seoul read Korean captions.
+* **Native 19-Language AI Translation:** OllaSync provides live voice translation and translated captions across 19 languages in the web browser. The presenter speaks in English; enterprise users in Munich hear German audio, while teams in Madrid read Spanish captions.
 * **Cost:** Translation is included, so you do not need third-party interpretation software. Pro is $5 per seat a month and Business is $19.
 * **Frictionless Attendee Experience:** Attendees select their preferred language toggle upon entering the room. No plugin downloads, external streaming links, or audio routing headaches.
 
-By deploying OllaSync, an onboarding team can run a single live kickoff session of up to 100 people every Tuesday that serves new customers in 19 different languages.
+By deploying OllaSync, an onboarding team can run a single live kickoff session of up to 100 people every Tuesday, with up to 5 languages in the same session.
 
 ---
 
@@ -414,7 +391,7 @@ Enterprise alternatives like ON24 or Zoom Events carry enterprise bloat, complex
 |                 ├───> French Live Stream (AI Audio/Subs)   ──> EMEA Users         |
 |                 └───> English Native Audio                 ──> US/UK Users        |
 |                                                                                   |
-|  *1 Host delivers in 1 language -> Broadcasted natively in 19 languages live.    |
+|  *1 Host delivers in 1 language -> up to 5 languages in one live session.        |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -422,7 +399,7 @@ This is where **OllaSync** helps with customer education:
 
 * **Native 19-Language AI Translation:** Run one live session in English. OllaSync translates your presentation audio and captions in real time across 19 languages. Japanese, German, Brazilian Portuguese, and French users follow the session in their native language.
 * **Lower Translation Cost:** OllaSync plans start at $5 per seat a month, and built-in translation reduces the need to contract regional translation agencies or build multi-lingual CSM teams for platform training.
-* **Unified Engagement:** Global attendees ask questions in their native language; the system translates the text for the presenter, and translates the answer back to the attendee. You run a global operation with a single host.
+* **One Host:** Attendees follow in their own language, so you can run a global session with a single host.
 
 ---
 
@@ -470,9 +447,8 @@ Scaled onboarding relies on dynamic parity between live and asynchronous channel
 
 Historically, this required hiring multi-lingual moderators for every region. With OllaSync, cross-language communication is built into the meeting:
 
-* Attendees submit questions in their primary language (e.g., Korean or Spanish).
-* Attendees can ask in their own language and OllaSync translates for the host.
-* The host answers verbally. The host's voice is translated into real-time audio and subtitles across the attendee's selected language track, closing the communication loop without regional staff.
+* Attendees follow the session in their own language (e.g., Japanese or Spanish) as captions or spoken audio.
+* The host answers verbally. The host's voice is translated into real-time audio and captions in the attendee's selected language, closing the communication loop without regional staff.
 
 ---
 
@@ -484,7 +460,7 @@ No. Purely asynchronous video libraries suffer from significant drop-offs in com
 | :--- | :--- | :--- |
 | **Time to Resolution for Questions** | Hours/Days (Support Tickets) | Seconds (Live Chat / Audio Translation) |
 | **Accountability Factor** | Low (Treated as optional background noise) | High (Calendar event commitment) |
-| **Maintenance Burden** | Re-record full videos for every minor UI update | Update one slide; host lives in 19 languages |
+| **Maintenance Burden** | Re-record full videos for every minor UI update | Update one slide; attendees follow live in their own language |
 
 Pre-recorded video libraries are useful for quick reference points, but they do not create the structured activation deadlines that live educational sessions provide.
 

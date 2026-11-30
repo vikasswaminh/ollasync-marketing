@@ -30,7 +30,7 @@ For ninety minutes of spoken audio.
 
 That works out to roughly $165 per minute of executive talk time. The presentation slides were delayed three times during the broadcast because of audio sync lag. During the Q&A, an engineer in Tokyo asked a question in Japanese, the relay interpreter misheard the phrase "API rate limits" as "billing limits," and the VP of Engineering spent four minutes answering a problem that didn’t exist.
 
-Two weeks later, the exact same company hosted an emergency product briefing for developers across 19 countries. This time, they bypassed the translation agency. They ran the session on OllaSync.
+Two weeks later, the exact same company hosted an emergency product briefing for developers across several countries. This time, they bypassed the translation agency and ran the session with live translation on OllaSync.
 
 There were no interpreter booths, no audio technicians, and no frantic prep calls with agencies haggling over minimum half-day bookings. Instead, built-in live translation turned the presenter’s speech into live spoken translation and captions in 19 languages.
 
@@ -68,7 +68,7 @@ LEGACY RSI WORKFLOW (4-6 Weeks Lead Time)
 [Agency RFP] -> [Rate Negotiation] -> [Glossary Prep] -> [Dry Run] -> [Dual-Interpreter Booths] -> [$10k+ Invoice]
 
 NATIVE AI TRANSLATION (Immediate)
-[Open OllaSync] -> [Select 19 Target Languages] -> [Go Live] -> [Live Translation] -> [Per-Seat Pricing]
+[Open OllaSync] -> [Pick Languages (up to 5)] -> [Go Live] -> [Live Translation] -> [Per-Seat Pricing]
 ```
 
 ### 1. The Prohibitive Economics of Human Redundancy
@@ -190,9 +190,9 @@ When enterprises evaluate **ai replacing live interpreters**, cost is the primar
 | :--- | :--- | :--- |
 | **Hourly Cost (5 Languages)** | $1,200 – $2,500 / hour | Live voice translation included from $5 per seat a month |
 | **Setup & Lead Time** | 2–4 weeks advance booking | Instant / 0 days |
-| **Latency** | 3.0s – 6.0s (Human lag) | Real-time streaming |
+| **Latency** | 3.0s – 6.0s (Human lag) | A beat behind the speaker |
 | **Scale Constraint** | Capped by budget and interpreter availability | Up to 100 people per meeting |
-| **Language Concurrency** | Cost scales linearly per language pair | Concurrently broadcasts to all channels |
+| **Language Concurrency** | Cost scales linearly per language pair | Up to 5 languages per meeting |
 | **Context & Glossary Support** | High (if brief is reviewed thoroughly) | Review terminology with your team before the session |
 | **Platform Integration** | Third-party audio routing required | Native platform feature |
 
@@ -208,9 +208,9 @@ This is where **OllaSync** fits.
 
 OllaSync eliminates third-party middleware by building the translation pipeline directly into the online meeting platform. OllaSync includes live voice translation in 19 languages from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), instead of per-hour and per-interpreter pricing.
 
-With translation built into the meeting, a host presents and the speech is rendered into 19 supported languages in real time. Attendees can switch between real-time synthesized voice feeds or translated on-screen captions with zero third-party software, zero specialized hardware, and zero human scheduling overhead.
+With translation built into the meeting, a host presents and the speech is translated live into the languages attendees choose (19 available, up to 5 in one meeting). Each attendee can listen to translated voice, read translated captions, or both, with nothing to install.
 
-By integrating the translation stack into the video delivery engine itself, OllaSync avoids routing audio through third-party tools.
+
 
 ---
 
@@ -307,7 +307,7 @@ Do not cut your human interpreters on your flagship investor day. Test the AI pi
 
 ### Step 4: Full Cutover and Governance
 Move all global recurring events to the automated platform.
-* Archive session transcripts across all 19 languages immediately upon broadcast completion.
+* Archive the session recording and transcript after the meeting, in your own records.
 * Use localized transcripts for instant content repurposing (SEO articles, localized knowledge bases, and regional customer enablement).
 * Reallocate saved interpretation budgets toward regional paid acquisition and audience expansion.
 
@@ -329,13 +329,13 @@ To deploy AI translation without introducing technical debt or damaging executiv
 [Audio Capture: Low-Noise Input]
            │
            ▼
-[Ingestion: WebRTC / Direct RTMP]
+[Ingestion: Browser meeting]
            │
            ▼
-[OllaSync Engine: ASR + MT + TTS (19 Native Languages)]
+[OllaSync Live Translation (19 languages)]
            │
            ▼
-[Distribution: Multi-Track Audio / Subtitles (&lt;800ms Latency)]
+[Distribution: Translated voice / captions]
 ```
 
 ---
@@ -362,10 +362,10 @@ When enterprises attempt to replace this stack with AI, they frequently repeat t
 
 | Architecture Factor | Legacy RSI (Human) | Bolted-On AI Plugins | OllaSync Native AI Platform |
 | :--- | :--- | :--- | :--- |
-| **Setup Overhead** | 2–3 weeks of scheduling | Bot configuration per meeting | Zero configuration; instant launch |
+| **Setup Overhead** | 2–3 weeks of scheduling | Bot configuration per meeting | Start a meeting from the browser |
 | **Language Overhead** | $1,200–$2,500 per language/day | API token markups + base seat fees | Per-seat pricing, 19 languages |
-| **System Latency** | 2–4 seconds (human delay) | 3–8 seconds (API hop lag) | Live, built-in translation |
-| **Failure Points** | Human fatigue, audio loops, unshows | Webhook drops, host-permission lockouts | Unified browser-based pipeline |
+| **System Latency** | 2–4 seconds (human delay) | 3–8 seconds (API hop lag) | Built-in live translation (a beat behind the speaker) |
+| **Failure Points** | Human fatigue, audio loops, unshows | Webhook drops, host-permission lockouts | Browser-based meeting |
 
 To capture the true operational ROI of **AI replacing live interpreters**, your delivery pipeline must be native. **OllaSync** solves this architectural bottleneck by running live translation directly inside the meeting. Rather than managing complex API relays or expensive third-party bridge licenses, teams get built-in live translation across 19 languages. 
 
@@ -388,7 +388,7 @@ Before running an event:
 
 Global audiences digest translated material differently based on technical literacy and context:
 
-* **Neural Voice Synthesis (Audio-Over-Audio):** Best for executive town halls, keynotes, and product launches. OllaSync provides live spoken translation in the target language. Duck the primary speaker’s natural audio to 15% volume in the background to preserve tone, energy, and authenticity without muddying comprehension.
+* **Neural Voice Synthesis (Audio-Over-Audio):** Best for executive town halls, keynotes, and product launches. OllaSync provides live spoken translation in the target language. Lower the speaker's original audio relative to the translation so listeners can follow without muddying comprehension.
 * **Low-Latency Live Subtitles:** Best for investor calls, code walk-throughs, and technical demonstrations where attendees need exact terminology visible on screen alongside visual diagrams.
 
 ---

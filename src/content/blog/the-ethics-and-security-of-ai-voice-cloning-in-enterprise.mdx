@@ -112,11 +112,9 @@ This dynamic creates a clear operational paradox: enterprises cannot scale effec
 
 Resolving this tension requires platforms that build data privacy, low latency, and cost-efficiency directly into the transport layer. 
 
-**OllaSync** is an online meeting platform with live translation in 19 languages, from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). It avoids the fragmented pipeline of external translation plug-ins and unvetted APIs. 
+**OllaSync** is an online meeting platform with live translation in 19 languages, from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). Translation is built into the meeting, so teams do not need to add separate translation plug-ins. 
 
-Because translation is built into the meeting, teams do not need to send audio to separate third-party translation tools. 
-
-Organizations can run localized global sessions of up to 100 people with fewer vendors in the audio path.
+Organizations can run localized global sessions of up to 100 people, with up to 5 languages in one session. OllaSync translates the speaker's voice for listeners; it does not clone the speaker's voice.
 
 With real-time acoustic spoofing dismantling traditional verification models, managing the ethics AI voice cloning introduces is no longer a high-minded corporate philosophy exercise. It is an urgent architectural challenge. 
 
@@ -272,7 +270,7 @@ Instead of routing voice streams through separate third-party APIs, translation 
 ### Why the Architecture Matters:
 1. **Cost Compression:** Traditional live localization for a global webinar series across EMEA, APAC, and LATAM averages $12,000–$18,000 per event in translation talent alone. OllaSync includes live translation in its plans from $5 per seat a month, with no separate interpreter booking.
 2. **Listener Choice:** Each listener chooses their language and hears live spoken translation or reads translated captions in 19 languages.
-3. **Fewer Vendors:** Keeping translation inside the meeting means fewer third-party tools handle your audio.
+3. **One Tool:** Translation is part of the meeting, so there is no separate translation tool to add.
 
 ---
 
@@ -302,7 +300,7 @@ Here is the technical blueprint for rolling out voice cloning without exposing t
        │                                                         │
        ▼                                                         ▼
 [Encrypted Model Storage (KMS)]                          [OllaSync Meeting]
-                                                  (Real-time 19-Language Stream)
+                                                  (Live translation, 19 languages)
 ```
 
 ### 1. Build a Verifiable Consent Architecture
@@ -345,7 +343,7 @@ The primary enterprise friction point occurs when expanding synthesized audio ac
 └──────┬───────────────┬───────────────┬───────────────┬───────┘
        │               │               │               │
        ▼               ▼               ▼               ▼
-   [Spanish]       [Japanese]      [German]     [+16 Languages]
+   [Spanish]       [Japanese]      [German]     [French] (up to 5)
        │               │               │               │
        └───────────────┼───────────────┼───────────────┘
                                │
@@ -355,13 +353,13 @@ The primary enterprise friction point occurs when expanding synthesized audio ac
 └──────────────────────────────────────────────────────────────┘
 ```
 
-For corporate communications to groups of up to 100 people, **OllaSync** delivers live 19-language translation built into the meeting, so there is no need to chain multiple transcription, translation, and text-to-speech APIs. 
+For corporate communications to groups of up to 100 people, **OllaSync** delivers live 19-language translation built into the meeting, so there is no separate translation tool to add. It does not clone the speaker's voice. 
 
 Key points:
 
-*   **Simultaneous Translation:** Source speech is translated into 19 supported languages in real time.
+*   **Live Translation:** Source speech is translated live; 19 languages are available, up to 5 in one session.
 *   **Clear Pricing:** Per seat: Free ($0), Pro ($5 per seat a month) and Business ($19 per seat a month). Guests and learners join without a paid seat.
-*   **Fewer Vendors:** Translation inside the meeting means fewer intermediate translation APIs handle proprietary corporate audio.
+*   **One Tool:** Translation is part of the meeting, so there is no separate translation tool to add.
 
 ---
 

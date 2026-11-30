@@ -199,7 +199,7 @@ Here is the actual cost modeling for an enterprise running **four 60-minute glob
 | Line Item | Zoom + Third-Party Bot (e.g., Wordly/Kudo) | Zoom Translated Captions (Text Only) | OllaSync (19-Language Live Translation) |
 | :--- | :--- | :--- | :--- |
 | **Base Platform License** | Zoom Workplace Enterprise: ~$250/yr/host | Zoom Workplace Enterprise: ~$250/yr/host | Per seat: Pro $5 or Business $19 a month |
-| **Webinar 500 License** | $990/year | $990/year | Not applicable (no webinars) |
+| **Webinar 500 License** | $990/year | $990/year | Not applicable (webinars coming soon) |
 | **Translation Layer Cost** | ~$150/hour/stream × 10 langs = **$6,000/month** ($72,000/yr) | $5/host/mo add-on (Text-only, limited language pairs) | Included |
 | **Operational Labor** | ~3 hrs/event setting up external bots & channel routing | ~0.5 hrs/event verifying native text toggles | Choose a language in the meeting |
 | **Estimated Annual TCO** | **$75,000 – $85,000** | **$1,300 – $2,000** *(No audio translation)* | **Depends on seats and plan** |
@@ -210,7 +210,7 @@ Third-party translation bots force you to pay for computing infrastructure twice
 
 ### Built-In Translation: How OllaSync Differs
 
-Adding software layers to an existing video engine always increases latency and cost. Fixing real-time translation requires processing language directly inside the core media routing engine.
+Adding software layers to an existing video engine always increases latency and cost. Fixing real-time translation means building it into the meeting itself.
 
 This design difference is where **OllaSync** differs.
 
@@ -284,7 +284,7 @@ Stop paying for theoretical coverage. Export your last six months of event analy
 ### Step 2: Eliminate Middleware and Token-Based Add-ons
 Legacy add-on vendors charge per-minute translation fees on top of recurring platform seat costs. If an event runs 15 minutes over schedule, your margin erodes. 
 
-Transition your operational pipeline to a tool that treats multilingual delivery as an operating system feature rather than an expensive SKU. Replace external audio-routing plug-ins with a browser-native interface where audio, automated translated voice, and closed captions are rendered simultaneously directly inside the stream.
+Transition your operational pipeline to a tool that treats multilingual delivery as an operating system feature rather than an expensive SKU. Replace external audio-routing plug-ins with a browser-based meeting where translated voice and captions are available to each attendee.
 
 ### Step 3: Standardize on Native Multilingual Infrastructure
 This is where platforms like **OllaSync** alter the unit economics of enterprise events. 
@@ -385,15 +385,15 @@ The fundamental flaw of the add-on approach is treating translation as a post-pr
 
 ### The Engineering Shift: Why Native Architecture Wins
 
-Building translation directly into the platform’s media server eliminates client-side routing. **OllaSync** approaches multilingual meetings with translation built in, not retrofitted via APIs.
+**OllaSync** approaches multilingual meetings with translation built in, not retrofitted via APIs.
 
-Instead of running an external bot that pulls audio down from Zoom, pushes it to an external speech-to-text (STT) engine, runs machine translation, passes it through text-to-speech (TTS), and pipes it back into an audio channel, OllaSync translates in the cloud as part of the meeting.
+Instead of running an external bot that pulls audio down from Zoom, sends it through separate translation tools, and pipes it back into an audio channel, OllaSync's translation is part of the meeting.
 
 * **No bots in the room:** Every attendee slot belongs to a customer or prospect.
-* **19 languages:** Live speech-to-speech and caption translation across 19 languages, without purchasing individual language packs or reserving human interpreters weeks in advance.
+* **19 languages:** Live spoken and caption translation in 19 languages (up to 5 in one meeting), without purchasing individual language packs or reserving human interpreters weeks in advance.
 * **Zero attendee setup:** Attendees select their preferred language upon entering the room. Video, audio, and translated captions arrive in the same meeting.
 
-By consolidating the presentation layer, interpretation engine, and global distribution network into a single product, OllaSync removes the administrative burden that turns multilingual sessions into IT operations drills.
+By consolidating meetings and translation into a single product, OllaSync removes the administrative burden that turns multilingual sessions into IT operations drills.
 
 ---
 

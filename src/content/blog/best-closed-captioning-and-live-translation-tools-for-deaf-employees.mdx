@@ -384,60 +384,11 @@ Below is the definitive solution architecture, an objective feature comparison, 
 
 ---
 
-## OllaSync: The Purpose-Built Solution for DHH Inclusion
+## Where OllaSync Fits
 
-**OllaSync** is an AI-driven, system-level real-time captioning and live translation engine designed specifically to eliminate communicative friction in enterprise environments. Unlike native meeting tools tied to a single video provider, OllaSync operates at the OS layer, capturing system audio and microphone inputs universally across any platform—including Zoom, Microsoft Teams, Google Meet, Slack Huddles, internal webinars, and pre-recorded training modules.
+**OllaSync** is an online meeting platform with live translation, used in the browser. Every participant can read real-time captions in the language they choose, and captions and spoken translation are independent choices per person, so a deaf or hard-of-hearing colleague can follow in captions while others listen. 19 languages are available, and one meeting can run up to 5 at a time.
 
-```
-+-----------------------------------------------------------------------+
-|                           OLLASYNC ENGINE                             |
-|                                                                       |
-|  [System Audio / Mic] ──> [Contextual AI Engine] ──> [Floating Overlay]|
-|                                   │                                   |
-|                     ┌─────────────┴─────────────┐                     |
-|                     ▼                           ▼                     |
-|          Sub-Second Captioning         Real-Time Translation          |
-|         (98%+ Accuracy, Custom        (60+ Languages, Bi-Directional) |
-|           Domain Vocabularies)                                        |
-+-----------------------------------------------------------------------+
-```
-
-### Core Architecture and DHH-Centric Capabilities
-
-#### 1. Universal, System-Level Audio Capture
-Native captioning fails the moment an employee switches from a Zoom call to a browser-based video, a proprietary CRM training clip, or an impromptu Slack Huddle. OllaSync eliminates this barrier by operating as a non-intrusive desktop overlay. Deaf employees receive continuous, synchronized speech-to-text regardless of the audio source, without requiring meeting hosts to enable special permissions or third-party bots.
-
-#### 2. Sub-Second Latency and Contextual Precision
-Traditional automatic speech recognition (ASR) engines generate severe lag (3 to 5 seconds), forcing DHH employees to react to conversations long after the topic has shifted. OllaSync utilizes optimized acoustic models to deliver captions with sub-second latency (&lt;800ms) and up to 98.6% word accuracy. 
-
-Its deep-learning parser dynamically re-evaluates sentence context in real time, auto-correcting homophones, technical jargon, and domain-specific acronyms on the fly.
-
-#### 3. Simultaneous Live Translation Across 60+ Languages
-For multinational organizations, language barriers compound auditory accessibility challenges. OllaSync bridges both divides simultaneously:
-* **Dual-Display Captions:** Displays original transcribed audio alongside real-time translations.
-* **Dialect & Accent Normalization:** Advanced acoustic filtering reduces transcription drop-offs caused by regional accents, rapid cadence, or background noise.
-
-#### 4. Enterprise Security and Data Privacy
-Accessibility must not compromise corporate governance. OllaSync is engineered for zero-trust security environments:
-* **Zero Data Retention (ZDR):** Voice and text streams are processed in-memory and never stored or used to train public models.
-* **Compliance Standards:** Full alignment with SOC 2 Type II, HIPAA, GDPR, and ISO 27001 requirements.
-* **On-Premise / Private Cloud Deployments:** Available for organizations with strict data sovereignty mandates.
-
----
-
-## Comparative Analysis: OllaSync vs. Alternative Captioning Methods
-
-To understand why OllaSync ranks as the **best closed captioning and live** translation engine for deaf professionals, consider how it compares to legacy alternatives:
-
-| Feature / Capability | Native Meeting Captions (Zoom/Teams) | Legacy Transcription Bots (Otter, Fireflies) | CART Services (Human Captioners) | **OllaSync** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Platform Portability** | ❌ Locked to specific platform | ⚠️ Requires bot joining call | ⚠️ Requires manual scheduling | **Universal (OS-level overlay)** |
-| **Latency** | 2.5 – 4.0 seconds | 3.0 – 6.0 seconds | 2.0 – 5.0 seconds | **&lt; 800 milliseconds** |
-| **Live Translation** | ⚠️ Add-on cost / limited pairs | ❌ Post-meeting only | ❌ Prohibitive cost | **60+ Languages Real-Time** |
-| **Custom Enterprise Vocabularies** | ❌ None | ⚠️ Limited | ⚠️ Manual prep required | **Dynamic API / Custom Glossaries** |
-| **Speaker Diarization** | ⚠️ Basic | Good | High | **AI-Powered Multi-Speaker Diarization** |
-| **Security / ZDR** | Platform-dependent | Data used for LLM training (opt-out) | Human NDA dependent | **Zero-Data Retention by Design** |
-| **Cost Scalability** | Low (Included) | Moderate ($/seat) | Very High ($100–$200/hr) | **Predictable Enterprise Tier** |
+Live captions run a beat behind the speaker and refine as the sentence completes. They come from machine translation and transcription, so they are not a substitute for a certified interpreter or a CART captioner where one is legally required. OllaSync captions only meetings held on OllaSync; it does not caption other apps or system audio. Meetings hold up to 100 people. Pricing is per seat, with a Free plan; see [how translation pricing compares](/vs/#translation-pricing).
 
 ---
 
@@ -462,20 +413,19 @@ Deploying accessibility software across enterprise environments requires structu
 * Map all audio environments: daily standups, all-hands meetings, internal learning management systems (LMS), and ad-hoc pairing sessions.
 
 ### 2. IT Architecture & Security Clearance
-* Whitelist OllaSync endpoint clients via enterprise MDM solutions (e.g., Jamf, Microsoft Intune).
-* Verify network firewall configs for low-latency UDP/WebRTC streaming.
-* Sign standard Data Protection Agreements (DPA) verifying Zero Data Retention parameters.
+* Verify network firewall configs for WebRTC streaming; OllaSync runs in the browser, so there is nothing to install.
+* Review the data-processing agreement (DPA) that OllaSync makes available.
 
 ### 3. Custom Glossary & Acoustic Calibration
-* Upload corporate glossaries, product code names, executive names, and industry terminology into OllaSync’s administrative portal.
-* Configure custom acoustic profiles for open-office configurations or high-noise environments.
+* Collect corporate glossaries, product code names, executive names, and industry terminology to check captions against during the pilot.
+* Test in open-office configurations or high-noise environments.
 
 ### 4. Pilot Deployment & User Feedback Loops
 * Deploy to an initial cohort of DHH team members, team leads, and cross-functional partners.
 * Evaluate critical metrics: transcription accuracy rate, latency perception, usability across different video clients, and speaker identification precision.
 
 ### 5. Full Scale & Policy Integration
-* Standardize OllaSync as an approved accommodation under employee reasonable accommodation policies.
+* Document the captioning tool you choose as an approved accommodation under employee reasonable accommodation policies.
 * Include accessibility software setups in standard onboarding workflows for all incoming deaf and hard-of-hearing personnel.
 
 ---
@@ -484,16 +434,4 @@ Deploying accessibility software across enterprise environments requires structu
 
 Providing deaf and hard-of-hearing employees with substandard accessibility tools undermines productivity, limits career advancement, and exposes organizations to compliance risks. Native captions and post-meeting transcription bots are insufficient for dynamic, high-velocity corporate communication.
 
-Empowering every employee requires an infrastructure-level, low-latency, and universally compatible transcription engine. **OllaSync** sets the standard for enterprise accessibility—combining real-time transcription precision, instant multilingual translation, and zero-trust security into a single desktop experience.
-
----
-
-## Transform Your Workplace Accessibility Today
-
-Equip your workforce with the industry’s most advanced real-time speech-to-text and translation platform.
-
-* **Eliminate Communication Barriers:** Provide your DHH employees with instant, sub-second captioning across every app.
-* **Protect Sensitive Data:** Ensure zero-retention compliance across all corporate discussions.
-* **Empower Global Teams:** Break down language and auditory barriers with real-time translation across 60+ languages.
-
-👉 **[Schedule an Enterprise Demo with OllaSync](#)** or **[Start a Fully Featured 14-Day Pilot](#)** to experience accessible workplace communication.
+Empowering every employee requires captions that are real-time, reliable and tested against your own terminology. **OllaSync** offers live captions and translation in 19 languages inside the meeting, as one option to pilot alongside human captioning where it is required.

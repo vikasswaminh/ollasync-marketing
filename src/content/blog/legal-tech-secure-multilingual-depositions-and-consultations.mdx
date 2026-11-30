@@ -182,7 +182,7 @@ Instead of forcing law firms to choose between $400-an-hour human interpreter ta
 
 OllaSync can reduce the logistical overhead of international discovery by translating testimony in real time in meetings of up to 100 people. 
 
-The result is clean: seven-hour depositions take seven hours instead of fourteen. The risk of human fatigue is eliminated. Non-English-speaking clients and witnesses can be consulted at a moment's notice without booking an agency weeks out. And critically, confidential work product never leaves the hyper-secure perimeter.
+Non-English-speaking clients and witnesses can be consulted at short notice without booking an agency weeks out. OllaSync's translation is machine translation, not a substitute for a certified interpreter in legal settings, so keep one for the formal record. For sensitive consultations, optional per-meeting end-to-end encryption is available.
 
 The friction points that have crippled cross-border legal practice for a generation are finally becoming obsolete. The following chapters outline the exact regulatory frameworks, technical architectures, and courtroom strategies required to leverage secure, modern multilingual legal tech in active litigation.# Chapter 3: The Tech Deep Dive — Architecture, Latency, and the Unit Economics of Multilingual Proceedings
 
@@ -225,8 +225,6 @@ Many law firms attempt to retrofit generic conferencing platforms with translati
 ### 3. Native AI-Engine Streaming
 Modern **legal tech secure multilingual** architecture bakes the speech recognition and translation models directly into the signaling and media pipeline. 
 * **How It Works:** Audio packets are captured directly over secure WebRTC pipelines, processed through localized acoustic models trained to identify multi-speaker cadence, mapped against legal taxonomies, and rendered as dual-channel transcripts in real time.
-* **Performance:** End-to-end latency stays under 800 milliseconds, allowing counsel to lodge timely objections on the record.
-
 ---
 
 ## Direct Platform Comparison: Capability vs. Cost Matrix
@@ -306,7 +304,7 @@ Custom Lexicon Mapping  --> Multi-Factor Auth Vault --> Real-Time Dual Streams  
 ### Phase 1: Pre-Session Lexicon Priming and Protective Orders
 Standard AI translation engines stumble on case-specific terminology, trade secrets, and jurisdictional jargon.
 * **Pre-load custom glossaries:** Seed platform lexicons with technical terms, product codenames, and key party aliases 48 hours prior to the hearing.
-* **Draft the cross-border platform stipulation:** Ensure opposing counsel stipulates to the digital deposition record, noting the platform's ISO 27001, SOC 2 Type II, and localized data sovereignty parameters.
+* **Draft the cross-border platform stipulation:** Ensure opposing counsel stipulates to the digital deposition record, noting the platform's security documentation and data-processing terms.
 
 ### Phase 2: Ingress and Access Controls
 Unsecured meeting links present unacceptable exposure under Model Rule 1.6 (Confidentiality of Information).
@@ -371,7 +369,7 @@ To run compliant, high-stakes depositions and client consultations, legal operat
          └───────────────┬───────────────┘
                          ▼
            [ Tamper-Evident Evidence Hub ]
-        (SOC 2 Type II • SHA-256 Checksums)
+        (SHA-256 Checksums)
 ```
 
 ---

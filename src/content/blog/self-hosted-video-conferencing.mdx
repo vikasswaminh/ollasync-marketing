@@ -11,7 +11,7 @@ keywords: ["self-hosted video conferencing", "on-premise video conferencing", "s
 takeaways:
   - "Self-hosting means meetings, recordings and documents stay on infrastructure you operate — not a vendor's cloud."
   - "The real driver is control: data residency, your own compliance boundary, and no third-party operator in the path."
-  - "A modern self-hosted stack is a handful of components — app, media relay, storage, identity — on standard Linux."
+  - "OllaSync is a cloud service and is also offered self-hosted for regulated industries."
   - "You don't have to trade experience for control: browser-based, no-download meetings work self-hosted too."
 ---
 
@@ -51,33 +51,22 @@ Self-hosting removes the vendor from the data path entirely. There's no default 
 
 ### 4. Air-gapped operation
 
-The most sensitive environments can't rely on any internet-connected SaaS. A self-hostable platform that runs fully air-gapped is often the only option that clears the bar.
+The most sensitive environments can't rely on any internet-connected SaaS. Teams in those environments should ask any vendor exactly what its self-hosted offering requires and guarantees.
 
-## What a modern self-hosted stack looks like
+## What OllaSync offers
 
-A common myth is that self-hosting means racks of exotic infrastructure. In practice, a modern real-time platform is a small set of components running on standard Linux:
-
-| Component | What it does |
-| --- | --- |
-| **Application & API** | Rooms, meetings, documents, tokens and the messaging delivery service. |
-| **Media relay (SFU)** | Forwards live audio and video between participants. |
-| **Object storage** | Holds recordings and document blobs on storage you control. |
-| **Identity & SSO** | Sign-in and single sign-on into your own directory (OIDC). |
-| **Database** | Durable state — accounts, rooms, metadata. |
-
-Everything speaks only to the other components you run. There's no dependency on a service the vendor operates, which is what makes air-gapped deployment possible.
+OllaSync runs in the browser as a cloud service, and is also offered self-hosted for regulated industries (healthcare, legal, finance, government). [Talk to us](/contact/) about your requirements; this guide does not cover installation or supported infrastructure.
 
 ## The experience trade-off (there isn't one)
 
-The historical knock on self-hosted tools was that they felt worse: heavy desktop clients, clunky admin, dated UX. That's no longer necessary. A browser-first platform gives guests a **no-download, one-click** join whether it's running on a public cloud or inside your firewall. Native 4K video, full-band audio and AI noise suppression don't depend on where the servers live — they depend on the codec and the client. You can have control *and* a modern experience.
+The historical knock on self-hosted tools was that they felt worse: heavy desktop clients, clunky admin, dated UX. That's no longer necessary. A browser-first platform gives guests a **no-download, one-click** join, and video up to 4K. You can have control *and* a modern experience.
 
 ## How encryption fits
 
 Self-hosting and end-to-end encryption solve different halves of the same problem, and they compose well:
 
 - **Messaging** can be end-to-end encrypted and *server-blind* — built on the open [IETF MLS standard (RFC 9420)](/security) — so even the operator can't read it.
-- **Meeting media** is encrypted in transit to the relay. When you self-host, that relay is *yours*, so the media never reaches a third party in the first place.
-- **Documents** are encrypted in transit and access-controlled; self-hosting keeps them on your storage.
+- **Meetings** can optionally be end-to-end encrypted per meeting; an encrypted meeting cannot be recorded, transcribed or summarised.
 
 We describe exactly what each path protects, and what it doesn't, on our [security page](/security) — no blanket claims.
 
@@ -85,11 +74,10 @@ We describe exactly what each path protects, and what it doesn't, on our [securi
 
 You don't have to flip everything at once. A sensible path:
 
-1. **Start hosted** on an EU service to prove the workflow with real users.
-2. **Move sensitive teams to single-tenant** — a dedicated, isolated instance in your chosen region.
-3. **Bring it fully on-premise** for the workloads that require it, up to and including air-gapped.
+1. **Start on the cloud service** to prove the workflow with real users.
+2. **Move the workloads that require it** to a self-hosted deployment, agreed with us.
 
-Because the product experience is identical across all three, users don't feel the change; only the deployment boundary moves.
+Because the product experience is the same in the browser, users don't feel the change; only the deployment boundary moves.
 
 ## The bottom line
 

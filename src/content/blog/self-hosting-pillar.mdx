@@ -216,8 +216,7 @@ Connecting traditional landlines, mobile callers, and legacy hardware conference
 
 ### 2. Automated Calendar Scheduling & SSO Workflows
 
-Self-hosted conferencing platforms integrate with enterprise identity systems and scheduling tools. By implementing standard OpenID Connect (OIDC) or SAML 2.0 protocols, user access relies on your central identity provider, automatically enforcing multi-factor authentication (MFA) and single sign-on (SSO). Custom plugins for Microsoft Outlook, Google Workspace, and CalDAV systems allow users to generate secure meeting links directly within calendar invites. The application server validates user identity and automatically generates short-lived authorization tokens when the call begins. For document-heavy collaborations, secure [deal rooms](/features/video-meetings/) and encrypted [video meetings](/features/video-meetings) provide persistent, role-gated spaces.
-
+Self-hosted conferencing platforms integrate with enterprise identity systems and scheduling tools. By implementing standard OpenID Connect (OIDC) or SAML 2.0 protocols, user access relies on your central identity provider, automatically enforcing multi-factor authentication (MFA) and single sign-on (SSO). Custom plugins for Microsoft Outlook, Google Workspace, and CalDAV systems allow users to generate secure meeting links directly within calendar invites. The application server validates user identity and automatically generates short-lived authorization tokens when the call begins.
 ### 3. Local Real-Time AI Transcription & Summarization Pipelines
 
 A major benefit of self-hosting in 2026 is the ability to run automated AI speech recognition, transcription, and meeting summarization completely within your security boundary. Rather than forwarding raw audio streams to external AI API vendors, your self-hosted media server can stream audio directly to localized processing nodes running open-source speech models. This configuration provides real-time closed captioning, multi-language translation, and automated meeting summaries while keeping sensitive voice data contained inside your private network.
@@ -271,11 +270,10 @@ OllaSync's hosted plans are priced per seat: Free is $0, Pro is $5 per seat a mo
 
 Transitioning to self-hosted communication infrastructure does not require an all-at-once migration. Organizations typically follow a phased deployment path:
 
-- **Phase 1: Hosted Validation:** Start by testing the web-based client and meeting workflows using a managed cloud instance for non-sensitive calls.
-- **Phase 2: Hybrid Single-Tenant Deployment:** Move confidential legal, board, or executive calls to a dedicated, single-tenant cloud instance hosted in your specified geographic region.
-- **Phase 3: Full On-Premise / Air-Gapped Operation:** Bring high-consequence workloads entirely inside your own data centers or private VPC boundaries, utilizing internal identity providers and storage.
+- **Phase 1: Hosted Validation:** Start by testing the web-based client and meeting workflows using a cloud service for non-sensitive calls.
+- **Phase 2: Self-Hosted Deployment:** Move the workloads that require it to a self-hosted deployment, which OllaSync offers for regulated industries.
 
-Because the underlying browser interface remains identical across all three deployment steps, end users experience zero friction as you move infrastructure into your sovereign perimeter.
+Because the browser interface stays the same, end users experience little friction as you move infrastructure into your own perimeter.
 
 Phased adoption allows IT and security teams to gain operational experience managing WebRTC infrastructure gradually. Internal feedback collected during initial phases informs network optimization, capacity sizing adjustments, and SSO integration refinements before expanding deployment across all organizational departments. This methodical rollout minimizes operational disruption while delivering secure, self-hosted communications capability.
 
@@ -325,4 +323,4 @@ If your team handles confidential, regulated, or sensitive discussions where dat
 
 By shifting away from opaque commercial SaaS licensing toward open-source WebRTC media engines running on your own compute nodes, your organization takes control of its communications infrastructure. You eliminate vendor lock-in, streamline audit boundaries, protect sensitive intellectual property from automated AI model harvesting, and change your cost model from per-seat licensing to compute and bandwidth.
 
-Ready to deploy sovereign video infrastructure for your organization? Learn more about our [self-hosted architecture and deployment options](/blog/self-hosted-video-conferencing/) or [book a technical consultation](/contact) with our engineering team.
+Ready to deploy sovereign video infrastructure for your organization? OllaSync is offered self-hosted for regulated industries. Read the [self-hosting overview](/blog/self-hosted-video-conferencing/) or [contact us](/contact) about your requirements.

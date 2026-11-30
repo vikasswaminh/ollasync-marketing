@@ -67,11 +67,9 @@ That relay decrypts the transport layer to route packets, which means a *hosted*
 1. **A per-frame E2EE mode exists.** Using insertable streams with SFrame-style per-frame encryption, media can be encrypted end-to-end so even the relay only forwards ciphertext. This is a real capability — but it is **not the default** for instant meetings, because it carries trade-offs (compatibility, some features, cost). We cover the mechanics and the trade-offs in [per-frame media encryption explained](/blog/per-frame-media-encryption-explained).
 2. **When you self-host, the relay is yours.** This is the point that actually matters for most regulated buyers. If you [self-host](/blog/self-hosted-video-conferencing/) the SFU, the media never reaches a third-party operator in the first place — the "who runs the relay?" question answers itself. Control of the infrastructure often does more for your real risk than toggling a per-frame mode on a vendor's cloud.
 
-### Documents and deal rooms: encrypted in transit, access-controlled, NDA-gated
+### Documents and files
 
-The document layer — the files shared in a deal room — is protected by **encryption in transit, granular access control and NDA gating**, with audit logging of who opened what. That is the appropriate control set for a workflow where documents must be indexed, watermarked, permissioned and revoked.
-
-We are deliberately precise here: deal-room documents are **not** client-side end-to-end encrypted in the current web flow. Client-side E2EE for documents is on our roadmap, but it is not shipped, and we will never imply otherwise. If a vendor claims their browser-based document room is "fully end-to-end encrypted" while also offering server-side search, preview and watermarking, ask how both can be true at once. Our honest position is written up on the [video meetings feature page](/features/video-meetings/).
+Treat shared documents as a separate layer from meeting media and messaging: ask whether files are protected by encryption in transit and access control only, or by client-side end-to-end encryption, and do not assume the second.
 
 ## Why "is it E2EE?" is the wrong question
 
@@ -94,7 +92,7 @@ To be clear, we're not claiming the big platforms have no encryption — they do
 - **Google Meet** offers client-side encryption on some enterprise tiers.
 - **Cisco Webex** offers an opt-in E2EE meeting mode.
 
-Credit where due: those are meaningful options. The pattern to notice is that meeting E2EE is almost universally **opt-in, not default** — which is exactly why the layered, "which channel and is it the default?" framing matters more than a marketing checkbox. Where we choose to differentiate is elsewhere: **server-blind messaging on by default**, the ability to **self-host the whole stack** so no third party is in the path, **native deal rooms**, and **operating outside the US** for buyers to whom jurisdiction matters. See the head-to-heads on [Zoom](/vs/zoom), [Microsoft Teams](/vs/microsoft-teams), [Google Meet](/vs/google-meet) and [Webex](/vs/webex).
+Credit where due: those are meaningful options. The pattern to notice is that meeting E2EE is almost universally **opt-in, not default** — which is exactly why the layered, "which channel and is it the default?" framing matters more than a marketing checkbox. Where we choose to differentiate is elsewhere: **server-blind messaging on by default**, and the ability to **self-host** so no third party is in the path. See the head-to-heads on [Zoom](/vs/zoom), [Microsoft Teams](/vs/microsoft-teams), [Google Meet](/vs/google-meet) and [Webex](/vs/webex).
 
 ## A buyer's checklist
 

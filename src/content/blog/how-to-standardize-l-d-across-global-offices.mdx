@@ -159,7 +159,7 @@ Positioned as an online meeting platform with live translation from $5 per seat 
 
 Instead of routing audio through expensive external interpretation desks, the platform translates live spoken audio into accurate native subtitles and translated audio streams in real time. 
 
-A single speaker presents in English, French, or Mandarin, and every attendee reads and hears the presentation in their chosen language with sub-second latency. What used to demand a $5,000-per-event interpretation line item is handled at a fraction of the cost, directly inside your primary webinar environment.
+A single speaker presents in English, French, or Mandarin, and every attendee reads and hears the presentation in their chosen language, a beat behind the speaker. What used to demand a $5,000-per-event interpretation line item is handled inside the meeting itself.
 
 ---
 
@@ -228,13 +228,13 @@ This legacy model fails on three fronts:
 
 ### Platform Comparison: Synchronous Infrastructure for Global Delivery
 
-To successfully **standardize L&D global** operations, the tech stack must provide native, low-latency translation at a unit cost that permits daily use, rather than reserved for quarterly events.
+To successfully **standardize L&D global** operations, the tech stack must provide native live translation at a unit cost that permits daily use, rather than reserved for quarterly events.
 
 | Capability | Legacy Web Conferencing (Zoom / Webex) | Enterprise Live Event (Teams Live / On24) | OllaSync |
 | :--- | :--- | :--- | :--- |
 | **Primary Focus** | General internal meetings | High-production marketing webinars | Global L&D & multi-lingual live sessions of up to 100 people |
-| **Real-Time Translation** | Add-on (Requires manual human interpreters or limited captions) | Limited to closed captions via Azure Cognitive Services | **Native AI audio dubbing & subtitles across 19 languages** |
-| **Language Parity** | Dependent on external staffing | High latency text-only | Simultaneous voice + text generation |
+| **Real-Time Translation** | Add-on (Requires manual human interpreters or limited captions) | Limited to closed captions via Azure Cognitive Services | **Live spoken translation & captions across 19 languages** |
+| **Language Parity** | Dependent on external staffing | High latency text-only | Each person chooses spoken translation, captions or both |
 | **Cost Profile** | Moderate base fee + High per-event interpretation cost ($2k–$5k/session) | High annual enterprise contract ($15k–$40k/year) | **From $5 per seat a month** |
 | **Bandwidth Optimization** | Standard UDP; struggles in high-packet-loss regions | CDN-backed; high initial buffering | Runs in the browser |
 | **Deployment Time** | Weeks (due to human resource booking) | Days (complex technical set-up) | **Browser-based, nothing to install** |
@@ -247,19 +247,16 @@ The primary barrier to running uniform, live training has always been cost-per-s
 
 OllaSync changes this equation by embedding 19-language AI translation natively into the meeting platform.
 
-#### 1. Real-Time Acoustic and Semantic Processing
-Unlike bolt-on captioning tools that process audio through an external API and spit out desynchronized text, OllaSync handles speech-to-text, translation, and localized audio synthesis natively. When an instructor speaks in Chicago, learners in Tokyo, São Paulo, and Munich receive translated audio and subtitles synchronized to the presenter's video feed.
+#### 1. Live Translation Inside the Meeting
+When an instructor speaks in Chicago, learners in Tokyo, São Paulo, and Munich can follow in their own language as spoken translation or live captions. Translation runs a beat behind the speaker, like listening through an interpreter.
 
 #### 2. Radical Reduction in Delivery Cost
-OllaSync includes live voice translation from $5 per seat a month. By automating the multi-language audio pipeline without requiring external services or human agency retainers, OllaSync reduces the need to pay for separate interpretation. 
+OllaSync includes live voice translation from $5 per seat a month. Because translation is built into the meeting, OllaSync reduces the need to pay for separate interpretation. 
 
 Instead of rationing global sessions, L&D departments can deliver localized, live training weekly. Regional teams get the same quality of instruction as headquarters, without the six-figure annual overhead.
 
 #### 3. Zero-Overhead Regional Standardization
 Achieving standard outcomes requires operational simplicity. With OllaSync, the presenter manages a single stream. There are no secondary audio channels to configure, no independent regional sessions to manage, and no post-production video editing to hardcode subtitles for on-demand playback. 
-
-The platform generates the multi-language recorded archives automatically upon broadcast completion, instantly ready for your centralized LMS.
-
 ---
 
 ### Technical Checklist: Auditing Your Global L&D Infrastructure

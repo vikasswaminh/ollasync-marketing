@@ -200,7 +200,7 @@ To see how platforms handle the intersection of cognitive UX and infrastructure,
 
 OllaSync is an online meeting platform with live translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), and it integrates native 19-language AI translation directly into the meeting.
 
-Instead of daisy-chaining three disparate third-party APIs (Speech-to-Text $\rightarrow$ Translation $\rightarrow$ Output), OllaSync translates the speaker inside the meeting itself. 
+Instead of adding separate third-party translation tools, translation is part of the meeting itself. 
 
 ```
 [Host Audio Stream]
@@ -211,7 +211,7 @@ Instead of daisy-chaining three disparate third-party APIs (Speech-to-Text $\rig
        │  └─ Translated captions
        │
        ▼
-[19 Native Language Streams Delivered to End-Users]
+[Each listener's chosen language (19 available, up to 5 per session)]
 ```
 
 #### Why This Matters for the Psychology of Learning
@@ -291,7 +291,7 @@ Traditional translation models create an economic wall. If testing the LATAM, DA
 
 This is where infrastructure efficiency disrupts pipeline acquisition. **OllaSync** is an online meeting platform with live translation from $5 per seat a month, which addresses this bottleneck. 
 
-Instead of bolting expensive human-routing audio channels onto legacy webinar platforms, OllaSync integrates native 19-language AI translation straight into the browser interface. It removes the per-language interpreter cost, allowing a single host to speak to participants in Tokyo, Berlin, São Paulo, and San Francisco in a meeting of up to 100 people.
+Instead of bolting expensive human-routing audio channels onto legacy webinar platforms, OllaSync builds 19-language AI translation into the browser-based meeting. It removes the per-language interpreter cost, allowing a single host to speak to participants in Tokyo, Berlin, São Paulo, and San Francisco in a meeting of up to 100 people.
 
 ---
 
@@ -376,11 +376,11 @@ Key deployment advantages include:
 
 ### Step 3: Architect Sessions for Multilingual Delivery
 
-A multilingual delivery platform requires adjusted presentation pacing. To maximize comprehension across all 19 languages supported by OllaSync:
+A multilingual delivery platform requires adjusted presentation pacing. To maximize comprehension in whichever of OllaSync's 19 languages you use:
 
-1. **Slow Down Cadence to 130–140 Words Per Minute:** This gives AI synthesis engines time to process idioms, complex terminology, and syntax structures without latency spikes.
+1. **Slow Down Cadence to 130–140 Words Per Minute:** This gives translation time to keep up with idioms, complex terminology, and syntax structures.
 2. **Declutter Presentation Decks:** Let the translated speech carry the semantic weight. Keep text on screen minimal to avoid visual split-attention effects.
-3. **Normalize Multilingual Q&A:** Encourage attendees to post questions in their native language. OllaSync translates inbound queries directly for the presenter and delivers the answer back in the attendee's target language.
+3. **Normalize Multilingual Q&A:** Encourage attendees to ask questions, and repeat each question aloud for the group. OllaSync translates the presenter's spoken answer for each attendee in their chosen language.
 
 ---
 
@@ -421,7 +421,7 @@ Mastering the core concept in their native language first builds a solid mental 
 
 ### Which 19 languages does OllaSync support, and how should we prioritize them?
 
-OllaSync supports the world's most widely spoken business languages, covering tier-one markets across Europe, Asia, and the Americas—including Spanish, Mandarin Chinese, Japanese, German, French, Portuguese, and Korean. 
+OllaSync supports English, Spanish, French, Hindi, German, Chinese, Japanese, Portuguese, Arabic, Russian, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Punjabi and Urdu. Up to 5 can be used in one session. 
 
 Prioritize deployment based on your operational friction points:
 

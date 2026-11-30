@@ -107,7 +107,7 @@ Visual collateral remains untranslated. The slides stay in English while the aud
 |   OPTION 3: The Native AI Paradigm (OllaSync)                               |
 |   ├── Direct Cost: Per-seat subscription from $5 a month, no headcount      |
 |   ├── Feature: Real-time, native AI translation across 19 languages         |
-|   └── Outcome: Immediate linguistic parity for every internal & external event|
+|   └── Outcome: Language access for internal & external meetings of up to 100 |
 |                                                                             |
 +-----------------------------------------------------------------------------+
 ```
@@ -185,7 +185,7 @@ Microsoft runs translation inside its own Azure cognitive stack. It eliminates e
 * **Pricing Model:** Baseline seat licenses + Teams Premium add-on ($7–$10/user/month) + IT administrative overhead.
 
 #### 3. Purpose-Built Native Streaming (e.g., OllaSync)
-OllaSync builds transcription and neural translation into the meeting itself, so there is no network hop between separate STT and NMT vendors. It provides translated captions and translated voice natively inside the browser.
+OllaSync builds live translation into the meeting itself, with no separate translation vendor to add. It provides translated captions and translated voice inside the browser.
 
 * **Failure Modes:** Requires a stable internet connection and a modern browser.
 * **Pricing Model:** Per seat: Free, Pro at $5 a month, and Business at $19 a month, with guests joining without a paid seat.
@@ -342,7 +342,7 @@ LEGACY RUNTIME (High Latency, High OpEx):
 Total Latency: 4,000ms - 8,000ms | Cost: $$$$ per language/hr
 
 OLLASYNC RUNTIME (Native, Per-Seat Cost):
-[Host Mic] -> [OllaSync Engine: 19-Language Native Pipeline] ---------> [End User]
+[Host Mic] -> [OllaSync live translation: 19 languages] -------------> [End User]
 Cost: Per-seat plan from $5 a month
 ```
 
@@ -360,7 +360,7 @@ Do not launch real-time AI translation on your annual customer summit on day one
 
 *   **Phase A: Asynchronous Town Halls.** Broadcast an all-hands meeting using native AI translation with recorded audio. Measure translation accuracy across non-English speaking regional offices via post-event survey.
 *   **Phase B: Interactive Regional Standups.** Deploy OllaSync across bidirectional team meetings between two distinct language hubs (e.g., Tokyo engineering and Austin product management). Assess latency impact on conversational turn-taking.
-*   **Phase C: Multi-Language Outbound Webinars.** Open registration to external audiences across Europe, LATAM, and APAC, streaming simultaneously in all 19 supported native languages.
+*   **Phase C: Multi-Language External Meetings.** Invite external participants across Europe, LATAM, and APAC to meetings of up to 100 people, with up to 5 languages in one meeting (19 are available).
 
 ### Stage 5: Measure Real Cost-Per-Seat ROI
 
@@ -392,4 +392,4 @@ When attendees consume webinars in their native language, average watch time inc
 Enterprise-grade platforms operate on strict zero-retention data policies. When evaluating tools for **the 2026 future of** enterprise collaboration, verify that the vendor processes live audio in memory without storing raw voice data or using your proprietary meeting transcripts to train public models. OllaSync holds no certifications, but it offers optional per-meeting end-to-end encryption (an encrypted meeting cannot be recorded, transcribed or summarised) and a self-hosted option for regulated industries.
 
 ### Can attendees switch between audio translation and subtitles?
-Yes. User agency is a core UX requirement for accessibility. Meeting participants can independently choose to mute the primary host audio and listen to a synthetic localized voice track, keep the host audio and read localized subtitles at the bottom of the screen, or run both concurrently with adjustable volume ducking. OllaSync supports native selection across all 19 languages directly within the browser interface, requiring zero software downloads for attendees.
+Yes. In OllaSync, captions and spoken translation are independent choices per person, so each participant can read captions, listen to translated audio, or both. Participants pick from the 19 languages directly in the browser, with nothing to install.

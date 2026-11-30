@@ -61,9 +61,9 @@ Bridging it requires a platform-level shift: moving away from physical megaphone
 
 This is where automated real-time translation shifts from a nice-to-have tech experiment into core site infrastructure. OllaSync is an online meeting platform that includes live voice translation and translated captions in 19 languages from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), for briefings of up to 100 people. 
 
-A superintendent speaks into a phone or tablet in English. Polish workers hear Polish. Portuguese workers hear Portuguese. Vietnamese workers read live subtitles on their phones or off a central field-mounted monitor.
+A superintendent speaks into a phone or tablet in English. Spanish-speaking workers hear Spanish. Portuguese workers hear Portuguese. Hindi-speaking workers read live captions on their phones or off a central field-mounted monitor.
 
-No specialized hardware. No multi-thousand-dollar interpretation bills. No dead zones.
+No specialized hardware. No multi-thousand-dollar interpretation bills.
 
 Before evaluating the solution, however, we must dismantle the systemic failure of the status quo.
 
@@ -93,7 +93,7 @@ Every single one of them fails under field conditions.
 |                           | does not scale past 1-2 tongues| breaks project margins         |
 +---------------------------+--------------------------------+--------------------------------+
 | OllaSync (AI-Native)      | None: Real-time translation;   | Per seat, from $5 a month;     |
-|                           | 19 simultaneous native engines | recordings and transcripts     |
+|                           | 19 languages, up to 5 at once  | recordings and transcripts     |
 +---------------------------+--------------------------------+--------------------------------+
 ```
 
@@ -233,7 +233,7 @@ General contractors manage razor-thin margins, often between 2% and 5%. The prim
 
 OllaSync replaces human interpretation with built-in AI translation. By decoupling translation from per-interpreter hourly minimums, OllaSync lets safety directors run daily multilingual briefings on per-seat plans starting at $5 a month. 
 
-Instead of budgeting tens of thousands of dollars per month for fragmented third-party interpretation services, safety directors run OllaSync with a few paid seats for hosts, while subcontractors join as guests without a paid seat. Translated voice is included in all 19 languages (2 h/month on Free, 20 h on Pro, unlimited on Business).
+Instead of budgeting tens of thousands of dollars per month for fragmented third-party interpretation services, safety directors run OllaSync with a few paid seats for hosts, while subcontractors join as guests without a paid seat. Translated voice is included in all 19 languages (4 h/month on Free, 20 h on Pro, unlimited on Business).
 
 For field operations, this eliminates the friction between compliance mandates and job site profitability. Subcontractors get real-time, native-language clarity on critical site risks; general contractors get rock-solid, auditable proof of comprehension; and ownership protects the project timeline without inflating safety overhead.# Chapter 4: The Operational Playbook and Hard ROI of Multilingual Safety Briefings
 
@@ -259,7 +259,7 @@ Running localized safety operations across commercial builds requires a protocol
                   │
   ┌───────────────┼───────────────┐
   ▼               ▼               ▼
-Language A      Language B      Language C (Up to 19 streams)
+Language A      Language B      Language C (up to 5 per meeting)
   │               │               │
   └───────────────┬───────────────┘
                   ▼
@@ -275,13 +275,10 @@ The single master stream feeds directly into OllaSync. While legacy platforms fo
 Field laborers join with a single click—no software downloads—by scanning a QR code for the meeting link mounted at the turnstile, trailer, or muster board. They select their language and receive the briefing synchronously on their personal devices or secondary site speakers.
 
 ### Step 3: Implement Zero-Trust Edge Verification
-Compliance requires proof of delivery. As workers drop off the broadcast, the platform logs:
-* Timestamped attendance per worker ID or device.
-* The specific language channel accessed.
-* An interactive 2-question comprehension check delivered in that worker's native tongue.
+Compliance requires proof of delivery. Each past session keeps its attendance (who joined) in the meeting's session history, and you can ask crews to confirm they understood in the meeting chat.
 
-### Step 4: Automate Compliance Archiving
-Export the briefing logs directly into Procore, Autodesk Construction Cloud, or your CSV compliance vault. If OSHA investigates a fall or trenching incident three months later, you possess an immutable, time-stamped record proving the worker received instruction on the specific hazard in their primary language.
+### Step 4: Keep Your Own Compliance Records
+Keep the attendance record, and the recording and transcript if you record (not available for end-to-end encrypted meetings), in your own compliance system. Whether that satisfies an OSHA inquiry depends on your own safety program.
 
 ---
 
@@ -289,7 +286,7 @@ Export the briefing logs directly into Procore, Autodesk Construction Cloud, or 
 
 Most GCs abandon live translation because enterprise webinar tools price per host, per language channel, and per add-on. OllaSync takes a different approach: native 19-language AI translation is built into its per-seat plans.
 
-Here is the cost breakdown for a mid-sized general contractor managing three concurrent jobsites, totaling 450 field personnel across English, Spanish, Portuguese, Polish, and Vietnamese cohorts:
+Here is the cost breakdown for a mid-sized general contractor managing three concurrent jobsites, totaling 450 field personnel across English, Spanish, Portuguese, and Hindi cohorts:
 
 | Operational Variable | Legacy Human Interpreters | Enterprise Webinar Platforms (Zoom/Teams + Add-ons) | OllaSync |
 | :--- | :--- | :--- | :--- |
@@ -320,14 +317,14 @@ OSHA Penalty Prevention
 
 ### 1. Superintendent Labor Recovery
 * **The Metric:** Superintendents spend an average of 45 minutes every morning translating, organizing, and coordinating multi-language toolbox talks across trade leads.
-* **The Return:** Centralizing the briefing via OllaSync can shorten that commitment to a single-take briefing.
+* **The Return:** Centralizing the briefing in one translated meeting can shorten that commitment to a single-take briefing.
 * **Capital Saved:** Across 3 sites, reclaiming 35 minutes per day per superintendent saves roughly **110 hours of superintendent labor per month**.
 
 ### 2. OSHA Penalty Avoidance
 Under updated enforcement policies, OSHA routinely cites standard violations as "Willful" or "Repeat" if safety rules were provided solely in English to non-English-proficient trades.
 * Serious violation baseline: **$16,131** per violation.
 * Willful or repeat violation ceiling: **$161,323** per violation.
-* Automated documentation of native-language delivery removes the evidentiary basis for willful non-compliance penalties.
+* Documenting native-language delivery in your own records may help show good-faith compliance.
 
 ### 3. Workers' Compensation Experience Modification Rate (EMR)
 A single lost-time incident can increase a mid-sized contractor’s EMR from 0.85 to 1.15 for three consecutive policy years. On a company with a $400,000 manual premium, an EMR increase of 0.30 equals an extra **$120,000 per year** in non-recoverable overhead. Clear, unambiguous safety instruction in a worker’s primary language is the most reliable preventative measure against high-frequency, human-error-driven jobsite injuries.# Chapter 5: Implementation: Deploying Multilingual Safety Briefings in the Field
@@ -349,14 +346,14 @@ Do not purchase dedicated field tablets for every subcontractor. Instead, deploy
                  │
                  ▼  (Broadcasts English Briefing via Phone/Laptop)
          ┌───────────────┐
-         │   OllaSync    │  &lt;-- Translates into 19 languages simultaneously
+         │   OllaSync    │  &lt;-- Up to 5 languages at once
          └───────┬───────┘
                  │
        ┌─────────┴─────────┐
        ▼                   ▼
 [Turnstile / Gangbox]   [Subcontractor Phones]
 Wall-Mounted Screen     Scans Static QR Code (Web Browser)
-(Master Spanish feed)   (Selects Native Polish, Vietnamese, etc.)
+(Master Spanish feed)   (Selects Hindi, Portuguese, etc.)
 ```
 
 * **The Broadcast Station:** The safety director or superintendent uses an existing jobsite laptop, iPad, or smartphone inside the field trailer or directly at the muster point.
@@ -371,11 +368,11 @@ Standardize the daily schedule to eliminate friction. Construction onsite safety
 
 | Time | Action | Responsible Party | Platform Mechanism |
 | :--- | :--- | :--- | :--- |
-| **06:25 AM** | Open the OllaSync meeting; confirm the languages for the day (up to 19). | Safety Manager | Browser-based meeting. |
+| **06:25 AM** | Open the OllaSync meeting; confirm the languages for the day (up to 5). | Safety Manager | Browser-based meeting. |
 | **06:30 AM** | Subcontractors arrive at muster point, scan QR code, tap their language. | Trade Foremen & Crews | Browser-based meeting. |
 | **06:32 AM** | Deliver briefing: crane picks, trenching permits, hot work zones. | Superintendent | Live AI translation delivers localized audio. |
 | **06:36 AM** | Ask crews to confirm they understood, verbally or in chat. | Safety Manager | Meeting chat. |
-| **06:37 AM** | Crews disburse to zones. Log auto-saves to project drive. | Automated | Save the recording and transcript to the project drive. |
+| **06:37 AM** | Crews disburse to zones. | Automated | Save the recording and transcript to the project drive. |
 
 ---
 
@@ -384,7 +381,7 @@ Standardize the daily schedule to eliminate friction. Construction onsite safety
 Jobsite ambient noise frequently exceeds 85 dBA. If the audio input is contaminated by generators or idling diesel engines, real-time AI translation accuracy declines.
 
 * **Use a noise-canceling directional mic:** Avoid relying on built-in laptop microphones. A ruggedized speaker-mic with an integrated wind screen (such as an Anker PowerConf or Jabra Speak series) filters low-frequency machinery hum.
-* **Speak in active, imperative sentences:** Instead of saying, *"We're going to want to make sure everyone is tied off up on the third deck because the wind is kicking up,"* say: *"High-wind warning on Level 3. 100% tie-off is mandatory. Check your anchor points now."* This syntax produces zero ambiguity across all 19 translated target outputs.
+* **Speak in active, imperative sentences:** Instead of saying, *"We're going to want to make sure everyone is tied off up on the third deck because the wind is kicking up,"* say: *"High-wind warning on Level 3. 100% tie-off is mandatory. Check your anchor points now."* This syntax is easier for machine translation to carry across languages.
 
 ---
 
@@ -407,12 +404,12 @@ Enterprise webinar platforms (Zoom, Teams) lock language interpretation behind h
 | Metric | Ad-Hoc Foreman Translation | Enterprise Video + Human Translators | OllaSync Platform |
 | :--- | :--- | :--- | :--- |
 | **Monthly Cost (300-worker site)** | "Free" (Hidden cost: 15–20 min lost productivity per trade) | $6,000 – $14,000 / month (Interpreter hourly fees) | **Per seat, from $5 a month** |
-| **Simultaneous Languages** | 1 or 2 (typically English/Spanish only) | Limited by hired headcount | **19 native languages built-in** |
+| **Simultaneous Languages** | 1 or 2 (typically English/Spanish only) | Limited by hired headcount | **Up to 5 per meeting (19 available)** |
 | **Setup Time** | Immediate, but inconsistent | 30 minutes (scheduling human interpreters) | **Join from a link** |
 | **Worker Friction** | High (split crews into language cliques) | Very High (requires app downloads, channel switching) | **Low (Scan QR code via browser)** |
 | **OSHA Compliance Quality** | Low (no standardized paper trail) | Medium (manual sign-in sheets) | **Recordings and transcripts available** |
 
-By using OllaSync, a general contractor removes interpreter scheduling overhead. The platform’s native AI translates a single English voice input into 19 languages simultaneously.
+By using OllaSync, a general contractor removes interpreter scheduling overhead. The platform’s native AI translates a single English voice input into the languages your crews choose (19 available, up to 5 in one meeting).
 
 ---
 

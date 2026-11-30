@@ -250,9 +250,9 @@ A successful deployment maps physiological signals to live instruction in under 
        │ (Secure WebSockets / JSON Telemetry)
        ▼
 [Telemetry Aggregator & Normalization Engine]
-       │ (Webhooks / REST API)
+       │ (your own application)
        ▼
-[OllaSync Meeting] ◄── [Multi-Language Stream]
+[OllaSync Meeting] ◄── [Live translation per listener]
        │
        ▼
 [Instructor HUD / Automated Intervention Triggers]
@@ -306,7 +306,7 @@ Biometrics reveal universal human states. A spike in sympathetic nervous system 
 
 However, addressing that overload requires native linguistic precision.
 
-OllaSync integrates **native 19-language AI translation** directly into the core stream. When an instructor identifies an attention drop across a global cohort, interventions are delivered in the learner's native language, without the high costs of human interpreters. 
+OllaSync builds **19-language AI translation** into the meeting. When an instructor identifies an attention drop across a global cohort, interventions are delivered in the learner's native language, without the high costs of human interpreters. 
 
 By running **the integration of wearables** on top of OllaSync, you can avoid a separate simultaneous localization cost in global distance education.
 
@@ -418,7 +418,7 @@ Enforce these three architectural rules during implementation:
 
 1. **Zero-Knowledge Cloud Relays:** Telemetry should be processed ephemerally. Your backend should write aggregated cohort averages—not raw, individual biological records—to long-term storage.
 2. **Client-Side Identity Stripping:** Strip PII (Personally Identifiable Information) before transmitting telemetry packets. Map the student's wearable MAC address to a transient session hash (`SessionToken_a8f9`) rather than their name or institutional email.
-3. **Explicit Consent & Opt-In Hardware Fallbacks:** Provide clear UI fallbacks. If a student declines wearable tracking, the OllaSync virtual classroom environment continues to function identically, inferring active participation strictly via software-level interactions (chat, polls, and native response widgets).
+3. **Explicit Consent & Opt-In Hardware Fallbacks:** Provide clear UI fallbacks. If a student declines wearable tracking, the OllaSync virtual classroom environment continues to function identically, inferring active participation strictly via software-level interactions (such as chat and questions).
 
 ---
 

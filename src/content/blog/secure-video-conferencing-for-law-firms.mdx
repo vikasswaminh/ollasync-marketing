@@ -10,8 +10,8 @@ author: "Amit Mishra"
 takeaways:
   - "Consumer video tools put privileged conversations and documents on a vendor's cloud — a real confidentiality and privilege exposure for law firms."
   - "Require server-blind E2EE messaging, encrypted meetings, NDA-gated deal rooms, view-only watermarking, audit logs and self-host or EU residency."
-  - "Be precise: messaging is E2EE and server-blind; meeting media is encrypted in transit to a relay you can own; documents are access-controlled and NDA-gated, not client-side E2EE yet."
-  - "The strongest posture keeps privileged material inside your own trust boundary — self-hosted or EU-resident — with the operator out of the path."
+  - "Be precise: messaging is E2EE and server-blind; meetings can optionally be end-to-end encrypted per meeting, and an encrypted meeting cannot be recorded or transcribed."
+  - "The strongest posture keeps privileged material inside your own trust boundary — self-hosted where needed — with the operator out of the path."
 keywords: ["secure video conferencing for law firms", "video conferencing for lawyers", "law firm video security", "legal video confidentiality"]
 ---
 
@@ -51,9 +51,9 @@ A useful test for any tool a firm is evaluating: <em>if the provider received a 
 
 Vendors — including us — should never wave the word "encrypted" over an entire product. Different parts of any real platform protect different things in different ways, and for privileged work you need to know exactly which is which. Here is the honest breakdown for OllaSync:
 
-- **Messaging is end-to-end encrypted and server-blind by default.** It's built on the open [IETF MLS standard (RFC 9420)](/security) via an independently audited open-source library. We hold no keys and cannot read message content. Note that message *metadata* — who is in a conversation, and when — is still visible to the service; E2EE protects content, not the fact that a conversation happened.
-- **Meeting media is encrypted in transit** with DTLS-SRTP to the media relay. When you self-host, that relay is *yours*, so the media never reaches an outside operator. A per-frame end-to-end encryption mode exists for keeping even the relay blind; it is a deliberate mode, **not** the default, so we won't claim all video is always E2EE.
-- **Documents in deal rooms are encrypted in transit, access-controlled and NDA-gated** — but they are **not** client-side end-to-end encrypted yet. That means the service can, technically, access document contents to enforce permissions and watermarking. Access controls, NDA gating and audit logs are strong confidentiality tools, but they're a different guarantee from E2EE, and counsel should treat them as such.
+- **Messaging is end-to-end encrypted and server-blind by default.** It's built on the open [IETF MLS standard (RFC 9420)](/security). We hold no keys and cannot read message content. Note that message *metadata* — who is in a conversation, and when — is still visible to the service; E2EE protects content, not the fact that a conversation happened.
+- **Meetings can be end-to-end encrypted, per meeting, as an option.** It is a deliberate mode, **not** the default, so we won't claim all video is always E2EE. An encrypted meeting cannot be recorded, transcribed or summarised.
+- **Data handling is described on the [security](/security) page**: encryption in transit, access control and audit logging, with a data-processing agreement available at [/dpa/](/dpa/). OllaSync holds no certifications.
 
 We keep this breakdown current on the [security](/security) page precisely so that no one on your side has to guess. For privileged work, the distinction between "the provider can't read it" and "the provider is contractually and technically restricted from reading it" is exactly the sort of thing that belongs in your risk assessment.
 
@@ -61,21 +61,21 @@ We keep this breakdown current on the [security](/security) page precisely so th
 
 Encryption controls *who can read* content. Self-hosting controls *who holds the infrastructure*. For privileged material, combining them is what tightens the boundary the most.
 
-When a firm runs the platform on its own infrastructure — or on a single-tenant, EU-resident instance — privileged calls, deal-room documents and audit trails stay inside controls the firm already governs. There's no external operator to compel, no default egress, and no cross-border cloud in the path. That's the posture we point law firms toward, and it composes cleanly with the server-blind messaging above: the operator can't read your privileged chat, and when you self-host, the operator isn't in your media or document path at all.
+OllaSync is offered as a cloud service and also self-hosted for regulated industries, including legal. When a firm runs the platform on its own infrastructure, privileged calls stay inside controls the firm already governs.
 
-For matters that involve outside parties — opposing counsel, buyers in a transaction, expert witnesses — the [deal rooms](/features/video-meetings/) add the NDA gate, per-viewer watermarking and revocable, logged access that make it defensible to share sensitive documents without losing control of them.
+OllaSync is also built for multilingual client matters: each participant can follow a meeting in their own language, as live captions or spoken audio. This is machine translation, not a substitute for a certified interpreter in a formal proceeding.
 
 ## Putting it into practice
 
 A pragmatic rollout for a firm looks like this:
 
 1. **Map your matters to sensitivity.** Routine scheduling calls and privileged strategy sessions don't need the same controls; decide which matters demand the full checklist.
-2. **Set defaults that fail safe.** Server-blind messaging on by default, view-only and watermarking on by default in deal rooms, recording off unless explicitly chosen.
-3. **Decide your deployment boundary.** For the most sensitive practices, choose self-hosted or EU-resident single-tenant so privileged material never sits on a foreign cloud.
+2. **Set defaults that fail safe.** Recording off unless explicitly chosen, and end-to-end encryption on for the most sensitive meetings.
+3. **Decide your deployment boundary.** For the most sensitive practices, choose a self-hosted deployment so privileged material never sits on a foreign cloud.
 4. **Keep the audit trail.** Ensure access logs are retained and exportable, so you can demonstrate who touched privileged material and when.
 
 ## The bottom line
 
-Protecting client confidentiality in a video-and-documents world isn't about finding a tool that says "encrypted" on the box. It's about matching the trust model to the obligation: server-blind messaging the provider can't read, meetings encrypted to a relay you can own, deal rooms that gate documents behind NDAs with watermarking and logs, and a deployment boundary — self-hosted or EU-resident — that keeps privileged material out of a foreign cloud. Insist on precision about what each control actually guarantees, and privilege stays protected by design rather than by hope.
+Protecting client confidentiality in a video-and-documents world isn't about finding a tool that says "encrypted" on the box. It's about matching the trust model to the obligation: server-blind messaging the provider can't read, optional end-to-end encrypted meetings, audit logs, and a deployment boundary — self-hosted where needed — that keeps privileged material out of a foreign cloud. Insist on precision about what each control actually guarantees, and privilege stays protected by design rather than by hope.
 
-For the deeper technical picture, read the pillar guide to [end-to-end encrypted video conferencing](/blog/end-to-end-encrypted-video-conferencing). To see how this maps to legal practice, visit the [legal use case](/use-cases/legal), explore [deal rooms](/features/video-meetings/) for NDA-gated document sharing, and check exactly what each layer protects on our [security](/security) page.
+For the deeper technical picture, read the pillar guide to [end-to-end encrypted video conferencing](/blog/end-to-end-encrypted-video-conferencing). To see how this maps to legal practice, visit the [legal use case](/use-cases/legal), and check exactly what each layer protects on our [security](/security) page.

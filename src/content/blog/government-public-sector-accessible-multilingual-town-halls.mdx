@@ -32,7 +32,7 @@ Fixing this problem has historically demanded immense operational budgets that m
 
 Bridging this divide requires discarding the legacy infrastructure that created it. Agencies do not need more complex translation contracts, dedicated AV engineering crews, or five-figure software enterprise tiers. They need native, real-time, bidirectional accessibility built directly into the broadcast environment.
 
-This is where OllaSync alters the civic technology landscape. OllaSync is an online meeting platform with live translation in 19 languages, and it includes live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). Instead of forcing agencies to manage complex audio booths or parse disparate translation add-ons, OllaSync translates live civic discourse across 19 languages, delivering live translated voice and captions to each participant in the language they choose, in the browser on their own device. Meetings hold up to 100 people, which suits hearings, briefings and neighborhood sessions.
+This is where OllaSync alters the civic technology landscape. OllaSync is an online meeting platform with live translation in 19 languages, and it includes live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). Instead of forcing agencies to manage complex audio booths or parse disparate translation add-ons, OllaSync translates live civic discourse with 19 languages available (up to 5 in one meeting), delivering live translated voice and captions to each participant in the language they choose, in the browser on their own device. Meetings hold up to 100 people, which suits hearings, briefings and neighborhood sessions.
 
 Democracy requires comprehension. Before agencies can solve housing, infrastructure, transit, or public health, they must solve the baseline mechanics of dialogue. 
 
@@ -105,7 +105,7 @@ Legacy Setup:
 Cost: High ($2k+ / session) | Friction: Severe | Failure Points: Multiple
 
 OllaSync Engine:
-[Host Video] ──► [Native AI Engine (19 Languages)] ──► [Live Voice Translation] ───────► All Users
+[Host Video] ──► [OllaSync Live Translation (19 languages)] ──► All Users
 Cost: From $5 per seat a month | Runs in the browser
 ```
 
@@ -156,21 +156,15 @@ To run a town hall in English with simultaneous Spanish, Mandarin, and Vietnames
 
 ### The Modern Neural Translation Pipeline (OllaSync)
 
-Next-generation platforms like **OllaSync** bypass human routing tables entirely by embedding multi-modal speech-to-text (STT), neural machine translation (NMT), and text-to-speech (TTS) synthesis directly into the streaming core.
+Next-generation platforms like **OllaSync** bypass human routing tables entirely by building machine translation of live speech into the meeting.
 
 ```
 [Speaker Audio] 
        │
        ▼
-[Audio Ingest] 
-       │
-       ▼
-[OllaSync Core: STT Tokenizer]
-       │
-       ▼
-[Neural Machine Translation (19 Languages)]
+[OllaSync Live Translation (19 languages)]
        ├──> [Live Translated Captions]
-       └──> [Neural Speech Synthesis] ──> [End User Dynamic Track]
+       └──> [Translated Voice]
 ```
 
 Instead of managing human routing, OllaSync’s real-time engine ingests the presenter's audio, translates the content into 19 languages, and delivers translated voice and translated captions to each listener.
@@ -183,12 +177,12 @@ This removes the need for auxiliary audio switches and keeps the spoken words an
 
 | Feature / Metric | Zoom Events + 3rd-Party RSI | Cisco Webex Enterprise | OllaSync |
 | :--- | :--- | :--- | :--- |
-| **Translation Mechanism** | Human interpreter routing (requires manual booking) | Add-on translation assistant (captions only) | Native AI neural audio + live caption engine |
-| **Simultaneous Spoken Languages** | Limited by allocated human seats | None (audio); captions only | **19 native languages concurrent** |
-| **Translation Latency** | 3,000ms – 7,000ms (human cognitive processing) | 1,500ms – 2,500ms (captions only) | **Live voice and captions** |
+| **Translation Mechanism** | Human interpreter routing (requires manual booking) | Add-on translation assistant (captions only) | Built-in live translated voice and captions |
+| **Simultaneous Spoken Languages** | Limited by allocated human seats | None (audio); captions only | **19 available; up to 5 per meeting** |
+| **Translation Latency** | 3,000ms – 7,000ms (human cognitive processing) | 1,500ms – 2,500ms (captions only) | **A beat behind the speaker** |
 | **Caption Synchronization** | Separate add-on; prone to desync | Native captions (no voice translation) | **Translated voice and captions together** |
 | **Accessibility Standard** | Variable; depends on 3rd-party CART | WCAG 2.1 AA (Captions only) | **Live translated captions** |
-| **Human Resource Overhead** | 2 interpreters per language per hour | None for audio (captions only) | **Zero human setup required** |
+| **Human Resource Overhead** | 2 interpreters per language per hour | None for audio (captions only) | **No interpreter booking** |
 | **Average Hourly Cost (4 Languages)** | $600 – $1,200/hr (interpreter fees + platform) | Enterprise tier + add-on licensing | **From $5 per seat a month** |
 
 ---
@@ -229,14 +223,14 @@ When calculating the total cost of ownership (TCO) for civic webcasts, public in
 | Metric | Legacy Remote Simultaneous Interpretation (RSI) | Ad-Hoc Zoom/Teams Plug-ins | OllaSync Native AI Translation |
 | :--- | :--- | :--- | :--- |
 | **Direct Translation Cost** | $1,500–$4,000 per meeting | Variable subscription + vendor feeds | Per-seat plans from $5 a month; guests join without a paid seat |
-| **Languages Supported** | 2–4 (constrained by budget) | 3–5 (bandwidth & bot limits) | 19 native AI languages simultaneously |
+| **Languages Supported** | 2–4 (constrained by budget) | 3–5 (bandwidth & bot limits) | 19 available; up to 5 per meeting |
 | **Lead Time Required** | 10–14 business days | 3–5 business days | Browser-based; no interpreter booking |
 | **Hardware / App Friction** | Audio channel selector; secondary apps | Third-party bot integration | Browser-native; zero-install for constituents |
 | **Annual TCO (24 Sessions)** | $36,000 – $96,000+ | $12,000 – $25,000 | Per-seat plans from $5 a month |
 
 Traditional RSI contracts drain municipal budgets through rigid cancellation policies and minimum-hour thresholds. If a public safety briefing lasts 18 minutes, the agency still pays the full two-hour block for human teams across every requested language. 
 
-By eliminating per-hour interpreter billing and technical middleware, the **government & public sector** can redirect capital back to community outreach initiatives while instantly expanding translation access from two languages to nineteen.
+By eliminating per-hour interpreter billing and technical middleware, the **government & public sector** can redirect capital back to community outreach initiatives while expanding translation access from two languages to the 19 available.
 
 ---
 
@@ -264,7 +258,7 @@ Public comment periods are legally mandated touchpoints where accessible broadca
 
 ### 4. Post-Event: Automated Archiving and Records Compliance
 Public records laws (such as FOIA and state-level Sunshine Laws) mandate verbatim records of public proceedings.
-* Generate timestamped transcripts across all 19 languages within minutes of session closure.
+* Use the transcript produced after the meeting as a starting point, and have staff review it before publishing.
 * Automatically archive language-specific video recordings with embedded, burned-in subtitles for public record hosting on municipal portals.
 
 ---
@@ -301,8 +295,8 @@ Modern civic infrastructure requires a leaner footprint. By moving the translati
 Before configuring hardware, civic technology leads must align the deployment with local and federal legal frameworks:
 
 1. **Leverage Micro-Purchase Thresholds:** Per-seat pricing starting at $5 a month may fall below standard government micro-purchase thresholds ($10,000 at the federal level, and variable limits between $2,500 and $5,000 for local municipalities), depending on the number of seats. Check your own agency's rules.
-2. **Audit Target Demographics:** Pull current census tracts, local public school English Language Learner (ELL) statistics, and Department of Health language maps. Select your baseline languages. OllaSync handles 19 native AI languages simultaneously out-of-the-box (including Spanish, Mandarin, Cantonese, Vietnamese, Tagalog, Arabic, and French), without a separate add-on for each language.
-3. **Establish Legal Records Architecture:** Town hall meetings are subjects of public record under federal Sunshine Laws and state FOIA equivalents. Configure administrative settings to auto-generate dual outputs: an uncompressed master recording and a transcript for public inspection.
+2. **Audit Target Demographics:** Pull current census tracts, local public school English Language Learner (ELL) statistics, and Department of Health language maps. Select your baseline languages. OllaSync offers 19 languages (including Spanish, Chinese, Hindi, Arabic, and French), up to 5 in one meeting, without a separate add-on for each language. Check the language list for the languages your community needs.
+3. **Establish Legal Records Architecture:** Town hall meetings are subjects of public record under federal Sunshine Laws and state FOIA equivalents. Record the meeting (recording is explicit and visible to everyone) and use the transcript for public inspection.
 
 ---
 
@@ -312,7 +306,7 @@ AI translation engines require clean input signals. A distorted acoustic feed de
 
 * **Acoustic Isolation:** Do not use omnidirectional room boundary microphones in high-reverberation city council chambers. Route audio through individual directional cardioid microphones (gooseneck podium mics or dynamic handhelds) fed into a digital signal processor (DSP).
 * **Dedicated Broadcast Feeds:** Feed the DSP output directly into the primary streaming terminal via a balanced USB interface. Calibrate audio inputs to land consistently between -18 dBFS and -12 dBFS to prevent digital clipping when public speakers raise their voices.
-* **Engine Calibration in OllaSync:** Select the primary room language and activate the native 19-language engine. Unlike Zoom or Webex—which require manual assignment of external human interpreters into siloed audio channels—OllaSync translates the primary input audio and provides live translated captions and translated voice in parallel.
+* **Engine Calibration in OllaSync:** Select the primary room language and the translation languages for the meeting. Unlike Zoom or Webex—which require manual assignment of external human interpreters into siloed audio channels—OllaSync translates the primary input audio and provides live translated captions and translated voice in parallel.
 
 ---
 
@@ -325,7 +319,7 @@ The digital divide directly challenges equitable civic engagement. Low-income ci
 * **Bidirectional Public Comment:** During public comment periods, clear protocols are essential:
   1. The resident enters the digital queue.
   2. The moderator opens the citizen’s audio line.
-  3. If the citizen speaks in one of the 19 supported foreign languages, OllaSync translates the input back to the primary language of the council chamber in real time, giving non-English speakers direct access to their elected representatives.
+  3. Test in advance how the comment will be translated for the chamber, and keep a human interpreter available where law requires it.
 
 ---
 
@@ -352,9 +346,9 @@ Yes, when paired with human-in-the-loop oversight for official public records. T
 +-----------------------------+------------------------------+--------------------------+
 | 5-Language Town Hall Cost   | $3,000 - $5,000 / event      | From $5 per seat a month |
 | Translation Deployment      | Human interpreters required  | Native 19-Language AI    |
-| Citizen Barrier             | Heavy desktop app download   | Browser-based WebRTC     |
-| Translation Direction       | Unidirectional (mostly)      | Bi-directional Q&A       |
-| Hardware Complexity         | Multi-channel audio consoles | Single balanced USB line |
+| Citizen Barrier             | Heavy desktop app download   | Browser-based            |
+| Translation Direction       | Unidirectional (mostly)      | Live translation         |
+| Hardware Complexity         | Multi-channel audio consoles | Browser-based meeting    |
 +-----------------------------+------------------------------+--------------------------+
 ```
 

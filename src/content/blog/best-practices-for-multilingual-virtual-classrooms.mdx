@@ -192,15 +192,13 @@ While enterprise incumbents force organizations into Teams Premium licenses, exp
 Because translation is part of the platform, organizations can run 19-language classes of up to 100 people without hiring interpreters or localized technical operators.
 
 ```
-OllaSync Latency Pipeline:
-[ Instructor Audio ] 
-        ↓ 
-[ Unified Streaming ASR + NMT ]
+OllaSync live translation:
+[ Instructor speaks ]
         ↓
-[ Instant Multi-Track Synthesized Voice & Dynamic Subs ] (250ms)
-        ↓
-[ Sub-second WebRTC Distribution across 19 Native Locales ]
+[ Each learner picks a language: captions, spoken audio, or both ]
 ```
+
+Live translation runs a beat behind the speaker, like listening through an interpreter; captions appear immediately and refine as the sentence completes.
 
 ---
 
@@ -402,9 +400,9 @@ In modern multilingual virtual classrooms, attendees type questions in their nat
 The instructor answers out loud in their own language, and the platform simultaneously translates the spoken response back into the attendees' respective audio feeds and subtitle streams.
 
 ### What are the bandwidth requirements for students joining from regions with poor internet?
-Attendees do not need high-bandwidth connections to receive translated feeds. The translation computation occurs in the cloud. 
+Attendees do not need high-bandwidth connections to receive translated feeds. 
 
 For real-time subtitles, data payload increases are negligible (text packets are only a few kilobytes). For real-time translated audio channels, standard Opus codec audio streams require just 32 to 64 kbps down. A stable 3 Mbps mobile connection is sufficient to watch video while streaming translated audio.
 
 ### Which 19 languages are essential for global virtual training coverage?
-To cover more than 80% of the world's digital GDP, platforms must support: English, Spanish, Mandarin Chinese, Hindi, Arabic, French, German, Japanese, Portuguese, Russian, Italian, Korean, Dutch, Turkish, Polish, Indonesian, Vietnamese, Thai, and Swedish. OllaSync supports 19 languages natively, allowing global rollouts without third-party localization tools.
+Choose the languages your learners actually speak. OllaSync supports 19: English, Spanish, French, Hindi, German, Chinese, Japanese, Portuguese, Arabic, Russian, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Punjabi and Urdu, with up to 5 in one live class.

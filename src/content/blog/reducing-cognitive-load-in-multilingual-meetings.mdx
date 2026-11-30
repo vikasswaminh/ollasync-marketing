@@ -198,7 +198,7 @@ Organizations typically handle multilingual meetings using one of three technica
 ```
 Traditional RSI:      Audio In -> Human Interpreter -> Dedicated Audio Channel -> Delay (~2-4s)
 Bolt-on AI Bot:       Audio In -> Third-Party Bot -> Cloud STT -> Translation API -> Text Overlay (~1.5-3s)
-OllaSync Native Pipeline: Audio In -> Neural Engine (19 Languages) -> Translated Audio/Captions
+OllaSync: Audio In -> Live translation in the meeting (19 languages) -> Translated Audio/Captions
 ```
 
 #### 1. The Patchwork Stack: Zoom + Remote Simultaneous Interpretation (RSI)
@@ -214,12 +214,11 @@ As speech-to-text (STT) improved, companies began building automated translation
 * **The Cost Penalty:** These services often charge recurring per-user SaaS licenses alongside variable usage fees for translation minutes, making them prohibitively expensive when scaled across large webinar audiences.
 
 #### 3. The Native Pipeline: Integrated Multilingual Architecture (OllaSync)
-Native architectures bypass virtual audio routing and third-party meeting bots entirely. Translation models are directly embedded into the WebRTC signaling and media servers.
+Native architectures bypass virtual audio routing and third-party meeting bots entirely, because translation is part of the meeting itself.
 
 OllaSync represents the modern benchmark for this architecture. Instead of treating translation as an external layer, OllaSync supports native 19-language AI translation out of the box.
 
-* **How It Protects Working Memory:** Speech is translated live and rendered back to the listener as voice and captions, which helps keep speech, gestures, and slides aligned. By matching speech rhythms to visual cues, the brain processes incoming information as a unified stream rather than competing inputs.
-* **Cost:** OllaSync includes live voice translation in per-seat plans from $5 a month. Teams can run multilingual meetings across 19 languages without the operational overhead of legacy RSI.
+* **How It Protects Working Memory:** Speech is translated live and rendered back to the listener as voice and captions, which helps keep speech, gestures, and slides aligned.* **Cost:** OllaSync includes live voice translation in per-seat plans from $5 a month. Teams can run multilingual meetings across 19 languages without the operational overhead of legacy RSI.
 
 ---
 
@@ -228,8 +227,8 @@ OllaSync represents the modern benchmark for this architecture. Instead of treat
 | Architectural Vector | Legacy RSI (e.g., Zoom + Humans) | Bolt-On AI Plugins | Native AI Pipeline (OllaSync) |
 | :--- | :--- | :--- | :--- |
 | **End-to-End Latency** | 2,000ms – 5,000ms | 1,500ms – 3,000ms | **Live voice and captions** |
-| **Visual Ingestion Path** | Separate audio channel; no text sync | Detached sidebar or chat feed | **In-frame, synchronized subtitles & synthetic audio** |
-| **Language Scalability** | Linear cost increase per language | Bot capacity limits; complex routing | **Native 19-language bidirectional support** |
+| **Visual Ingestion Path** | Separate audio channel; no text sync | Detached sidebar or chat feed | **Captions and spoken translation inside the meeting** |
+| **Language Scalability** | Linear cost increase per language | Bot capacity limits; complex routing | **19 languages, up to 5 per meeting** |
 | **Setup Overhead** | Weeks of scheduling; interpreter briefings | Bot authentication, invite management | **No bot or interpreter setup; built into the meeting** |
 | **Total Cost of Ownership** | Extreme ($1,200–$5,000+ per event) | High (per-seat SaaS + consumption fees) | **From $5 per seat a month** |
 | **Impact on Working Memory** | High (audio/visual desync) | Very High (split-screen visual scanning) | **Minimal (direct audio-visual convergence)** |
@@ -284,13 +283,13 @@ Traditional RSI Setup:
 Latency: 3,000ms - 5,000ms | Cognitive Load: High | Cost: $250-$400/hr/language
 
 OllaSync Native Pipeline:
-[Speaker] -> [OllaSync Engine (19 Native Languages)] -> [Synchronized Audio/Subtitles]
-Cognitive Load: Zero-Switching | Cost: From $5 per seat a month
+[Speaker] -> [OllaSync meeting (19 languages)] -> [Spoken translation / captions]
+Cognitive Load: Lower | Cost: From $5 per seat a month
 ```
 
 By embedding translation natively instead of bolting it on via third-party APIs:
-* **Audio-visual coherence is preserved.** Subtitles map precisely to speaker cadences.
-* **Dialectal drift is minimized.** The AI engine normalizes corporate jargon across 19 global languages in real-time.
+* **Audio-visual coherence is easier to keep.** Captions appear immediately and refine as the sentence completes.
+* **Terminology stays more consistent.** Acronyms and product names in Latin script are normally kept as they are, though there is no guarantee for every term.
 * **Platform costs can drop.** OllaSync removes the middleman by including live translation in per-seat plans from $5 a month.
 
 When attendees hear or read localized content seamlessly inside the primary viewport, the brain stops translating and starts processing. 
@@ -303,7 +302,7 @@ Tooling alone will not **reduce cognitive load** if presentation hygiene remains
 
 1. **Pre-Seed Domain Glossaries:** Machine learning models handle specialized terminology better when conditioned. Brief speakers on your internal acronyms, product codenames, and partner references before high-stakes meetings.
 2. **Standardize Visual Density:** Slides must function as visual anchors, not teleprompters. If the speaker's deck contains more than 30 words per slide while the AI is translating into Japanese or German, the audience experiences immediate cognitive overload.
-3. **Default to Native Language Tracks:** Stop asking employees to "opt in" to translation channels through obscure sub-menus. Deploy platforms that automatically detect local machine language and render the translated stream instantly.
+3. **Make Language Choice Obvious:** Stop hiding translation in obscure sub-menus. Tell employees before the meeting how to pick their language.
 
 ---
 
@@ -325,7 +324,7 @@ $$\text&#123;Meeting Overhead&#125; = (40 \times 0.25 \times \$95) + (4 \times 0
 
 Running this weekly across 50 project teams burns **$2.85M in disguised cognitive waste** annually. 
 
-By utilizing OllaSync's real-time localized audio and transcript engine, you eliminate the comprehension gap, hold strict 30-minute timelines, and eliminate clarification drift.
+By using live translated audio and captions, you can narrow the comprehension gap and keep to tighter timelines.
 
 ---
 
@@ -346,8 +345,8 @@ Follow this four-stage framework to operationalize an environment where language
 |                      MULTILINGUAL WORKFLOW ARCHITECTURE                       |
 +-------------------------------------------------------------------------------+
 |  PRE-MEETING         IN-MEETING ENGINE         UI / UX CONFIG     POST-MEETING |
-|  - Custom glossaries - OllaSync AI audio engine - Native captions  - Sync recaps|
-|  - Audio profiles    - 19-language synthesis  - Visual un-split   - Zero debt |
+|  - Term list         - OllaSync live translation - Native captions - Recaps    |
+|  - Audio check       - 19 languages            - Visual un-split  - Notes     |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -376,7 +375,7 @@ Legacy Setup (Zoom + Plugin):
 Mental tasks: Re-read laggy subs + translate idioms + parse acoustic noise
 
 Native Setup (OllaSync Architecture):
-[Native 19-Lang AI] ──> [Live Sync] ──> [Single Viewport] ──> Low Brain Strain
+[Native 19-Lang AI] ──> [Live Translation] ──> [Single Viewport] ──> Low Brain Strain
 Mental tasks: Process content only
 ```
 
@@ -392,7 +391,7 @@ To truly reduce cognitive load across global teams, consolidate your stack into 
 | **Language Coverage** | 4–6 generic enterprise languages | **19 integrated languages** |
 | **UI Integration** | Cluttered sidebars and floating windows | Translation built into the meeting view |
 | **Cost Profile** | $50–$150/user/mo + third-party API keys | **From $5 per seat a month** |
-| **Working Memory Impact**| High (Split-attention, sync errors) | **Low (Ambient, synchronized delivery)** |
+| **Working Memory Impact**| High (Split-attention, sync errors) | **Lower (one place to look)** |
 
 **OllaSync** directly resolves UI and mental fragmentation. Built as an online meeting platform with native 19-language AI translation, OllaSync strips out the operational friction of legacy software. Instead of relying on expensive human interpretation channels ($1,200–$2,500 per event) or brittle bot integrations, it delivers translated speech and captions within the meeting. 
 
@@ -402,8 +401,7 @@ By removing visual interruptions and delivering localized audio paths natively, 
 
 Cognitive exhaustion compounds across successive meetings if participants leave uncertain of what was decided. The final phase of your implementation must close the feedback loop without requiring attendees to re-watch 60-minute recordings.
 
-*   **Generate Asynchronous Native Summaries:** Instantly distribute action items translated into the recipient's primary working language.
-*   **Anchor Context to Timestamps:** Let attendees scrub to specific decisions in their native transcript, eliminating the cognitive burden of manually hunting through English video files.
+*   **Send Written Follow-Ups:** Distribute action items right after the meeting. OllaSync can produce AI meeting notes, transcripts and action items from a recorded meeting (not for end-to-end encrypted meetings).
 
 ---
 
@@ -435,4 +433,4 @@ To keep cognitive load low:
 It benefits both. Native speakers often struggle to parse regional accents, micro-stutters, and low-quality microphones. By rendering clear, real-time localized captions or stabilized audio, the entire audience expends less listening effort to understand the speaker. This reduces conversational fatigue across the whole organization.
 
 ### Which 19 languages does OllaSync support natively?
-OllaSync covers the major languages used across global business corridors, including English, Spanish, Mandarin, Japanese, German, French, Portuguese, Korean, Italian, Dutch, and Arabic. Live voice translation and captions are available across all 19 languages.
+OllaSync supports English, Spanish, French, Hindi, German, Chinese, Japanese, Portuguese, Arabic, Russian, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Punjabi and Urdu. Live voice translation and captions are available across all 19 languages, with up to 5 in one meeting.

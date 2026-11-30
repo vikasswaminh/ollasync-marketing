@@ -43,7 +43,7 @@ That paradigm is dead.
 
 Today, platforms like **OllaSync** have dismantled this financial and technical barrier entirely. OllaSync is an online meeting platform that includes live voice translation in 19 languages from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), for interactive product sessions of up to 100 people. No human interpretation booths are needed.
 
-With a single presenter speaking their native tongue, your audience in Madrid hears clean Spanish, your audience in Seoul hears natural Korean, and your audience in Stockholm reads perfect Swedish captions—simultaneously, in real time.
+With a single presenter speaking their native tongue, your audience in Madrid hears clean Spanish, your audience in Seoul hears natural and your audience in Stockholm reads perfect Swedish captions—simultaneously, in real time.
 
 Global e-commerce is no longer about running sequential product rollouts market by market over the course of six months. It is about capturing a single, unified global hype cycle, consolidating social proof, and converting traffic from every target territory in a single hour. 
 
@@ -155,12 +155,12 @@ The following matrix compares the three dominant technical architectures used fo
 
 | Parameter | Enterprise RSI Stack (Zoom / Webex + Interpreters) | Legacy Enterprise Platform (ON24 / BrightTALK) | Native AI Infrastructure (OllaSync) |
 | :--- | :--- | :--- | :--- |
-| **Translation Mechanism** | Human contract interpreters (RSI) | Third-party captioning add-ons (text only) | Native 19-language real-time AI engine |
-| **Simultaneous Languages** | 3–5 typical (limited by budget/channel capacity) | Limited text captions; human audio requires integrations | 19 native languages (voice & text) out-of-the-box |
+| **Translation Mechanism** | Human contract interpreters (RSI) | Third-party captioning add-ons (text only) | Built-in 19-language live translation |
+| **Simultaneous Languages** | 3–5 typical (limited by budget/channel capacity) | Limited text captions; human audio requires integrations | 19 languages (voice & captions), up to 5 per meeting |
 | **Total Cost for a 1-Hour Event (10 Languages)** | **$12,000 – $18,000** ($1,200+/lang for paired interpreters + platform tier) | **$8,000 – $15,000** (Heavy platform fees + enterprise captioning charges) | **Per-seat plan from $5 a month** (translated voice included; 20 h/month on Pro) |
 | **End-to-End Latency** | 3,000ms – 6,000ms | 10,000ms – 30,000ms (HTTP live streaming buffer) | Live translation during the meeting |
 | **Localized Chat & Q&A** | Disconnected; separate chat rooms per language | Static moderated queue; manual translation required | Translated captions during the meeting |
-| **Viewer Friction** | High (must manually toggle audio feeds and mute main room) | Medium (caption menus, text overlay clutter) | Zero (automatic geo-detection or 1-click language switch) |
+| **Viewer Friction** | High (must manually toggle audio feeds and mute main room) | Medium (caption menus, text overlay clutter) | Low (each listener picks their language) |
 
 ---
 
@@ -184,8 +184,8 @@ OllaSync addresses this operational bottleneck by removing human interpreter ove
 
 Instead of treating translation as a patchwork integration, OllaSync offers the following for product sessions:
 
-#### 1. Native 19-Language Synthetic Speech Engine
-OllaSync processes the host’s voice in real time, translating it across 19 native language profiles simultaneously. Viewers don't just read subtitles; they hear translated voice matched with translated captions. This removes visual fatigue, keeping buyer focus locked on product demonstrations and checkout widgets.
+#### 1. Live Translated Voice and Captions
+OllaSync translates the host’s voice live, with up to 5 languages in one meeting (19 available). Viewers don't just read subtitles; they hear translated voice matched with translated captions. This removes visual fatigue, keeping buyer focus locked on product demonstrations and checkout widgets.
 
 #### 2. Synchronized Real-Time Commerce Drops
 In an ecommerce launch, timing is critical. If your Japanese attendees hear a promotional discount code four seconds after your US attendees, limited-inventory drops sell out before international viewers even hear the offer. OllaSync delivers translated voice and captions live, so each language group follows along during the session.
@@ -223,13 +223,13 @@ T-0 (Live): Single-Source Stream
 └── Localized checkout links shared in the meeting
 
 T+1 to T+3: The Replay Engine
-├── Automated localized replay generation
+├── Replay and AI meeting notes (recorded meetings)
 ├── Market-specific cart abandonment flows
 └── Attribution tracking per region
 ```
 
 #### T-Minus 14 to T-Minus 7: Localization Setup
-* **Regional Registration Paths:** Build a single registration page with dynamic geo-routing. Attendees select their preferred language immediately. This maps their profile to the specific audio/subtitle track on game day.
+* **Regional Registration Paths:** Build a registration page where attendees note their preferred language. Each listener then picks their language in the meeting.
 * **Currency and SKU Alignment:** Ensure regional inventory is allocated. If your Japanese warehouse only holds 500 units of the new SKU, hard-cap purchases for that locale inside the ecommerce backend before launch.
 
 #### T-Minus 24 Hours: Technical Dry Run
@@ -237,7 +237,7 @@ T+1 to T+3: The Replay Engine
 
 #### Day 0: Live Execution Run-of-Show
 * **Minute 0–5:** Low-friction waiting room with regional-language countdown timers.
-* **Minute 5–15:** The Problem & Reveal. The host presents in their native tongue. OllaSync handles the real-time translation across up to 19 languages simultaneously. Attendees hear translated voice or read live translated captions in their native language.
+* **Minute 5–15:** The Problem & Reveal. The host presents in their native tongue. OllaSync handles the real-time translation in the languages attendees choose (19 available, up to 5 in one meeting). Attendees hear translated voice or read live translated captions in their native language.
 * **Minute 15–25:** Live Demo / Product Teardown. Direct camera feeds showing product textures, dimensions, or software UI. 
 * **Minute 25–35:** The Regional Drop. Push native in-webinar buy buttons. The German cohort sees prices in EUR with direct Klarna checkout; the Brazilian cohort sees BRL with Pix support. 
 * **Minute 35–45:** Multilingual Q&A. Questions asked in Japanese, Spanish, or French are translated to the host in English. The host answers in English; attendees hear the answer back in their native language.
@@ -308,11 +308,11 @@ Consolidate the stack using **OllaSync**, an online meeting platform with live t
 
 Real-time translation engines fail when they misinterpret product-specific nomenclature. If your flagship product is named the "HyperDrive Alpha," a standard model might translate "HyperDrive" into a localized noun (e.g., "Hiperpropulsión" in Spanish), confusing buyers and breaking brand parity.
 
-Run a terminology check in OllaSync one week prior to the session:
+Run a terminology check in OllaSync one week prior to the session. Translation is not guaranteed for every term:
 
-1. **Upload Custom Glossaries:** Inject brand names, model numbers, component acronyms (e.g., *OLED, mAh, IP68*), and proprietary feature trademarks into the platform’s translation exclusion dictionary.
-2. **Train Phonetic Recognition:** Run a 5-minute pre-roll reading of the script. Verify that edge-case technical specifications—such as dimension measurements, thread counts, or software protocols—render accurately across character-based languages (Japanese, Korean, Simplified Chinese) and gender-inflected romance languages.
-3. **Calibrate Unit Conversions:** Ensure that the on-screen presentation engine matches audience metrics automatically (e.g., metric vs. imperial units; Celsius vs. Fahrenheit) based on the attendee's regional browser locale.
+1. **Check Your Terms:** Say your brand names, model numbers and acronyms (e.g., *OLED, mAh, IP68*) aloud in a rehearsal. Latin-script acronyms and product names are normally kept as they are, but there is no guarantee for every term.
+2. **Rehearse the Script:** Read a 5-minute section of the script and review how specifications such as dimensions or software protocols come through in each language you plan to offer.
+3. **Say Units Explicitly:** Numbers come through as spoken, so state units and prices clearly (for example, both metric and imperial) rather than relying on automatic conversion.
 
 ---
 
@@ -328,19 +328,16 @@ Live buying friction kills impulse purchases. Your launch presentation must link
 
 ### Step 4: Rehearsal and Latency Optimization (T-Minus 24 Hours)
 
-Audio-video synchronization is critical when running live AI dubbing and real-time subtitling across 19 languages simultaneously.
+Audio-video synchronization is critical when running live AI dubbing and real-time subtitling in several languages at once (up to 5 per meeting).
 
 ```
-Target Performance Metrics for Global E-Commerce Streams:
-├── Glass-to-Glass Latency:  &lt; 800ms (WebRTC)
-├── AI Translation Drift:     &lt; 1.2s behind original speech
-├── Audio Sync Variance:     ±50ms across all regional outputs
-└── Bitrate Stability:       1080p60 at 4.5 Mbps baseline
+Rehearsal checklist for Global E-Commerce Streams:
+└── Translation runs a beat behind the speaker; time promo-code reveals accordingly
 ```
 
 1. **Use a Stable Connection:** Join the OllaSync meeting in the browser from a wired connection.
-2. **Test Load Balancing:** Ping test streaming servers across Tokyo, Frankfurt, São Paulo, and Virginia to verify that localized synthetic voice layers maintain audio-to-video synchronization under load.
-3. **Verify Failovers:** Run a simulated mic disconnect. Confirm that the session recovers cleanly, so subtitles don't jump or erase context mid-sentence.
+2. **Run a Full Rehearsal:** Join as a listener in each language you plan to offer and check that translated voice and captions keep up with the video.
+3. **Test a Mic Disconnect:** Simulate a mic disconnect and confirm the session recovers cleanly.
 
 ---
 

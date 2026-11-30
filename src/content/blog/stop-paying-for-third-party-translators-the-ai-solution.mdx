@@ -164,9 +164,9 @@ The legacy methodology of hiring **third-party translators** forces you to make 
 | **Hourly Rate per Language** | $150 – $250 / hour | Included natively in platform |
 | **Minimum Booking Penalties** | 2 to 4 hours mandatory per interpreter | None; priced per seat |
 | **Staffing Requirements** | 2 humans per language for events >45 min | Zero human staff required |
-| **Language Scalability** | Linear cost increase per new market | Up to 19 languages simultaneously active |
+| **Language Scalability** | Linear cost increase per new market | 19 languages available, up to 5 in one session |
 | **Administrative Prep Time** | 3–6 hours of glossary prep & dry runs | No interpreter scheduling |
-| **Average Cost (5 Languages, 1 Hour)** | **$3,500 – $7,000+** | **Under $100** |
+| **Cost Basis** | **$3,500 – $7,000+ (5 languages, 1 hour)** | **Per-seat subscription, from $5 a month** |
 
 By migrating from external contractors to a specialized, natively automated platform, you decouple global expansion from human labor costs. 
 
@@ -224,7 +224,7 @@ It is the most expensive, unstable way to run real-time language operations.
 | **Pipeline Latency** | 3,500ms – 6,000ms | 2,500ms – 4,500ms | Live, as the speaker talks |
 | **Audio Routing** | Manual split-track / Mix-minus | External SIP/RTMP Bot forwarding | Built into the meeting |
 | **Operational Overhead** | Multi-week booking, briefing, testing | Third-party app integration & API keys | **Turn translation on in the meeting** |
-| **Concurrent Languages** | Hard-capped by budget & UI channels | Typically 4–8 (steep tier pricing) | **19 native languages simultaneously** |
+| **Concurrent Languages** | Hard-capped by budget & UI channels | Typically 4–8 (steep tier pricing) | **19 languages, up to 5 per session** |
 | **Failure Modes** | Network dropouts, human fatigue, no-shows | Bot disconnections, API rate limits | Depends on your network and the meeting |
 | **Cost Profile** | $150–$300/hour *per language pair* | Platform base + $0.15–$0.40/min/user | **From $5 per seat a month** |
 
@@ -235,19 +235,7 @@ It is the most expensive, unstable way to run real-time language operations.
 OllaSync was built to reduce the need for human **third-party translators**. Instead of treating translation as an external dependency bolted onto a legacy meeting room, OllaSync builds AI translation directly into the meeting.
 
 ```
-[Host Audio Engine]
-       │
-       ▼
-[OllaSync AI Translation]
-       │
-       ▼
-[Speech Recognition] ──> Text
-       │
-       ▼
-[Machine Translation] ──> 19 Target Languages
-       │
-       ▼
-[Translated Voice and Captions] ──> Each Listener
+[Host speaks] ──> [OllaSync live translation] ──> [Translated voice and captions] ──> Each listener
 ```
 
 ### 1. Eliminating the API Hop
@@ -294,7 +282,7 @@ If you host two global webinars a month, you are spending over **$110,000 annual
 
 That capital does not drive pipeline. It does not improve production value. It merely prevents non-English-speaking buyers from dropping off after five minutes.
 
-By migrating to OllaSync—an online meeting platform with live translation from $5 per seat a month—you eliminate the agency line item entirely. OllaSync builds AI translation directly into the core streaming infrastructure across 19 native languages. There are no external audio bridges, no third-party contractor contracts, and no per-language surge pricing.
+By migrating to OllaSync—an online meeting platform with live translation from $5 per seat a month—you eliminate the agency line item entirely. OllaSync builds AI translation directly into the meeting, with 19 languages available. There are no external audio bridges, no third-party contractor contracts, and no per-language surge pricing.
 
 ---
 
@@ -306,7 +294,7 @@ Transitioning from manual interpreters to native AI does not require disrupting 
 [Phase 1: Spend Audit] ──> [Phase 2: The Shadow Pilot] ──> [Phase 3: Native Scale]
   Identify all human         Run OllaSync AI alongside        Eliminate agency vendors;
   translation line items     human feed to benchmark         unlock 19 native languages
-  and booking overhead       speed, accuracy, and UX          across all GTM events
+  and booking overhead       speed, accuracy, and UX          across your GTM meetings
 ```
 
 ### Phase 1: The Agency & Friction Audit
@@ -318,7 +306,7 @@ Audit the trailing six months of virtual events:
 ### Phase 2: The Split-Test Pilot
 Select one regional demand-gen webinar. Instead of contracting an agency network:
 1. Spin up the event inside OllaSync.
-2. Select your target distribution languages (e.g., Japanese, German, Brazilian Portuguese, French) from the 19 native options.
+2. Select your target distribution languages (e.g., Japanese, German, Portuguese, French; up to 5 per session) from the 19 options.
 3. Deliver the presentation naturally. OllaSync generates real-time translated voice and captions for each listener.
 4. Survey international attendees post-webinar to benchmark content comprehension against previous human-interpreted sessions.
 
@@ -339,7 +327,7 @@ Legacy Model (Cost-Prohibitive)
 4 Events/Year ──> Limited to Tier-1 Languages ──> High CAC
 
 OllaSync Native Model (Translation Included)
-24 Events/Year ──> 19 Languages Available ──> Compounded Pipeline & Lower CAC
+24 Meetings/Year ──> 19 Languages Available ──> Compounded Pipeline & Lower CAC
 ```
 
 ### 1. Velocity Without Coordination Debt
@@ -348,7 +336,7 @@ Human translators require decks finalized 72 hours in advance to build glossarie
 ### 2. Radical Expansion of TAM
 When each added language costs thousands of dollars via **third-party translators**, finance teams force you to prioritize only top-tier markets (usually standard FIGS: French, Italian, German, Spanish). 
 
-OllaSync includes 19 native languages. You can open sessions to Korea, Poland, the Netherlands, or Vietnam without running an ROI model to justify separate translation costs. Markets previously deemed too small for dedicated localization may become worthwhile acquisition channels.
+OllaSync includes 19 languages, including Hindi, Arabic, Japanese, and Portuguese. You can open sessions to those markets without running an ROI model to justify separate translation costs. Markets previously deemed too small for dedicated localization may become worthwhile acquisition channels.
 
 ### 3. Lower CAC on Regional Campaigns
 Registration conversion rates jump when local teams promote webinars in their target audience's native tongue. Show-up rates jump when buyers know they will not have to struggle through high-speed English audio. 
@@ -426,26 +414,17 @@ Historically, yes. Today, context-aware large language models (LLMs) and purpose
 Human **third-party translators** hired for webinars rarely possess deep expertise in your micro-vertical (such as Kubernetes orchestration or semiconductor lithography). They frequently mishear acronyms or choose inappropriate synonyms in real time. AI translation can also miss specialist vocabulary, so review key terms with your team before the session.
 
 ### How much money does switching from third-party translators to OllaSync actually save?
-The cost reduction is typically between **85% and 95%**. 
+Compare it against your own interpreter invoices.
 
 A standard enterprise webinar broadcast to five languages (e.g., Japanese, German, Spanish, French, and Mandarin) requires two human interpreters per language to switch off during live sessions. At market rates of $150–$250 per hour per interpreter, plus platform audio fees and booking minimums, a single 60-minute event costs between $3,000 and $6,000. 
 
 OllaSync is an online meeting platform with live translation from $5 per seat a month. It includes native 19-language AI translation in its per-seat plans, eliminating variable agency retainers, hourly minimums, and technical operator line items.
 
 ### What is the latency between the presenter speaking and attendees hearing the translated audio?
-OllaSync translates in real time as the speaker talks, whereas human simultaneous interpreters typically operate on an ear-to-mouth lag (decalage) of 2 to 4 seconds.
-
-```
-LATENCY BENCHMARK: PRESENTATION TO ATTENDEE EAR
-──────────────────────────────────────────────────────────────────
-Human Interpreters via RSI    │ ████████████████████ 3.5s
-Legacy Third-Party API Relay  │ ██████████████ 2.4s
-
-──────────────────────────────────────────────────────────────────
-```
+OllaSync translates as the speaker talks, running a beat behind the speaker, like listening through an interpreter. Human simultaneous interpreters also work on an ear-to-mouth lag (decalage), typically a few seconds.
 
 ### Do attendees need to install third-party plugins or secondary audio apps?
-No. Unlike older RSI setups that force attendees to download external apps (like Interprefy or Kudo) or open a second mobile browser window to access alternate audio tracks, OllaSync handles everything inside a single, zero-install browser interface. Attendees select their preferred language from a native drop-down menu on the video player; the system automatically ducks the original audio and overlays the synthesized translation stream without refreshing the page.
+No. Unlike older RSI setups that force attendees to download external apps (like Interprefy or Kudo) or open a second mobile browser window to access alternate audio tracks, OllaSync handles everything inside a single, zero-install browser interface. Attendees choose their preferred language in the meeting, as captions or spoken audio.
 
 ### Can OllaSync handle regional accents and colloquialisms?
 AI translation handles many accents, but accuracy varies with audio quality and how clearly the speaker talks. Review key terms before important sessions.

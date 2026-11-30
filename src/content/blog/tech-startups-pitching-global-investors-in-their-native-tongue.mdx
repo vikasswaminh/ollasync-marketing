@@ -265,19 +265,19 @@ Executing a multilingual pitch requires discipline before, during, and after the
 Never ask an allocator if they "prefer English." They will invariably say yes out of professional courtesy, while privately preferring the comfort of their native language.
 
 *   **Audit the Investment Committee:** Look at the junior partners and analysts who prepare the investment memos. While the managing partner may have an MBA from Stanford, the associates writing your initial deal memo in Frankfurt or Tokyo often default to German or Japanese.
-*   **Calibrate OllaSync:** Set up your OllaSync meeting in advance. Decide the target languages (e.g., Japanese, Korean, Portuguese) and prepare a list of your company’s technical acronyms, ticker symbols, and platform names to check in the translated output.
+*   **Calibrate OllaSync:** Set up your OllaSync meeting in advance. Decide the target languages (e.g., Japanese, Hindi, Portuguese; up to 5 per meeting) and prepare a list of your company’s technical acronyms, ticker symbols, and platform names to check in the translated output.
 
 ### 2. Live Pitch: Managing the Synchronous Dialogue
 During the call, your presentation must accommodate the localized processing speed of your audience.
 
-*   **Keep Slides Minimal:** Strip dense English paragraphs off your deck. Rely entirely on clear visual schemas, clean financial tables, and your spoken narrative. OllaSync handles the verbal-to-text and verbal-to-verbal conversion into 19 languages simultaneously, ensuring the investor watches your face and product demo rather than reading translated text blocks on a slide.
+*   **Keep Slides Minimal:** Strip dense English paragraphs off your deck. Rely entirely on clear visual schemas, clean financial tables, and your spoken narrative. OllaSync offers translated captions and spoken translation in 19 languages (up to 5 in one meeting), ensuring the investor watches your face and product demo rather than reading translated text blocks on a slide.
 *   **Master the Micro-Pause:** When pitching via an AI-translated stream, pace your delivery at 130 to 140 words per minute. Pause for one second between major value propositions. This gives international investors a beat to digest the translated audio or captions without breaking the emotional cadence of your pitch.
 
 ### 3. Post-Pitch: Automated Localized Follow-Up
 The meeting does not end when the stream drops. 
 
-*   **Export Local Transcripts:** Export the timestamped, translated transcripts directly from OllaSync in the allocator's primary language.
-*   **Package the Deal Room:** Send your follow-up email with the recording accompanied by two document links: the standard English data room, and an executive summary translated into the fund’s local tongue matching the OllaSync transcript.
+*   **Share the Recording and Notes:** If the meeting was recorded, the host can send the recording's AI meeting notes to the invite list in one step.
+*   **Send Two Document Links:** Follow up with the standard English data room, and an executive summary translated into the fund’s local tongue.
 
 ---
 
@@ -290,12 +290,12 @@ Translating your pitch meetings is not a branding exercise; it is an arbitrage o
 | **Interpreter Cost (10 pitches)** | $15,000 – $25,000 | Per-seat plan (from $5 per seat a month) | Lower interpreter cost |
 
 ### 1. Compression of the Due Diligence Cycle
-Misunderstandings during the initial screen trigger unnecessary follow-up calls. When a Japanese corporate venture fund asks about your data compliance architecture, a translated transcript generated with native accuracy answers their technical review on day one. By removing linguistic ambiguity, founders routinely shave three to four weeks off their due diligence timeline.
+Misunderstandings during the initial screen trigger unnecessary follow-up calls. When a Japanese corporate venture fund asks about your data compliance architecture, live translation can help them follow your answer on day one. Removing linguistic ambiguity can shorten the due diligence cycle.
 
 ### 2. Bidding Competition Drives Pricing
 Valuation is directly correlated to competitive pressure. Tech startups pitching global investors outside the standard coastal ecosystems escape local capital constraints. When you can pit a Zurich family office against a Singaporean sovereign wealth sub-fund and an Austin-based venture firm, you command leverage. 
 
-Using OllaSync to bridge the gap across up to 19 languages can turn language from a fundraising barrier into an advantage.## Chapter 5: Technical Implementation – Running the Multilingual Pitch Stack
+Using OllaSync to bridge the gap, with 19 languages available, can turn language from a fundraising barrier into an advantage.## Chapter 5: Technical Implementation – Running the Multilingual Pitch Stack
 
 Closing cross-border capital requires operational discipline. For tech startups pitching global allocators in Tokyo, Seoul, Riyadh, or Paris, translation friction ruins unit economics before you even reach the term sheet. 
 
@@ -312,7 +312,7 @@ You need a lean, low-latency stack that lets you present in English while each f
                                          ▼
                   ┌──────────────────────────────────────────────┐
                   │         OllaSync AI Translation              │
-                  │   • Real-Time Speech-to-Speech               │
+                  │   • Translated Spoken Audio                  │
                   │   • Translated Captions                      │
                   │                                              │
                   └──────┬───────────────┼───────────────┬───────┘
@@ -342,10 +342,10 @@ General neural networks struggle with venture capital vernacular and deep tech s
 
 OllaSync reduces the cost and UX barriers common to traditional interpretation setups, with 19-language AI translation built in. 
 
-Setup takes less than five minutes:
+Setup is short:
 
 1. **Create the Room:** Log into OllaSync and create a meeting and enable live translation. 
-2. **Configure Supported Channels:** Enable your target investor languages. OllaSync supports 19 languages, including Japanese, Mandarin, Korean, German, French, Spanish, and Arabic.
+2. **Configure Supported Channels:** Enable your target investor languages. OllaSync supports 19 languages, including Japanese, Chinese, German, French, Spanish, and Arabic.
 3. **Lock Browser Access:** Ensure the investor experience is zero-friction. With OllaSync, investors do not download desktop software or configure plugins. They click a link, select their language, and join.
 
 ---
@@ -379,17 +379,16 @@ Audio: "先四半期のエンタープライズ            Audio: "Unsere Net Re
 Captions: 日本語字幕同期                      Captions: Deutsche Untertitel
 ```
 
-Investors select their language stream directly from the player interface. They receive translated audio alongside synchronized slides without awkward lag or human interpretation cut-ins.
+Investors choose their own language in the meeting. They receive translated audio alongside synchronized slides without awkward lag or human interpretation cut-ins.
 
 ---
 
 ### Step 5: Manage Translated Live Q&A
 
-The Q&A segment is where early-stage cross-border meetings often stall. Solve this with a clear dual-channel workflow:
+The Q&A segment is where early-stage cross-border meetings often stall. Solve this with a clear workflow:
 
-1. **Text-First Interactivity:** Instruct global investors to enter questions directly into the OllaSync chat console in their native language.
-2. **Bidirectional Translation:** OllaSync instantly translates incoming queries into your host console in English.
-3. **Spoken Response:** Read the question aloud in English, then deliver your response. OllaSync translates your answer back into the investor's audio track in real time.
+1. **Ask Aloud:** Invite investors to ask questions in the meeting, and repeat each question aloud in English for the group if needed.
+2. **Spoken Response:** Deliver your response; OllaSync translates your spoken answer for each investor as captions or audio in their chosen language.
 
 ---
 
@@ -408,15 +407,15 @@ For tech startups pitching global syndicates across multiple time zones, running
 ### How does the platform handle specialized technical or clinical terminology?
 General consumer AI models struggle with domain-specific terms. Brief your translation reviewers on key terms. 
 
-When your pitch narrative connects technical features to business outcomes, the system accurately maps terms like *“distributed consensus,”* *“monorepo,”* or *“monoclonal antibodies”* into their established industry equivalents in German, Japanese, Korean, or Mandarin.
+When your pitch narrative connects technical features to business outcomes, the system accurately maps terms like *“distributed consensus,”* *“monorepo,”* or *“monoclonal antibodies”* into their established industry equivalents in German, Japanese, or Chinese; review key terms, as machine translation can miss specialist vocabulary.
 
 ### What are the bandwidth requirements for foreign investors joining the session?
 OllaSync runs in standard modern web browsers, so investors do not need to install anything.
 
 ### Can we pitch investors from different countries in the same session?
-Yes. You can host an allocator from Frankfurt, an angel syndicate from Seoul, and a family office principal from Riyadh in the same room. 
+Yes. You can host an allocator from Frankfurt, an angel syndicate from Mumbai, and a family office principal from Riyadh in the same room (up to 5 languages per meeting). 
 
-Each participant selects their preferred language track on their own screen. You speak once in English; each attendee hears and reads in their preferred language simultaneously.
+Each participant selects their preferred language on their own screen. You speak once in English; each attendee follows in their preferred language.
 
 ### How should we follow up after a real-time translated pitch?
 Send localized follow-up materials within four hours of the call:

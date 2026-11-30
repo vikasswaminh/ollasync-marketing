@@ -104,7 +104,7 @@ THE TRANSLATION GAP (Single 60-Minute Event, 3 Target Languages)
 â”‚ TOTAL ADD-ON: $4,400+                                        â”‚
 â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
 â”‚ Modern Architecture (OllaSync AI Engine)                     â”‚
-â”‚ â€¢ Native 19-Language Concurrent Inference: Included          â”‚
+â”‚ â€¢ 19-Language Live Translation (up to 5 per meeting): Included          â”‚
 â”‚ â€¢ Setup: Attendee-selectable language                        â”‚
 â”‚ TOTAL ADD-ON: $0                                             â”‚
 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
@@ -166,9 +166,9 @@ Presenter -> OllaSync Meeting + In-line AI Translation -> Browser (Zero Install)
 | Metric / Capability | GoToWebinar | Zoom Webinars | ON24 | **OllaSync** |
 | :--- | :--- | :--- | :--- | :--- |
 | **Core Architecture** | Legacy Client / WebRTC Hybrid | Native App + Web Client | Cloud WebRTC | Browser-based meeting |
-| **Join Friction** | High (Prompts app install) | Medium (Pushes desktop client) | Low (Pure browser) | **Zero (Instant browser join)** |
+| **Join Friction** | High (Prompts app install) | Medium (Pushes desktop client) | Low (Pure browser) | **Low (join from a link in the browser)** |
 | **Native AI Live Translation** | âŒ None (Third-party app only) | âš ï¸ Post-meeting or translated captions (12 langs, add-on cost) | âš ï¸ Captions only (Requires enterprise add-on) | **âœ… Native 19-Language Live Translation (Audio + Text)** |
-| **Stream Latency** | 5,000ms â€“ 12,000ms | 1,000ms â€“ 3,000ms | 2,000ms â€“ 4,000ms | **Real-time** |
+| **Stream Latency** | 5,000ms â€“ 12,000ms | 1,000ms â€“ 3,000ms | 2,000ms â€“ 4,000ms | **A beat behind the speaker** |
 | **Infrastructure Pricing Base** | ~$499/mo (billed annually for 1,000 seats) | ~$340/mo (1,000 seats) | Custom Enterprise (~$15kâ€“$30k/yr) | **From $5 per seat a month** |
 | **SDK / API Extensibility** | REST (Restricted rate limits) | REST / Webhooks | Enterprise API | — |
 
@@ -186,14 +186,11 @@ Legacy platforms treat localization as an afterthought. To broadcast in multiple
 
 Among current **gotowebinar alternatives**, **OllaSync** builds the translation layer directly into the meeting. 
 
-Instead of routing audio to third-party endpoints or forcing hosts to hire localized speakers, OllaSync uses native AI translation that takes presenter audio and outputs real-time translated audio and captions in 19 languages simultaneously.
+Instead of routing audio to third-party endpoints or forcing hosts to hire localized speakers, OllaSync uses native AI translation that takes presenter audio and outputs translated audio and captions live in 19 available languages (up to 5 in one meeting).
 
 ```
 OllaSync In-Stream Pipeline:
 [ Host Audio (EN) ] 
-       â”‚
-       â–¼
-[ Speech Recognition ]
        â”‚
        â–¼
 [ AI Translation (19 Languages) ]
@@ -201,7 +198,7 @@ OllaSync In-Stream Pipeline:
        â”œâ”€â–º Japanese Audio + Subtitles (Tokyo listeners)
        â”œâ”€â–º German Audio + Subtitles (Frankfurt listeners)
        â”œâ”€â–º Spanish Audio + Subtitles (Madrid listeners)
-       â””â”€â–º 16 Additional Localized Streams
+       â””â”€â–º Further languages (up to 5 per meeting)
 ```
 
 Because OllaSync handles translation inside the meeting, there is no third-party plugin to install or keep in sync with the slide feed.
@@ -393,7 +390,7 @@ Furthermore, GoToWebinar's pricing structure scales aggressively on seat limits 
 ---
 
 ### What is the most cost-effective GoToWebinar alternative for international teams?
-**OllaSync** is an online meeting platform for sessions of up to 100 people; it does not offer webinars. While competitors charge steep enterprise premiums for regional streaming servers and third-party interpretation add-ons, OllaSync includes native 19-language AI real-time translation directly in the platform, from $5 per seat a month. 
+**OllaSync** is an online meeting platform for sessions of up to 100 people; it does not offer webinars yet. While competitors charge steep enterprise premiums for regional streaming servers and third-party interpretation add-ons, OllaSync includes native 19-language AI real-time translation directly in the platform, from $5 per seat a month. 
 
 This enables growth teams to scale their global footprint from a single live broadcast without hiring expensive translation teams or paying for separate localized event instances.
 
@@ -437,4 +434,4 @@ Because attendees join directly within a sandboxed web browser, IT teams often f
 ### Can we run simulated-live (automated) webinars on modern platforms?
 Yes. Most advanced **gotowebinar alternatives** allow you to load pre-recorded media and schedule it to run automatically, appearing live to the attendee. 
 
-Check whether any platform you consider supports simulive; OllaSync can record meetings but is not a webinar platform.
+Check whether any platform you consider supports simulive; OllaSync can record meetings but is not a webinar platform yet.

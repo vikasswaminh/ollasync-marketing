@@ -394,122 +394,16 @@ When evaluating **what software do Fortune 500** enterprises use to power missio
 
 Today’s multinational corporations require an end-to-end, ultra-low-latency global broadcast infrastructure that delivers studio-grade production, native enterprise content delivery network (eCDN) optimization, real-time localized AI translation, and zero-trust security. 
 
-Enter **OllaSync**—the modern enterprise standard purpose-built for global town halls at Fortune 500 scale.
+OllaSync is not a broadcast platform. It is an online meeting platform with live translation, and it is not built for town halls of thousands of viewers.
 
 ---
 
-## The Paradigm Shift: Moving Beyond Fragmented Legacy Stacks
+## Where OllaSync Fits
 
-Historically, enterprise IT directors and internal communications leads were forced to stitch together multi-vendor stacks to execute a single 60-minute all-hands meeting:
+Meetings in OllaSync hold up to 100 people (50 on Free). Webinars and large broadcast events are not offered, and OllaSync has no eCDN or network-delivery layer, so it is not a replacement for the broadcast stack described above. It is a fit for smaller interactive sessions, such as a leadership Q&A with regional teams, where each person follows in their own language.
 
-* **Video Capture & Encoding:** Zoom Enterprise or Webex
-* **Video Delivery & Optimization:** Standalone eCDN vendors (Hive, Kollective)
-* **Audience Engagement:** External polling and Q&A tools (Slido, Mentimeter)
-* **Accessibility:** Third-party post-production translation and transcription vendors
+* **Live translation:** each participant follows as live captions or spoken audio, in 19 languages and up to 5 per meeting. It runs a beat behind the speaker, and it is machine translation, not a substitute for a certified interpreter.
+* **Meetings:** HD video up to 4K, screen sharing, a whiteboard, breakout rooms and host controls. Guests join from a link with nothing to install.
+* **Pricing:** per seat a month: Free $0, Pro $5, Business $19, with 30% off when billed annually. Guests need no seat.
 
-```
-Legacy Approach (High Latency & Fragile Points of Failure):
-[Video Source] ──> [Cloud Encoder] ──> [Public CDN] ──> [External eCDN Plugin] ──> [Separate Q&A App] ──> [End User]
-
-Modern OllaSync Approach (Unified Enterprise Fabric):
-[Studio/Web Feed] ──> [OllaSync Native Global Mesh + Real-Time AI] ──> [Single Unified Client (4K Video, Dynamic Q&A, Live Audio Dubbing)]
-```
-
-This legacy multi-vendor setup introduces critical latency gaps (often 15–30 seconds), bandwidth congestion across corporate networks, multi-point security vulnerabilities, and disjointed executive analytics. 
-
-Modern enterprises have shifted toward unified broadcast platforms that natively consolidate video ingestion, secure network delivery, interactive telemetry, and multilingual accessibility into a single pane of glass.
-
----
-
-## OllaSync: The Ultimate Global Town Hall Platform for Fortune 500 Enterprises
-
-**OllaSync** was engineered specifically to solve the scalability, security, and engagement challenges inherent to distributed Fortune 500 workforces. Below is an architectural breakdown of how OllaSync sets the standard for modern executive communications.
-
-```
-+---------------------------------------------------------------------------------------------------+
-|                                   OLLASYNC ENTERPRISE PLATFORM                                    |
-+------------------------------------+----------------------------------+---------------------------+
-| 1. High-Concurrency Video Engine   | 2. Real-Time Multilingual AI    | 3. Native Smart eCDN Mesh |
-| • 500,000+ simultaneous viewers    | • Sub-500ms voice cloning dubbing| • 95%+ corporate bandwidth|
-| • &lt;1s glass-to-glass latency       | • 40+ language live captions     |   reduction (P2P + Server)|
-| • Native 4K / 60 FPS HDR broadcast | • Contextual enterprise glossary | • Zero-client installation|
-+------------------------------------+----------------------------------+---------------------------+
-| 4. Executive Control & Moderation  | 5. Security & Zero-Trust Core    | 6. Deep Telemetry Engine  |
-| • Multi-tier Q&A upvoting/vetting  | • SOC 2 Type II, ISO 27001, GDPR | • Regional QoE heatmaps   |
-| • Live sentiment & pulse tracking  | • SCIM, Okta/Azure AD SSO, RBAC  | • Individual engagement   |
-| • Seamless backchannel comms       | • End-to-end hardware encryption |   scoring & drop-off audit|
-+------------------------------------+----------------------------------+---------------------------+
-```
-
-### 1. High-Concurrency, Zero-Latency Global Distribution
-Unlike standard web-tier tools that drop resolution or introduce severe buffering when concurrent attendance crosses 10,000 nodes, OllaSync’s proprietary distributed architecture effortlessly scales to **500,000+ concurrent enterprise viewers**. Leveraging adaptive bitrate streaming (ABR) and ultra-low-latency protocols (WebRTC/CMAF), OllaSync maintains glass-to-glass latency under **one second**, enabling truly synchronous, real-time global conversations.
-
-### 2. Native Smart eCDN with Zero-Footprint Deployment
-Bandwidth saturation is the number one cause of network failure during global town halls. OllaSync eliminates the need for expensive, complex third-party eCDN overlays through its **Native Smart eCDN Mesh**. 
-* **95%+ Bandwidth Offload:** Internal peering technology distributes video streams laterally across local subnet peers, ensuring that thousands of employees in a single corporate office consume the external bandwidth of just one stream.
-* **Agentless Architecture:** Operates seamlessly across modern web browsers without requiring endpoint software installations, browser extensions, or administrative privileges.
-
-### 3. Contextual AI Multi-Language Dubbing & Subtitling
-For multinational Fortune 500 companies operating across EMEA, APAC, and the Americas, language barriers reduce strategic alignment. OllaSync features deep learning-powered, real-time localized audio dubbing and captioning in **40+ languages**.
-* **Zero-Latency Audio Synthesis:** Employees hear the executive's voice cloned in their native language with sub-500ms processing delay.
-* **Corporate Vocabulary Engine:** Pre-trains on custom enterprise glossaries, acronyms, and product taxonomies to eliminate transcription and translation hallucinations.
-
-### 4. Mission-Control Executive Moderation & Interactive Telemetry
-OllaSync gives internal communications teams granular control over the narrative and audience experience:
-* **Two-Tier Moderation Queues:** Triage, consolidate, and approve thousands of employee questions across departments in real time.
-* **Executive Sentiment Telemetry:** Live natural language processing (NLP) continuously measures global workforce sentiment throughout the broadcast, alerting speakers to audience confusion or excitement.
-* **Executive Backchannel:** A secure, dedicated channel for production teams to feed prompts, real-time metrics, and urgent cues directly to executive confidence monitors.
-
----
-
-## Enterprise Feature Matrix: OllaSync vs. Legacy Toolsets
-
-When assessing **what software do Fortune 500** procurement teams select, technical decision-makers compare feature parity across core operational pillars:
-
-| Strategic Capability | OllaSync Enterprise | Microsoft Teams Live / Town Hall | Zoom Enterprise / Webinars | Legacy eCDN + Video Stack |
-| :--- | :--- | :--- | :--- | :--- |
-| **Max Concurrent Scale** | **500,000+** | 20,000 (standard limit) | 50,000 (custom tier) | Variable (Multi-vendor) |
-| **Broadcast Latency** | **&lt; 1 Second (True Real-Time)** | 15–30 Seconds | 10–20 Seconds | 20–45 Seconds |
-| **Native eCDN Integration** | **Included (Agentless P2P/Hybrid)** | Requires third-party licensing | Requires third-party licensing | Complex multi-contract setup |
-| **Real-Time Voice Dubbing (AI)** | **Native (40+ Languages)** | Captions only (Basic) | Captions only (Basic) | Not Available |
-| **Corporate Bandwidth Offload** | **Up to 98%** | ~60% (Without add-ons) | Poor (Saturates pipes) | 85–90% |
-| **Executive Q&A / Triage Engine** | **Advanced Multi-Admin Suite** | Basic Threaded | Basic | Add-on required (e.g., Slido) |
-| **Security & Compliance** | **SOC 2 Type II, ISO 27001, FedRAMP** | Varies by tenant configuration | Standard Commercial | Multi-vendor audit risk |
-
----
-
-## The 30-Day Fortune 500 Deployment Blueprint
-
-Transitioning to OllaSync does not require an overhaul of your existing corporate identity or video production hardware. OllaSync integrates natively into existing enterprise ecosystems:
-
-```
-[Day 1–7: Identity & SSO] ─────> [Day 8–15: Network Validation] ─────> [Day 16–23: Production Setup] ─────> [Day 24–30: Dry Run & Launch]
-• Okta / Azure AD SCIM          • Silent eCDN peering test             • Studio hardware integration       • Executive mock broadcast
-• Custom RBAC configuration      • Zero-packet-loss verification        • RTMP/SRT ingestion mapping       • Full-scale company town hall
-```
-
-1. **Identity & Governance Integration (Days 1–7):** Configure SAML 2.0 / SCIM through Okta, Microsoft Entra ID, or Ping Identity. Define role-based access control (RBAC) for producers, executives, moderators, and general staff.
-2. **Network & eCDN Validation (Days 8–15):** Execute silent, background peering tests across global corporate campuses and VPN gateways to verify 95%+ bandwidth offload without impacting network operations.
-3. **Production Pipeline Hookup (Days 16–23):** Connect existing on-premises production hardware, broadcast studios, or software switchers via high-bitrate SRT or RTMP protocols.
-4. **Dry Run & Global Launch (Days 24–30):** Conduct an executive simulation with real-time AI translation and live sentiment tracking, followed by full-scale deployment for your global all-hands.
-
----
-
-## Conclusion: Setting the New Standard for Enterprise Leadership
-
-For global organizations, the company town hall is not just another meeting—it is the single most critical touchpoint for executive alignment, corporate culture, strategic clarity, and crisis management. Settling for consumer-grade meeting software or fractured legacy infrastructure compromises executive presence and risks network stability.
-
-When determining **what software do Fortune 500** market leaders choose to power their global communications, the standard is clear: modern enterprises choose platforms that deliver uncompromising reliability, ultra-low latency, built-in network optimization, and intelligent multilingual capabilities.
-
-**OllaSync** provides the complete, secure, and intelligent foundation required to unite your global workforce under one seamless experience.
-
----
-
-### Transform Your Global Town Halls with OllaSync
-
-Ready to eliminate video buffering, secure your internal network, and deliver broadcast-grade executive town halls to hundreds of thousands of global employees?
-
-* **Schedule an Enterprise Architecture Review:** Discover how OllaSync’s agentless eCDN integrates with your network topology.
-* **Request a Live Bespoke Demonstration:** Experience sub-second latency and real-time AI voice dubbing firsthand.
-
-**[Book Your OllaSync Enterprise Demo →](/contact/)**
+**[See pricing](/pricing/)**

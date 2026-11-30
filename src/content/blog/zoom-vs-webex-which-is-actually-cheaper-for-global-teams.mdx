@@ -190,7 +190,7 @@ Traditional Multilingual Setup (Zoom / Webex):
 Host Audio -> Human Interpreter -> Secondary Audio Channel -> Client Mixer (Multiplied Bandwidth)
 
 OllaSync Native Pipeline:
-Host Audio -> ASR -> Neural Translation -> 19 Languages (Voice and Captions)
+Host Audio -> OllaSync meeting -> Voice and Captions in each listener's language
 ```
 
 #### The Zoom vs Webex Approach to Localization
@@ -206,7 +206,7 @@ Neither platform was natively architected for real-time neural machine translati
 | Technical Dimension | Cisco Webex | Zoom Workplace | OllaSync |
 | :--- | :--- | :--- | :--- |
 | **Media Transport** | Cisco Private IP Backbone | Hybrid (Co-lo + AWS/OCI) | Browser-based |
-| **Translation Engine** | Add-on ML Engine / Human Relay | Add-on Cloud Captions / Human Relay | **Native 19-Language Neural Pipeline** |
+| **Translation Engine** | Add-on ML Engine / Human Relay | Add-on Cloud Captions / Human Relay | **Built-in live translation (19 languages)** |
 | **Bandwidth Footprint (per localized stream)** | High (Transmits discrete secondary audio tracks) | High (Transmits discrete secondary audio tracks) | **Translation built into the meeting** |
 | **Deployment Model** | Per-seat enterprise contract | Per-seat tiers + Add-on SKUs | **Per seat: Free, $5 Pro, $19 Business; guests join without a paid seat** |
 | **Cost for 1,000-attendee, 5-Language Event** | **High** (License + Add-ons + Interpreters) | **High** (Large Meetings SKU + Interpreters) | **Not supported** (meetings hold up to 100 people) |
@@ -296,7 +296,7 @@ Legacy Stack (Zoom / Webex):
 Host Audio -> Human Interpreter / Cloud Text API -> Out-of-Sync Audio/Captions -> High Cost ($$$)
 
 OllaSync Architecture:
-Host Audio -> Native 19-Language AI Audio & Text Engine -> Localized Stream -> Per-Seat Cost ($)
+Host Audio -> OllaSync meeting -> Localized Stream -> Per-Seat Cost ($)
 ```
 
 #### Why OllaSync Resets the ROI Equation

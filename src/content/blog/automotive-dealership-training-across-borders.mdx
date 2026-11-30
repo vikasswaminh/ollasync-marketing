@@ -297,13 +297,13 @@ Here is the tactical framework for deploying, calculating, and defending cross-b
 Global L&D rollouts stall when treated as translation projects instead of operational deployments. To maintain OEM compliance across disparate dealer groups, run this four-phase sequence.
 
 ```
-[Phase 1: Source Lock] ──> [Phase 2: Live Multilingual Broadcast] ──> [Phase 3: Telemetry & LMS Sync] ──> [Phase 4: Field Audit]
+[Phase 1: Source Lock] ──> [Phase 2: Live Multilingual Broadcast] ──> [Phase 3: Attendance & Records] ──> [Phase 4: Field Audit]
      (HQ Engineering)               (OllaSync 19-Language Stream)             (Your LMS / DMS)                 (Warranty/CSI Link)
 ```
 
 ### Phase 1: Source Asset Centralization (Week 0)
 * **Single Master Deck:** Standardize technical documentation, homologation updates, and diagnostic flowcharts at HQ. Strip out regional idioms.
-* **Terminology Glossaries:** Upload market-specific vehicle lexicon (e.g., *regenerative braking* vs. local technical vernacular) directly into your platform's AI translation model to ensure precise nomenclature across markets.
+* **Terminology Glossaries:** Compile a market-specific vehicle lexicon (e.g., *regenerative braking* vs. local technical vernacular) and use it to review the translated output before rollout; there is no guarantee for every arbitrary term.
 
 ### Phase 2: Concurrent Multi-Territory Broadcasts (Week 1)
 * Deploy live sessions using time-zone clusters (EMEA, APAC, Americas).
@@ -311,8 +311,7 @@ Global L&D rollouts stall when treated as translation projects instead of operat
 * Field live technical Q&A: Service managers submit queries in their local language; the presenter reads and answers them in their native language in real time.
 
 ### Phase 3: Telemetry Ingestion and Compliance Auditing (Week 1–2)
-* Eliminate self-reported attendance forms. Route per-seat engagement data, technical comprehension checkpoints, and micro-quiz results directly into the OEM LMS via webhook or xAPI.
-* Automate dealer principal alerts for non-compliant or uncertified technician rosters before new model units arrive on the lot.
+* Eliminate self-reported attendance forms. Every past session keeps its attendance (who joined) in the meeting's session history in the dashboard; record completion in your own training records.
 
 ### Phase 4: Downstream Operational Verification (Day 30–60)
 * Map training completion cohorts against warranty claim rejection rates and Customer Satisfaction Index (CSI) scores for that specific product rollout.
@@ -388,7 +387,7 @@ A successful rollout shifts your network from ad-hoc regional webinars to a cent
 |  (Weeks 6-7)                  check audio and translation quality. |
 +-----------------------------------------------------------------------+
 |  Phase 4: Global Rollout      Synchronous fleet-wide deployment       |
-|  (Week 8+)                    integrated into DMS/LMS workflows.      |
+|  (Week 8+)                    across all dealer groups.      |
 +-----------------------------------------------------------------------+
 ```
 
@@ -397,7 +396,7 @@ A successful rollout shifts your network from ad-hoc regional webinars to a cent
 Before streaming a single session, build your network's shared lexicon. Automotive operations rely on hyper-specific terminology. A mistranslation of "regenerative braking threshold" or "gross cap cost" invalidates training for technicians and finance managers alike.
 
 1. **Audit Regional Curricula:** Strip localized training decks down to their core operational principles. Separate universal requirements (e.g., high-voltage safety compliance, warranty submission processes) from localized parameters (e.g., regional leasing incentives, local labor regulations).
-2. **Build the Custom Automotive Dictionary:** Compile a multilingual master list of your brand’s proprietary component names, diagnostic terms, and sales process designations. This master glossary serves as the ground truth for your training translation engine.
+2. **Build the Custom Automotive Dictionary:** Compile a multilingual master list of your brand’s proprietary component names, diagnostic terms, and sales process designations. This master glossary serves as the ground truth for reviewing the translated output.
 3. **Format for Multimodal Delivery:** Structure all modules into 20-minute operational sprints followed by 10 minutes of practical application or Q&A. Long, monolithic presentations lead to severe attention drop-offs, especially across non-native language learners.
 
 ### Phase 2: Infrastructure Configuration and Platform Selection (Weeks 4–5)

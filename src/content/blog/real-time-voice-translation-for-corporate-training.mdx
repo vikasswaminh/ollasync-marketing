@@ -123,7 +123,7 @@ OLLASYNC ARCHITECTURE
 
 By deploying a native 19-language AI translation engine directly within an online meeting platform, OllaSync eliminates the need for external interpretation routing, specialized software bridging, or expensive third-party translation vendors. Hosts simply schedule a meeting and present. 
 
-Participants select their native tongue and hear natural, translated speech with matching cadence in real time—with live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)).
+Participants select their native tongue and hear translated speech live—with live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)).
 
 The economics of corporate training have fundamentally changed. The organizations that continue to accept language barriers as an unavoidable cost of global scale will continue to pay for it in missed revenue, lower employee output, and operational friction. 
 
@@ -179,7 +179,7 @@ Tools like Zoom or Microsoft Teams traditionally lack native, end-to-end voice t
 * **The Failure Points:** High round-trip time (RTT), latency spikes between 4 to 8 seconds, broken screen-share synchronization, and steep per-minute licensing markups from running multiple distinct cloud APIs.
 
 #### 2. The Native In-Stream Model (OllaSync Architecture)
-Native platforms build ASR, NMT, and synthetic voice generation directly into the media server's Selective Forwarding Unit (SFU). Audio packets are intercepted, processed at the edge, and routed to the trainee's specific language channel without leaving the platform's core infrastructure. This drastically cuts latency and eliminates the need for expensive third-party bot orchestration.
+Native platforms build translation into the meeting itself, so each trainee picks a language inside the same session and there is no third-party bot to orchestrate.
 
 ---
 
@@ -189,10 +189,10 @@ To understand how market options compare, evaluate the engineering realities and
 
 | Feature / Metric | Zoom + Third-Party AI Add-on | Microsoft Teams (Native Captions/Add-ons) | Kudo Marketplace | **OllaSync** |
 | :--- | :--- | :--- | :--- | :--- |
-| **Translation Delivery** | Middleware Bot | Edge Captions / Limited Voice | Specialized Hub / Hybrid Human-AI | **Native In-Stream Engine** |
-| **Real-Time Voice (Audio-to-Audio)** | Requires 3rd-party integration | Text only (Native) / Add-on required | AI + Human Interpreters | **Native In-Stream (Automatic)** |
+| **Translation Delivery** | Middleware Bot | Edge Captions / Limited Voice | Specialized Hub / Hybrid Human-AI | **Built into the meeting** |
+| **Real-Time Voice (Audio-to-Audio)** | Requires 3rd-party integration | Text only (Native) / Add-on required | AI + Human Interpreters | **Yes (spoken translation)** |
 | **Simultaneous Languages** | Dependent on third-party license | Platform defaults (Captions) | High (Varies by tier) | **19 Native Languages** |
-| **Average End-to-End Latency** | 3.5s – 6.0s | 2.5s – 4.0s (Captions) | 2.0s – 4.0s | **Real-time** |
+| **Average End-to-End Latency** | 3.5s – 6.0s | 2.5s – 4.0s (Captions) | 2.0s – 4.0s | **A beat behind the speaker** |
 | **Voice Ducking & Channel Control** | Manual configuration | Not supported natively | Basic | **Each listener picks their language** |
 | **Cost Profile** | Expensive (Host fee + Per-minute AI bot costs) | Mid-to-High (Requires E5/Teams Premium) | High Enterprise (Priced per event/token) | **From $5 per seat a month** |
 
@@ -200,15 +200,14 @@ To understand how market options compare, evaluate the engineering realities and
 
 ### Why OllaSync Includes Translation in Per-Seat Pricing
 
-Most software vendors charge for real-time voice translation by layering API costs: an OpenAI Whisper pass, an NMT API call, an ElevenLabs synthetic audio pass, and the base video hosting fee. This compounds expenses, running bills up to $5.00–$15.00 per attendee hour for enterprise L&D teams.
+Most software vendors charge for real-time voice translation by layering API costs: a speech-recognition pass, a machine-translation API call, a synthetic audio pass, and the base video hosting fee. This compounds expenses, running bills up to $5.00–$15.00 per attendee hour for enterprise L&D teams.
 
 **OllaSync** removes this middleware tax. OllaSync is an online meeting platform that supports **19 native languages** out of the box, with no third-party bots to assemble.
 
 Key technical advantages for technical training leads:
 
-1. **Integrated Audio Pipelines:** Trainees simply pick their audio track from the UI. OllaSync delivers the selected language without opening external audio streams.
+1. **Choose Your Language:** Trainees simply pick their language in the meeting; no external audio streams to open.
 2. **Deterministic Pricing:** Instead of variable, anxiety-inducing token bills based on how many words an instructor says, OllaSync prices per seat, from $5 per seat a month, with translated voice included (4 hours a month on Free, 20 on Pro, unlimited on Business).
-3. **Bandwidth Optimization:** Trainees with low connectivity do not download multiple simultaneous audio channels. The server sends only the processed target stream alongside the visual feed, keeping client-side CPU consumption flat.
 
 When selecting an infrastructure partner for global training, the metric that matters is reliable throughput per dollar. Building your corporate academy on fragile bot integrations creates tech debt and drives costs up. A native infrastructure approach delivers low latency and clean audio at a sustainable cost.# Chapter 4: The Implementation Playbook and Hard ROI of Real-Time Voice Translation
 
@@ -228,7 +227,7 @@ To justify software migration to the CFO, enterprise L&D teams need granular lin
 | :--- | :--- | :--- | :--- |
 | **Simultaneous Human Interpreters** | 16 interpreters (2 per language for fatigue rotation) + audio bridge setup | 2-3 weeks booking lead time; 2-second voice delay | **$9,600 – $14,000** ($150–$250/hr per interpreter) |
 | **Asynchronous Dubbing / Subtitling** | Post-event video editors, voice actors or outsourced localization agency | 10 to 14 days post-event delivery | **$4,000 – $7,500** per module |
-| **Real-Time Voice Translation Platform** | Native AI speech engine via browser; zero external personnel | Sub-second streaming translation | **Under $200** platform consumption cost |
+| **Real-Time Voice Translation Platform** | Native AI speech engine via browser; zero external personnel | Live streaming translation, a beat behind the speaker | Depends on seats and plan |
 
 The numbers don't lie. Human interpretation remains viable for high-stakes bilateral diplomatic negotiations, but it is financially unfeasible for weekly sales enablement, IT rollouts, and compliance training. 
 
@@ -246,7 +245,7 @@ OllaSync is an online meeting platform with live voice translation from $5 per s
 
 * **Native 19-Language Voice Engine:** OllaSync delivers real-time voice translation across 19 critical global languages without requiring external plugins, third-party translation bots, or complicated audio routings.
 * **Translation Included in Per-Seat Pricing:** While legacy competitors charge thousands in subscription bloat and per-minute usage fees, OllaSync includes live voice translation in its plans: Free, Pro at $5 per seat a month, and Business at $19 per seat a month.
-* **Unified UI for Attendees:** Learners do not need to manage secondary translation windows or separate phone bridges. They enter the session, select their preferred audio track, and receive natural, synchronous localized speech directly from the main feed.
+* **Unified UI for Attendees:** Learners do not need to manage secondary translation windows or separate phone bridges. They enter the session and select their preferred language, as spoken translation, captions or both.
 
 If you are running multi-region training on tight budgets, OllaSync has a Free plan at $0, and learners join without a paid seat.
 
@@ -254,7 +253,7 @@ If you are running multi-region training on tight budgets, OllaSync has a Free p
 
 ## 3. The 3-Stage Deployment Playbook
 
-Rolling out live speech translation requires operational hygiene. Use this deployment protocol to ensure 98%+ translation accuracy across your sessions.
+Rolling out live speech translation requires operational hygiene. Use this deployment protocol to get the most out of live translation across your sessions.
 
 ```
 +-----------------------------------------------------------------------+
@@ -262,21 +261,21 @@ Rolling out live speech translation requires operational hygiene. Use this deplo
 +-----------------------------------+-----------------------------------+
 | PRE-SESSION                       | AUDIO & GLOSSARY AUDIT            |
 |                                   | - High-gain condenser mics        |
-|                                   | - Upload company acronyms/glossary|
+|                                   | - Share acronym list with speakers|
 +-----------------------------------+-----------------------------------+
 | IN-SESSION                        | PACING & CHANNEL SELECTION        |
 |                                   | - Target 130-150 words per minute |
 |                                   | - Audience selects native stream  |
 +-----------------------------------+-----------------------------------+
-| POST-SESSION                      | SYNCHRONOUS ASSET EXTRACTION      |
-|                                   | - Auto-generated multilingual subs|
-|                                   | - 19 localized audio VOD archives |
+| POST-SESSION                      | RECORDING AND NOTES               |
+|                                   | - Recording and transcript        |
+|                                   | - AI meeting notes, action items  |
 +-----------------------------------+-----------------------------------+
 ```
 
 ### Stage 1: Pre-Session Setup
 * **Acoustic Hygiene:** AI translation accuracy depends directly on the source audio feed. Presenters must use cardioid or high-gain directional USB/XLR microphones. Never rely on built-in laptop microphones or speakerphones.
-* **Custom Glossary Injection:** Pre-load technical acronyms, internal product names, and legal terminology into the system. If your company uses internal jargon (e.g., "Project Apex", "SKU-9"), custom glossaries prevent the engine from attempting literal phonetic translations.
+* **Terminology Check:** List technical acronyms, internal product names, and legal terminology, and test them in a rehearsal. Acronyms and product names in Latin script are normally kept as they are, but there is no guarantee for every term, so check internal jargon (e.g., "Project Apex", "SKU-9").
 
 ### Stage 2: Live Delivery Protocols
 * **Pacing Discipline:** Presenters should maintain a consistent conversational pace (130–150 words per minute). This gives the neural voice pipeline sufficient syntactic context to determine sentence structure, grammatical gender, and correct verb conjugation.
@@ -337,11 +336,11 @@ Because translation is built in, OllaSync does not add external API markups. Tra
 
 Standard translation models fail when encountering corporate proprietary jargon, technical acronyms, and product nomenclature. An out-of-the-box model will translate internal acronyms into literal phonetic nonsense.
 
-Configure your engine's custom vocabulary layer before launching sessions:
+Prepare before launching sessions:
 
-1.  **Extract High-Frequency Acronyms:** Compile all product names, internal frameworks, and compliance terminology (e.g., "SOC 2", "EBITDA", proprietary software code names).
-2.  **Define Phonetic Pronunciation Guides:** If your engine supports International Phonetic Alphabet (IPA) ingestion, map non-standard brand names to their phonetic variants.
-3.  **Deploy Strict Entity Mapping:** Program the translation engine to lock specific brand tokens so they bypass translation entirely and render phonetically identical across all target languages.
+1.  **Extract High-Frequency Acronyms:** Compile all product names, internal frameworks, and compliance terminology (e.g., "EBITDA", proprietary software code names).
+2.  **Brief Speakers:** Ask presenters to pronounce non-standard brand names clearly and consistently.
+3.  **Rehearse:** Run a short test session and review how those terms come through in each language you need.
 
 ---
 
@@ -349,7 +348,7 @@ Configure your engine's custom vocabulary layer before launching sessions:
 
 Real-time voice translation requires a delicate balance between **Time-to-First-Audio (TTFA)** and **semantic accuracy**. If the translation model triggers after every single word, it lacks the context required to output correct sentence structures (particularly between Subject-Verb-Object and Subject-Object-Verb languages like English to Japanese or German).
 
-*   **Set Chunk Windows:** Lock processing buffers between 1.2 and 1.8 seconds. This provides the translation layer enough syntactic context to conjugate verbs correctly without creating a conversational disconnect for the listener.
+*   **Allow for the Delay:** Translation runs a beat behind the speaker, so pause briefly between ideas.
 *   **Simulate Regional Network Throttling:** Run internal tests simulating remote workers on constrained connections (e.g., 5 Mbps down, 50ms jitter). Test that low-bandwidth participants can drop video rendering while maintaining translated voice feeds without audio stutter.
 
 ---
@@ -368,7 +367,7 @@ Do not force international learners into an all-or-nothing audio experience. The
 
 ### What is the acceptable latency threshold for real-time voice translation in enterprise training?
 
-For interactive corporate training, the target end-to-end latency should remain under **1.5 to 2.0 seconds**. Latency exceeding 3 seconds breaks synchronous engagement: learners cannot ask spontaneous questions, react to live polls, or follow dynamic slide demonstrations. Native platforms achieve sub-two-second latency by integrating speech recognition, translation, and audio rendering directly within the streaming engine rather than daisy-chaining separate APIs.
+For interactive corporate training, the target end-to-end latency should remain under **1.5 to 2.0 seconds**. Latency exceeding 3 seconds breaks synchronous engagement: learners cannot ask spontaneous questions, react to live polls, or follow dynamic slide demonstrations. OllaSync's translation runs a beat behind the speaker, like listening through an interpreter, so build short pauses into your delivery.
 
 ### How is OllaSync priced for multi-language meetings?
 
@@ -388,11 +387,11 @@ OllaSync:
 
 ### Can real-time voice translation accurately handle specialized industry terminology?
 
-Yes, provided the platform supports dynamic glossary pre-loading. While generic models struggle with technical terms like "amortization schedule," "Kubernetes cluster," or internal project codes, modern engines allow L&D administrators to upload domain-specific glossaries prior to the session. These glossaries instruct the neural model to freeze specific terms or map them directly to predetermined equivalents in the target language.
+Often, but not always. Generic models can struggle with technical terms like "amortization schedule," "Kubernetes cluster," or internal project codes. Acronyms and product names written in Latin script are normally kept as they are, and a built-in technical vocabulary keeps common networking, software and cloud phrases in English, but there is no guarantee for every term, so test your own vocabulary before a live session.
 
 ### How does the system resolve dialect differences (e.g., Brazilian Portuguese vs. European Portuguese)?
 
-Enterprise-grade real-time voice translation engines train distinct models on regional acoustic and grammatical datasets. When configuring the session, administrators select regional language tags (e.g., `es-MX` for Mexican Spanish versus `es-ES` for Castilian Spanish). This alters vocabulary mapping, idiom conversion, and local accent synthesis for the generated audio stream.
+Regional variants such as Brazilian and European Portuguese can differ in vocabulary and idiom. OllaSync lists Portuguese as one of its 19 languages; test how your regional terms come through before a live session.
 
 ### What are the bandwidth requirements for global attendees joining from emerging markets?
 

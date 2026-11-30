@@ -102,7 +102,7 @@ Because this is a compliance topic, the exact framing matters:
 - **Messaging** is fully end-to-end encrypted, server-blind and default-on, built on the open [IETF MLS standard (RFC 9420)](/security) via an independently audited library — we hold no keys.
 - **Meeting media** is encrypted in transit (TLS 1.3 / DTLS-SRTP) to a self-hostable relay; a per-frame end-to-end mode exists but is not the default. **Documents** are encrypted in transit and access-controlled, not client-side end-to-end encrypted. We do not claim otherwise.
 - When you **self-host**, you get full control of residency and jurisdiction: the data sits where you put it, operated by you, under your law. See [self-hosted](/blog/self-hosted-video-conferencing/).
-- We hold **no** external certification today; **SOC 2 Type 1 is a stated roadmap target, not a badge we currently hold.** The MLS library is independently audited; our overall integration is not audited yet.
+- We hold **no** external certification, and we say so; we offer controls and a DPA instead.
 
 ## The bottom line
 

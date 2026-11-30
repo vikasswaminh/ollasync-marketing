@@ -39,7 +39,7 @@ It does not.
 
 Selling is an emotional, high-nuance discipline. If your reps do not absorb your messaging in the language they think in, negotiate in, and close in, they will default to legacy habits. They will ignore the new pricing packaging. They will pitch the old features. They will miss their numbers.
 
-The mandate for this year is not simply to "run a webinar." It is to deliver an immersive, synchronized global sales kickoff across 19 languages simultaneously—without spending six figures on human translation booths or settling for broken auto-captions that destroy your message.
+The mandate for this year is not simply to "run a webinar." It is to deliver an immersive, synchronized global sales kickoff in the languages your reps need—without spending six figures on human translation booths or settling for broken auto-captions that destroy your message.
 
 ---
 
@@ -234,27 +234,27 @@ Most revenue leaders cut non-English support entirely when faced with those quot
 | Human Translators (19 langs)| $136,800            | $0                    |
 | Dedicated Audio Routing     | $20,000             | $0                    |
 | Platform Seat Surcharges    | $12,000             | Per-seat plan         |
-| Localization Production     | 3 Weeks             | Real-time             |
+| Localization Production     | 3 Weeks             | Live                  |
 +-----------------------------+---------------------+-----------------------+
-| Total Delivery Cost         | $168,800            | Under $2,000          |
+| Total Delivery Cost         | $168,800            | Depends on seats      |
 +-----------------------------+---------------------+-----------------------+
 ```
 
 By switching to native AI translation, the unit cost shifts from hundreds of dollars per hour to pennies per minute. 
 
-**OllaSync** is an online meeting platform with 19-language AI translation. Instead of provisioning third-party audio pipelines, OllaSync handles speech-to-text and translation inside the meeting, with plans from $5 per seat a month.
+**OllaSync** is an online meeting platform with 19-language AI translation. Instead of provisioning third-party audio pipelines, OllaSync builds translation into the meeting, with plans from $5 per seat a month.
 
 ---
 
 ### The 4-Stage Multilingual Virtual SKO Playbook
 
-Deploying a multilingual **global sales kickoff virtual** setup does not require a television broadcasting crew. Follow this timeline to ensure sub-second latency and zero terminology drift.
+Deploying a multilingual **global sales kickoff virtual** setup does not require a television broadcasting crew. Follow this timeline to keep terminology consistent and the event on schedule.
 
 ```
        T-28 Days                 T-7 Days                  Event Day                 Post-Event
 +--------------------+    +--------------------+    +--------------------+    +--------------------+
-| Ingest Rep Glossaries| -> | Run Dry-Run Streams| -> | Live Orchestration | -> | Automated VOD Ingest|
-| Configure OllaSync |    | Test Latency Bands |    | Regional Monitoring|    | Asset Distribution |
+| Collect Rep Terms    | -> | Run Dry-Run Meeting| -> | Live Session       | -> | Share Recordings    |
+| Set Up OllaSync    |    | Test Languages     |    | Regional Monitoring|    | Asset Distribution |
 +--------------------+    +--------------------+    +--------------------+    +--------------------+
 ```
 
@@ -262,7 +262,7 @@ Deploying a multilingual **global sales kickoff virtual** setup does not require
 AI translation fails when it encounters company-specific jargon, acronyms, and product branding.
 * **Prepare a Glossary:** Share your SKU names, tier pricing models, competitor terminology, and internal abbreviations (e.g., MEDDPICC, ACV, ARR) with speakers. 
 * **Flag Brand Names:** Tell speakers which brand names and product lines should stay in the source language.
-* **Regional Bandwidth Audits:** Verify home-office networks for remote reps in emerging markets. Configure fallbacks to audio-only localized feeds for regions with high packet loss.
+* **Regional Bandwidth Audits:** Verify home-office networks for remote reps in emerging markets. Plan fallbacks, such as captions only, for regions with weak connections.
 
 #### 2. Rehearsal: The Audio-Sync Check (T-7 to T-2 Days)
 * **Speaker Cadence Runs:** Brief C-suite and product marketing leads. Presenters do not need to pause artificially for AI translation, but they must use direct directional mics rather than integrated laptop microphones to minimize background noise.
@@ -274,7 +274,7 @@ AI translation fails when it encounters company-specific jargon, acronyms, and p
 
 #### 4. Post-Event: Compounding Enablement Assets (T+24 Hours)
 * **Instant localized VODs:** Traditional production houses take two to three weeks to burn localized subtitles into session recordings. OllaSync provides recordings, transcripts and AI meeting notes after the meeting.
-* **Onboarding Integration:** Drop the localized sessions directly into your LMS (WorkRamp, Highspot, Seismic) so new international hires onboard with identical enablement material throughout the year.
+* **Onboarding Reuse:** Share the recordings with new international hires through your own enablement tools so they onboard with identical material throughout the year.
 
 ---
 
@@ -301,15 +301,15 @@ Running an effective global sales kickoff virtual broadcast requires replacing m
                                    ▼
                     ┌──────────────────────────────┐
                     │      OllaSync                │
-                    │  Real-Time Speech-to-Speech  │
+                    │  Live Translation            │
                     │  Translation                 │
                     └──────────────┬───────────────┘
                                    │
          ┌─────────────────────────┼─────────────────────────┐
          ▼                         ▼                         ▼
   ┌──────────────┐          ┌──────────────┐          ┌──────────────┐
-  │  Japanese    │          │  Portuguese  │          │  17 Other    │
-  │ Audio/Subs   │          │ Audio/Subs   │          │ Languages    │
+  │  Japanese    │          │  Portuguese  │          │ Up to 5 per  │
+  │ Audio/Subs   │          │ Audio/Subs   │          │  meeting     │
   └──────────────┘          └──────────────┘          └──────────────┘
 ```
 
@@ -317,14 +317,14 @@ Running an effective global sales kickoff virtual broadcast requires replacing m
 
 AI translation models fail when confronted with undocumented enterprise jargon, competitor codenames, and non-standard acronyms (e.g., "MEDDPICC", "ACV", "spiff"). 
 
-*   **Ingest Corporate Lexicons:** Share your sales enablement terms with speakers and reviewers. If your CRO says "land and expand," the system must translate the strategic concept, not a literal agricultural phrase.
-*   **Acoustic Profiling:** Run test streams with every primary keynote speaker. Keynote speakers frequently use dynamic stage volume, shifting from conversational cadences to elevated delivery. Calibrate input gain and noise gates to eliminate room echo and clipping before the audio hits the synthesis pipeline.
+*   **Ingest Corporate Lexicons:** Share your sales enablement terms with speakers and reviewers. If your CRO says "land and expand," check how the idiom comes through in each language.
+*   **Acoustic Profiling:** Run test streams with every primary keynote speaker. Keynote speakers frequently use dynamic stage volume, shifting from conversational cadences to elevated delivery. Check input gain on your microphones to avoid room echo and clipping.
 
 ### 2. Stream Architecture and Bandwidth Optimization (T-Minus 7 Days)
 
 Legacy webinar tools route multiple audio feeds over a single media track, which spikes CPU utilization and causes desynchronization on consumer-grade hardware. 
 
-*   **The Single-Stream Pipeline:** Run the video feed down a unified CDN path while serving language tracks via lightweight WebRTC data layers. 
+*   **One Meeting:** Run the whole event in a single meeting; each listener chooses their own language.
 *   **Low-Bandwidth Regions:** Account for sales reps dialing in from emerging markets with variable bandwidth. OllaSync runs in the browser, and each attendee selects their own language.
 
 ### 3. The Cost Reality: Legacy Interpreters vs. OllaSync
@@ -365,13 +365,13 @@ Standard consumer translation tools translate phrases literally, which can confu
 OllaSync translates speech live, so international reps hear the translated audio as the presenter speaks, with a short delay.
 
 ### Can attendees switch their target language during the session without reloading?
-Yes. Because the translations run server-side over dedicated data tracks, an attendee who wants to switch from Spanish to Portuguese can select the new language from the player interface instantly. The stream switches the audio feed without buffering the primary video player.
+Each listener picks the language they hear and read, and captions and spoken translation are independent choices per person.
 
 ### How does hosting a global sales kickoff virtual event impact bandwidth for remote reps?
-Platforms that tack on 19 audio channels often cause client-side browser crashes for attendees with weak internet connections. In OllaSync, each attendee chooses one language for translated voice or captions.
+In OllaSync, each attendee chooses one language for translated voice or captions. OllaSync meetings need a working connection, so test bandwidth for remote reps in advance.
 
 ### How are Q&A sessions managed when questions are submitted in different languages?
-Moderators can accept written Q&A questions submitted in any of the 19 supported languages. The moderation console translates incoming text to the presenter's native language in real time. When the presenter responds verbally, their answer is immediately translated back out into all 19 audio and caption channels simultaneously.
+Attendees can ask questions aloud, and the presenter's answer reaches each listener in the language they chose (19 available, up to 5 in one meeting). Test the Q&A flow in a dry run before the event.
 
 ### Can we export the translated sessions for on-demand training after the event?
 Yes. In legacy setups, post-event video localization takes weeks of manual editing and costs thousands of dollars per language. With OllaSync, you get a recording, a transcript and AI meeting notes after the meeting (unless the meeting used end-to-end encryption, which cannot be recorded or transcribed).

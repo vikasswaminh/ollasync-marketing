@@ -52,7 +52,7 @@ This is where the paradigm shifts.
 
 Financial firms do not need bloated legacy stacks that take six months to deploy. They need secure, compliant, zero-latency streaming that connects with global liquidity instantly.
 
-**OllaSync** changes these unit economics. As an online meeting platform, OllaSync offers native 19-language AI translation, with live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)) and a self-hosted option for regulated industries. Instead of routing proprietary audio through risky third-party plugins, OllaSync translates speech in real time, letting Tokyo, London, and São Paulo digest the exact same macro breakdown simultaneously—each in their native tongue.
+**OllaSync** changes these unit economics. As an online meeting platform, OllaSync offers native 19-language AI translation, with live voice translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)) and a self-hosted option for regulated industries. Instead of routing proprietary audio through risky third-party plugins, OllaSync translates speech live, letting Tokyo, London, and São Paulo follow the exact same macro breakdown—each in their native tongue.
 
 The era of linguistic arbitrage in financial communications is over. The firms winning global assets under management (AUM) today are those delivering institutional clarity directly to every client, everywhere, in real time.
 
@@ -126,7 +126,7 @@ When an off-the-shelf translation API or an unqualified generalist interpreter m
 
 Furthermore, traditional interpretation introduces between **3 to 15 seconds of latency**. If an asset manager discusses rapid macro movements or conducts a live Q&A, a 15-second voice delay breaks conversational flow. By the time the European LP hears the translated query, the presenter has moved to the next slide. 
 
-OllaSync’s native AI translation works inside the meeting, delivering translated voice and captions in real time across 19 languages.
+OllaSync’s native AI translation works inside the meeting, delivering translated voice and captions live in 19 available languages.
 
 ---
 
@@ -198,7 +198,7 @@ Financial institutions usually evaluate three architectural approaches: legacy v
 | :--- | :--- | :--- | :--- |
 | **Translation Delivery** | Bolted-on API / External iFrame | Human Interpreter / Post-production captions | **Native Real-Time AI Engine** |
 | **Supported Native Languages** | Add-on dependent (Variable) | Limited native live languages | **19 Core Global Languages** |
-| **Pipeline Latency** | 2,500ms – 6,000ms | 10,000ms+ (Simulive focus) | **Real-time** |
+| **Pipeline Latency** | 2,500ms – 6,000ms | 10,000ms+ (Simulive focus) | **A beat behind the speaker** |
 | **Data Retention / AI Model Policy** | Audio often parsed by external third-party models | Proprietary vendor cloud storage | **Self-hosted option for regulated industries; optional end-to-end encryption** |
 | **Compliance Readiness** | Requires multiple vendor DPAs & BAAs | SOC 2 Type II, ISO 27001 | **No compliance certifications; self-hosted option** |
 | **Annual TCO Profile** | High base fee + Per-language/minute API surcharges | $25,000–$60,000+ rigid enterprise contracts | **From $5 per seat a month** |
@@ -210,7 +210,7 @@ Pairing legacy web systems with external translation plugins forces compliance t
 Legacy platforms offer mature compliance certifications but rely on archaic infrastructure. Translation is often treated as an operational afterthought, forcing reliance on live human interpreters ($150–$300/hour per language) or non-synchronized post-event transcripts. This approach prevents regional offices from hosting high-frequency, translated investor updates.
 
 #### 3. Native Edge Translation: The OllaSync Model
-OllaSync simplifies this architecture by building translation directly into the meeting. Instead of passing audio across disparate third-party clouds, OllaSync translates live sessions across **19 native languages simultaneously**. Firms with strict data requirements can choose the self-hosted option.
+OllaSync simplifies this architecture by building translation directly into the meeting. Instead of passing audio across disparate third-party clouds, OllaSync translates live sessions into **19 available languages (up to 5 in one meeting)**. Firms with strict data requirements can choose the self-hosted option.
 
 ---
 
@@ -264,14 +264,14 @@ Deploying a global webinar engine demands clear operational handoffs between com
  └── Zero-trust access controls configured (SSO, domain restriction)
        │
 [Live Broadcast: T-0]
- ├── Single ultra-low latency ingest stream
- ├── Native AI synthesis (sub-second speech-to-speech translation)
+ ├── Single live meeting
+ ├── Live translation (voice and captions)
  └── In-session data segregation (jurisdiction-specific disclaimers)
        │
 [Post-Event: T+1 Hour]
- ├── Immutable compliance audit logs generated (WORM storage)
- ├── Multilingual transcripts pushed to CRM / Archival repository
- └── Regional engagement telemetry routed to local coverage teams
+ ├── Recording and transcript exported to your own archive
+ ├── Review transcript with a bilingual specialist
+ └── Follow-up with regional coverage teams
 ```
 
 ### Phase 1: Pre-Event Compliance and Language Routing (T-14 Days)
@@ -285,7 +285,7 @@ Deploying a global webinar engine demands clear operational handoffs between com
 * **Dynamic Client-Side Selection:** Attendees toggle directly between localized audio and subtitle channels inside the video player without refreshing or reconnecting.
 
 ### Phase 3: Post-Broadcast Audit and Archival (Post-Event)
-* **Audit Trail Generation:** Securely store time-stamped transcripts in all 19 delivered languages alongside the source audio to satisfy SEC Rule 204-2 and equivalent global record-keeping mandates.
+* **Audit Trail:** Store transcripts and recordings in your own approved archive; record-keeping obligations such as SEC Rule 204-2 remain with your firm.
 * **CRM Attribution:** Ingest language preferences and in-webinar engagement data directly into Salesforce Financial Services Cloud or HubSpot to immediately alert the correct regional Wealth Management Advisor.
 
 ---
@@ -326,7 +326,7 @@ ROI = (Incremental Net New AUM × Fee Basis) + (Preserved Churn Revenue) - Platf
 High-net-worth (HNW) and institutional allocators deploy capital where they have clarity. Delivering market updates in an investor's native tongue accelerates the diligence cycle. Firms running localized webinars report a **35% shorter sales cycle** for international funds, as foreign LPs bypass waiting for translated prospectus summaries or delayed regional roadshows.
 
 ### 2. Elimination of Regional Churn
-When market volatility strikes, panic is magnified by language barriers. Hosting an emergency global briefing within two hours—translated natively into 19 languages simultaneously—prevents asset flight. Preserving a single $15M institutional account pays for the firm's global communication infrastructure for the next decade.
+When market volatility strikes, panic is magnified by language barriers. Hosting an emergency global briefing within two hours—translated live into the languages your clients choose (19 available, up to 5 in one meeting)—prevents asset flight. Preserving a single $15M institutional account pays for the firm's global communication infrastructure for the next decade.
 
 ### 3. Broad Language Coverage
 Traditional roadshows require sending fund managers on regional tours across Zurich, Tokyo, and Dubai, generating massive travel and hospitality (T&E) expenses alongside operational drag. OllaSync lets portfolio managers run a single 45-minute session of up to 100 people with live translation into 19 languages.
@@ -348,22 +348,13 @@ Executing a compliant event demands an integrated stack that pairs hardware-acce
 Before streaming a single frame, the technical operations team and the compliance officer must validate the transport and compute infrastructure. Standard commercial tools route audio packets through public CDN nodes that lack financial-grade data ringfencing.
 
 ```
-Presenter (RTMP/SRT Encrypted)
-   │
-   ▼
-[ Isolated Ingestion Node: TLS 1.3 / AES-256 ]
-   │
-   ├──► [ Meeting Core ]                          ──► [ OllaSync Live Translation ]
-   │                                                         │ (19 Native Languages)
-   │                                                         ▼
-   └──► [ Immutable Vault: WORM Storage ]          [ Multi-Track Distribution Layer ]
-        (FINRA 4511 / SEC 17a-4 Compliant)                   │
-                                                             ▼
-                                                End Clients (Localized Audio/Captions)
+Presenter ──► OllaSync meeting ──► Live translation ──► End clients (localized audio/captions)
+                 │
+                 └──► Your own archive (recordings and transcripts, not for E2EE meetings)
 ```
 
-1. **Verify Encryption Ciphers:** Ensure the platform mandates TLS 1.3 for data in transit and AES-256-GCM for media streams. WebRTC connections must run through dedicated STUN/TURN servers configured to reject non-encrypted handshakes.
-2. **Configure Data Residency:** For MiFID II (EU) or Swiss banking compliance (FINMA), pin all media ingestion and machine translation nodes to local data centers (e.g., Frankfurt, Zurich). 
+1. **Verify Encryption:** Ask the platform how data is encrypted in transit and whether optional end-to-end encryption is available.
+2. **Configure Data Residency:** For MiFID II (EU) or Swiss banking compliance (FINMA), ask where media and translation are processed and whether a self-hosted option fits your residency needs. 
 3. **Execute Zero-Data-Retention Agreements:** Standard cloud translation APIs (such as default Google Translate or open AWS endpoints) store payload text for model retraining. Your webinar provider must enforce strict zero-data retention policies where transcription and translation occur strictly in volatile memory (RAM) and are wiped instantly upon packet handoff.
 
 ---
@@ -378,9 +369,9 @@ OllaSync reduces this operational overhead by embedding native AI translation di
                               ┌──► Track 01: Japanese (Live Audio + CC)
                               ├──► Track 02: German (Live Audio + CC)
 Source Audio (English)        ├──► Track 03: Spanish (Live Audio + CC)
-  └──► OllaSync Core Engine ──┼──► Track 04: Mandarin (Live Audio + CC)
+  └──► OllaSync ─────────────┼──► Track 04: Mandarin (Live Audio + CC)
        (Live Translation)     ├──► Track 05: French (Live Audio + CC)
-                              └──► Track 06–19: (Remaining Target Locales)
+                              └──► Further languages (up to 5 per meeting)
 ```
 
 #### Configuration Workflow:
