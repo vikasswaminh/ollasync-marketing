@@ -418,7 +418,7 @@ Enforce these three architectural rules during implementation:
 
 1. **Zero-Knowledge Cloud Relays:** Telemetry should be processed ephemerally. Your backend should write aggregated cohort averages—not raw, individual biological records—to long-term storage.
 2. **Client-Side Identity Stripping:** Strip PII (Personally Identifiable Information) before transmitting telemetry packets. Map the student's wearable MAC address to a transient session hash (`SessionToken_a8f9`) rather than their name or institutional email.
-3. **Explicit Consent & Opt-In Hardware Fallbacks:** Provide clear UI fallbacks. If a student declines wearable tracking, the OllaSync virtual classroom environment continues to function identically, inferring active participation strictly via software-level interactions (such as chat and questions).
+3. **Explicit Consent & Opt-In Hardware Fallbacks:** Provide clear UI fallbacks. If a student declines wearable tracking, the OllaSync virtual classroom environment continues to function identically, inferring active participation strictly via software-level interactions (such as spoken questions).
 
 ---
 

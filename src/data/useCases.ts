@@ -53,7 +53,7 @@ export const USE_CASES: UseCase[] = [
     ],
     scenario: {
       title: 'A multidisciplinary team review, contained',
-      body: "A care team invites an external specialist to a browser meeting. The host admits the participants, shares the relevant screen and enables end-to-end encryption for the sensitive discussion. Cloud recording, translation and AI notes are unavailable in that encrypted mode.",
+      body: "A care team invites an external specialist to a browser meeting. The host admits the participants, shares the relevant screen and enables end-to-end encryption for the sensitive discussion. Live translation keeps working; cloud recording and AI notes are unavailable in that encrypted mode.",
     },
     faq: [
       { q: 'Is OllaSync HIPAA compliant?', a: 'Compliance is a property of your deployment. OllaSync provides the encryption, access control, audit logging and DPA a HIPAA programme needs. We do not currently hold a formal certification and we say so plainly.' },
@@ -94,7 +94,7 @@ export const USE_CASES: UseCase[] = [
       body: "A firm schedules a negotiation with its client and outside counsel. The host admits invited participants, locks the meeting and enables end-to-end encryption for the discussion. Participants review the relevant material through screen sharing.",
     },
     faq: [
-      {"q":"How can we protect a confidential client call?","a":"Enable optional end-to-end encryption for video, chat and screen sharing, and manage admission with waiting rooms, passcodes and the room lock. See the security page for the encryption model."},
+      {"q":"How can we protect a confidential client call?","a":"Enable optional end-to-end encryption for video, audio and screen sharing, and manage admission with waiting rooms, passcodes and the room lock. See the security page for the encryption model."},
       {"q":"Can outside counsel join a meeting?","a":"Yes. Invited guests can join from a browser without an account. The host controls admission and can remove participants."},
       {"q":"Can we review material together?","a":"Yes. Share a screen, window or browser tab during the meeting and use the whiteboard to support the discussion."},
     ],
@@ -261,7 +261,7 @@ export const USE_CASES: UseCase[] = [
     icon: 'chat',
     label: 'Training companies & academies',
     metaTitle: 'Multilingual Training Platform for Academies',
-    metaDescription: "Run live training in browser meetings with translation, screen sharing, breakout rooms, polls, meeting recordings and AI notes.",
+    metaDescription: "Run live training in browser meetings with translation, screen sharing, breakout rooms, meeting recordings and AI notes.",
     eyebrow: 'For training companies & academies',
     title: 'One curriculum, taught to',
     titleAccent: 'every market at once',
@@ -273,7 +273,7 @@ export const USE_CASES: UseCase[] = [
     ],
     helps: [
       { icon: 'globe', title: 'Teach once, deliver everywhere', body: `A single live class each learner follows in their own language — captions or spoken audio, ${LANG_COUNT} languages.` },
-      {"icon":"chat","title":"Interactive training meetings","body":"Use screen sharing, whiteboards, breakout rooms, chat and polls to keep learners involved."},
+      {"icon":"chat","title":"Interactive training meetings","body":"Use screen sharing, whiteboards and breakout rooms to keep learners involved."},
       {"icon":"play","title":"Meeting recordings","body":"Record sessions to your workspace with access-controlled playback, transcripts and AI notes."},
       { icon: 'sparkles', title: 'Notes without a scribe', body: 'Every session produces its own summary and action items — consistent course notes with no extra staff time.' },
     ],
@@ -286,7 +286,7 @@ export const USE_CASES: UseCase[] = [
     ],
     scenario: {
       title: 'A certification course, four markets, one trainer',
-      body: "An academy teaches a cohort in London, Madrid and Delhi through one browser meeting. Learners select their language, ask questions in chat and work together in breakout rooms. The host records the session for a replay and generates AI notes afterwards.",
+      body: "An academy teaches a cohort in London, Madrid and Delhi through one browser meeting. Learners select their language, ask questions aloud and work together in breakout rooms. The host records the session for a replay and generates AI notes afterwards.",
     },
     faq: [
       {"q":"How large can a class be?","a":"Classes use meeting participant limits, which vary by plan. See the pricing page for current limits."},
@@ -315,7 +315,7 @@ export const USE_CASES: UseCase[] = [
       { icon: 'globe', title: 'Every hire, their language', body: `One live session; each participant picks captions or spoken audio in any of the ${LANG_COUNT} languages.` },
       { icon: 'sparkles', title: 'The training record writes itself', body: 'Transcript, summary and action items per session — a consistent paper trail for L&D.' },
       { icon: 'play', title: 'Replays that stay internal', body: 'Recordings are access-controlled in your workspace; leavers lose access with their account.' },
-      { icon: 'file-lock', title: 'E2EE when it matters', body: 'Sensitive sessions can run end-to-end encrypted — video, chat and screen share readable only by participants.' },
+      { icon: 'file-lock', title: 'E2EE when it matters', body: 'Sensitive sessions can run end-to-end encrypted — video, audio and screen share readable only by participants.' },
     ],
     complianceTitle: 'Control your programme can point to',
     compliance: [
@@ -326,7 +326,7 @@ export const USE_CASES: UseCase[] = [
     ],
     scenario: {
       title: 'Day-one onboarding across five offices',
-      body: 'A company onboards its monthly intake in one live session from HQ. Hires in five countries follow in their own languages, ask questions in Q&A, and finish with the same understanding. The AI summary and the replay are filed to the cohort automatically.',
+      body: 'A company onboards its monthly intake in one live session from HQ. Hires in five countries follow in their own languages, ask questions in their own language, and finish with the same understanding. The AI summary and the replay are filed to the cohort automatically.',
     },
     faq: [
       { q: 'Can hires join without accounts?', a: 'Sessions are joined from a link in the browser. Internal replays are access-controlled, so viewing them requires being in your workspace.' },

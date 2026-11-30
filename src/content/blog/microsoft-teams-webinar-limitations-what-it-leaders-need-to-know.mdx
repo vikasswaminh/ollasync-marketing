@@ -12,11 +12,11 @@ category: "Comparisons"
 
 ---
 
-## Chapter 1: The Hook â€” The Sunk-Cost Enterprise Trap
+## Chapter 1: The Hook — The Sunk-Cost Enterprise Trap
 
 Nobody ever got fired for buying Microsoft. 
 
-It is the oldest clichÃ© in enterprise IT, and for the last thirty years, it has served as an ironclad insurance policy for CIOs, CISOs, and IT Directors. When Microsoft bundled Teams into the M365 licensing matrix, it made strategic sense to consolidate. You migrated off Slack. You consolidated Zoom licenses. You sunsetted standalone phone systems. On paper, procurement looked brilliant. The spreadsheet showed hundreds of thousands of dollars saved in vendor rationalization.
+It is the oldest cliché in enterprise IT, and for the last thirty years, it has served as an ironclad insurance policy for CIOs, CISOs, and IT Directors. When Microsoft bundled Teams into the M365 licensing matrix, it made strategic sense to consolidate. You migrated off Slack. You consolidated Zoom licenses. You sunsetted standalone phone systems. On paper, procurement looked brilliant. The spreadsheet showed hundreds of thousands of dollars saved in vendor rationalization.
 
 Then, Marketing and Global Comms knocked on your door. They needed to run an all-hands product launch for 3,500 external enterprise prospects across EMEA, APAC, and the Americas.
 
@@ -32,11 +32,11 @@ When IT leaders audit their infrastructure, they consistently confuse *availabil
 
 The platform was built from the ground up on the Skype-turned-Teams consumer-grade peer-to-peer audio/video architecture, wrapped in SharePoint permissions and Azure Active Directory boundaries. When you attempt to push that architecture beyond your corporate perimeter to a multilingual, global audience, it fractures.
 
-The real problem isn't that Microsoft Teams is a poor product. The problem is that IT leaders are using a peer-to-peer internal meeting tool to solve an external, global broadcast problemâ€”all because of the seductive lie that it is "free."
+The real problem isn't that Microsoft Teams is a poor product. The problem is that IT leaders are using a peer-to-peer internal meeting tool to solve an external, global broadcast problem—all because of the seductive lie that it is "free."
 
 ---
 
-## Chapter 2: The Problem â€” The Architecture of Failure
+## Chapter 2: The Problem — The Architecture of Failure
 
 To understand why Microsoft Teams falls apart at scale, you have to look beneath the marketing brochures and evaluate its core technical architecture. When you strip away the sales pitch, the fundamental **microsoft teams webinar limitations** fall into four distinct enterprise failure domains: tenant-boundary friction, production and stream fragility, the prohibitive multi-language barrier, and the predatory licensing model Microsoft uses to paper over these gaps.
 
@@ -47,15 +47,15 @@ To understand why Microsoft Teams falls apart at scale, you have to look beneath
 | [Internal Collaboration Architecture]                             |
 |  - Designed for: P2P, internal directory, single-tenant, English  |
 +-------------------------------------------------------------------+
-                                 â”‚
-                                 â–¼ (Forced into)
+                                 │
+                                 ▼ (Forced into)
 +-------------------------------------------------------------------+
 | [Global External Broadcast Demands]                               |
 |  - Requires: Zero-friction guest auth, 19+ live languages,        |
 |    isolated production backstage, sub-second global edge delivery |
 +-------------------------------------------------------------------+
-                                 â”‚
-                                 â–¼ (Result)
+                                 │
+                                 ▼ (Result)
 +-------------------------------------------------------------------+
 | [Enterprise Failure Points]                                       |
 |  - Tenant Auth Loops & Firewall Dropouts                          |
@@ -73,9 +73,9 @@ When an external attendee attempts to join a Microsoft Teams Webinar, their loca
 - Their local Mobile Device Management (MDM) policies.
 - Your tenant's external access and federated guest policies.
 
-If an attendee is already signed into their companyâ€™s Teams instance on their desktop client, joining *your* webinar frequently triggers tenant-switching conflicts. Their browser attempts to pass an OAuth token from their home tenant to your meeting environment. When your tenant's security settings reject the foreign token, the attendee is thrown into an infinite authentication loop, prompted for unexpected multi-factor authentication (MFA), or dumped into a generic "Contact your administrator" screen.
+If an attendee is already signed into their company’s Teams instance on their desktop client, joining *your* webinar frequently triggers tenant-switching conflicts. Their browser attempts to pass an OAuth token from their home tenant to your meeting environment. When your tenant's security settings reject the foreign token, the attendee is thrown into an infinite authentication loop, prompted for unexpected multi-factor authentication (MFA), or dumped into a generic "Contact your administrator" screen.
 
-Consumer-style web playersâ€”the kind modern webinar platforms run onâ€”execute in a clean, sandboxed WebRTC environment that bypasses local machine identity policies. Teams, by contrast, constantly attempts to assert its desktop app dominance. The result? Drop-off rates for external Teams Webinars regularly exceed 20% before the event even starts. If your growth or communications teams are spending $300 per acquired enterprise registration, a 20% friction-based drop-off translates to catastrophic ROI destruction.
+Consumer-style web players—the kind modern webinar platforms run on—execute in a clean, sandboxed WebRTC environment that bypasses local machine identity policies. Teams, by contrast, constantly attempts to assert its desktop app dominance. The result? Drop-off rates for external Teams Webinars regularly exceed 20% before the event even starts. If your growth or communications teams are spending $300 per acquired enterprise registration, a 20% friction-based drop-off translates to catastrophic ROI destruction.
 
 ### 2. The Multi-Language Vacuum and the Cost of Human Interpretation
 
@@ -92,23 +92,23 @@ In the Microsoft ecosystem, achieving live voice translation requires you to con
 - You must procure, vet, schedule, and route human interpreters through external agencies for every single language pair.
 - Professional enterprise human interpreters bill between $150 and $300 per hour, per language, typically with minimum booking windows and redundant staffing requirements (two interpreters per language for events over 45 minutes).
 
-If you want to broadcast a simple one-hour product launch across six key global markets (e.g., Japanese, Mandarin, German, French, Spanish, and Brazilian Portuguese), your human translation costs alone will easily run between $3,000 and $6,000 per eventâ€”dwarfing the cost of your entire collaboration software stack.
+If you want to broadcast a simple one-hour product launch across six key global markets (e.g., Japanese, Mandarin, German, French, Spanish, and Brazilian Portuguese), your human translation costs alone will easily run between $3,000 and $6,000 per event—dwarfing the cost of your entire collaboration software stack.
 
 ```
 Traditional Microsoft Teams RSI Interpretation Setup:
-[Presenter: EN] â”€â”€> [Human Interpreter 1 & 2: JA] â”€â”€> [JA Channel Audio: $300/hr]
-                â”€â”€> [Human Interpreter 3 & 4: DE] â”€â”€> [DE Channel Audio: $300/hr]
-                â”€â”€> [Human Interpreter 5 & 6: ES] â”€â”€> [ES Channel Audio: $300/hr]
+[Presenter: EN] ──> [Human Interpreter 1 & 2: JA] ──> [JA Channel Audio: $300/hr]
+                ──> [Human Interpreter 3 & 4: DE] ──> [DE Channel Audio: $300/hr]
+                ──> [Human Interpreter 5 & 6: ES] ──> [ES Channel Audio: $300/hr]
 *Total Overhead: Massive manual routing + thousands of dollars per broadcast*
 
 The Modern Engine (OllaSync):
-[Presenter: EN] â”€â”€> [OllaSync Live Translation, 19 Languages] â”€â”€> [Live Translated Voice and Captions]
+[Presenter: EN] ──> [OllaSync Live Translation, 19 Languages] ──> [Live Translated Voice and Captions]
 *Total Overhead: No manual routing; priced per seat*
 ```
 
 This is precisely why modern IT leaders are looking at online meeting platforms with built-in live translation, like **OllaSync**. 
 
-Rather than relying on brittle, agency-dependent human routing, OllaSync is an online meeting platform with **live translation in 19 languages** built in, from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). Instead of managing complex audio routing tables and paying thousands of dollars per hour to third-party interpretation agencies, OllaSync translates the presenterâ€™s native audio and provides localized voice and captions across 19 languages, with up to 5 running in one meeting. The attendee simply selects their language and follows along, a beat behind the speaker. 
+Rather than relying on brittle, agency-dependent human routing, OllaSync is an online meeting platform with **live translation in 19 languages** built in, from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)). Instead of managing complex audio routing tables and paying thousands of dollars per hour to third-party interpretation agencies, OllaSync translates the presenter’s native audio and provides localized voice and captions across 19 languages, with up to 5 running in one meeting. The attendee simply selects their language and follows along, a beat behind the speaker. 
 
 By eliminating the human interpretation supply chain and the platform licensing penalties of legacy providers, OllaSync includes live translation in the meeting itself, with no separate interpretation vendor.
 
@@ -120,14 +120,14 @@ In a true broadcast platform, there is an absolute architectural separation betw
 
 Until recently, Teams lacked even a basic backstage feature. While Microsoft has bolted a "Green Room" feature onto Teams Webinars, it remains notoriously fragile:
 - Presenters joining via mobile or external web browsers frequently bypass the green room entirely due to client feature parity mismatches, appearing directly on the live attendee canvas.
-- Presenter permissions are overly broad. A co-organizer or presenter can inadvertently take control of another presenterâ€™s screen-share with a single click, completely interrupting the flow of a customer-facing demo.
+- Presenter permissions are overly broad. A co-organizer or presenter can inadvertently take control of another presenter’s screen-share with a single click, completely interrupting the flow of a customer-facing demo.
 - Layout customizations are rigidly locked into Microsoft's predetermined templates. If you need dynamic lower-thirds, brand-aligned multi-speaker layouts, or picture-in-picture demonstrations, Teams forces you to route your streams through external virtual cameras (OBS, vMix) or NDI (Network Device Interface) feeds over your local network.
 
 Running NDI feeds over a standard corporate network creates massive local egress spikes, saturates office switches, and forces IT teams to play live audio/video switchboard operators. When an event fails because an executive's local machine maxed out its CPU trying to transcode an NDI stream inside Teams, Marketing won't blame Microsoft. They will blame IT.
 
 ### 4. The "Town Hall" Confusion and the Teams Premium Tax
 
-Perhaps the most frustrating operational hurdle for IT teams today is Microsoftâ€™s ever-shifting product roadmap and aggressive monetization.
+Perhaps the most frustrating operational hurdle for IT teams today is Microsoft’s ever-shifting product roadmap and aggressive monetization.
 
 For years, IT departments deployed **Teams Live Events** when they needed to broadcast to scale (up to 10,000 or 20,000 attendees). Live Events utilized Azure Media Services to deliver a buffered, one-to-many broadcast stream over TCP/HTTPS. It was clumsy, suffered from a 15-to-30-second broadcast delay, and lacked any interactive capabilities, but it was structurally isolated from standard meetings.
 
@@ -163,11 +163,11 @@ When you examine the technical underpinnings, Microsoft Teams is an exceptional 
 
 The moment your operational requirements expand to include **external audiences**, **multi-region scale**, and **synchronous multilingual delivery**, the platform becomes a liability. 
 
-IT leaders must ask themselves a direct question: Are we choosing Microsoft Teams for our global webinars because it is the right architectural engine for the jobâ€”or simply because we already paid for it?
+IT leaders must ask themselves a direct question: Are we choosing Microsoft Teams for our global webinars because it is the right architectural engine for the job—or simply because we already paid for it?
 
-In the chapters that follow, we will break down the exact performance bottlenecks, security oversights, and scale caps inherent in Microsoft Teams Webinarsâ€”and provide an architectural blueprint for how modern IT departments are decoupling internal collaboration from their global broadcast infrastructure.## Chapter 3: Technical Deep Dive â€” Under the Hood of the Teams Media Pipeline
+In the chapters that follow, we will break down the exact performance bottlenecks, security oversights, and scale caps inherent in Microsoft Teams Webinars—and provide an architectural blueprint for how modern IT departments are decoupling internal collaboration from their global broadcast infrastructure.## Chapter 3: Technical Deep Dive — Under the Hood of the Teams Media Pipeline
 
-When evaluating enterprise broadcast platforms, IT architects must look past marketing spec sheets and examine the underlying media distribution layer. The operational failures enterprise teams experience during town halls, partner summits, and global product launches are not edge-case bugsâ€”they are direct consequences of how Microsoft built its unified communications architecture.
+When evaluating enterprise broadcast platforms, IT architects must look past marketing spec sheets and examine the underlying media distribution layer. The operational failures enterprise teams experience during town halls, partner summits, and global product launches are not edge-case bugs—they are direct consequences of how Microsoft built its unified communications architecture.
 
 Understanding these structural **microsoft teams webinar limitations** requires a breakdown of how the platform ingests, processes, and routes real-time data across global endpoints.
 
@@ -178,10 +178,10 @@ Understanding these structural **microsoft teams webinar limitations** requires 
 Microsoft Teams runs primarily on an adapted WebRTC and Azure Communication Services (ACS) peer-to-cloud mesh. This architecture excels at bi-directional, low-latency collaboration for ten people in a daily standup. However, it degrades when pushed to broadcast scales (1,000 to 10,000+ attendees).
 
 ```
-[Teams Presenter] â”€â”€RTMP/WebRTCâ”€â”€> [ACS Ingestion Edge] â”€â”€> [Centralized Transcoding Node]
-                                                                    â”‚
-                                         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-                                         â–¼                                                     â–¼
+[Teams Presenter] ──RTMP/WebRTC──> [ACS Ingestion Edge] ──> [Centralized Transcoding Node]
+                                                                    │
+                                         ┌──────────────────────────┴──────────────────────────┐
+                                         ▼                                                     ▼
                              [Teams Desktop Client]                                  [Web Browser Client]
                            (Decodes audio/video + STT)                             (Heavy JS CPU footprint)
 ```
@@ -190,8 +190,8 @@ In a standard Teams webinar, every interactive attendee maintains a stateful sig
 
 This hybrid handoff introduces critical engineering problems:
 
-1. **Ingestion Latency & Sync Drift:** Presenters streaming via RTMP-in face a 3-to-7 second processing delay through Azureâ€™s transcode pipeline. When paired with live Q&A, chat synchronization drifts noticeably from the presenterâ€™s local timeline.
-2. **Client-Side Compute Strain:** Unlike specialized webinar tools that offload rendering to an edge CDN, Teams relies heavily on local system resources. The Electron-based Teams client consumes massive CPU cycles to decode multi-feed video layouts while concurrently parsing real-time telemetry and chat sockets. On standard corporate-issue laptops (8GBâ€“16GB RAM), thermal throttling frequently causes video packet drop and audio stuttering.
+1. **Ingestion Latency & Sync Drift:** Presenters streaming via RTMP-in face a 3-to-7 second processing delay through Azure’s transcode pipeline. When paired with live Q&A, chat synchronization drifts noticeably from the presenter’s local timeline.
+2. **Client-Side Compute Strain:** Unlike specialized webinar tools that offload rendering to an edge CDN, Teams relies heavily on local system resources. The Electron-based Teams client consumes massive CPU cycles to decode multi-feed video layouts while concurrently parsing real-time telemetry and chat sockets. On standard corporate-issue laptops (8GB–16GB RAM), thermal throttling frequently causes video packet drop and audio stuttering.
 3. **Bandwidth Inefficiency at Corporate Gateways:** While Teams supports internal peer-to-peer (eCDN) peering via Microsoft eCDN (formerly Peer5), this layer requires its own licensing, complex subnet planning, and administrative overhead to prevent local ISP pipes from saturating during large events.
 
 ---
@@ -202,9 +202,9 @@ Global expansion demands multilingual delivery. Here, the native **microsoft tea
 
 Teams approaches real-time translation as an analytical afterthought, not a foundational routing protocol:
 
-* **The Teams Premium Tax:** Live translation of captions is gated behind the **Teams Premium** add-on ($7â€“$10 per user/month). Standard E3 and E5 enterprise licenses only provide un-translated Speech-to-Text (STT) in the spoken language.
+* **The Teams Premium Tax:** Live translation of captions is gated behind the **Teams Premium** add-on ($7–$10 per user/month). Standard E3 and E5 enterprise licenses only provide un-translated Speech-to-Text (STT) in the spoken language.
 * **Caption-Only Limitations:** Teams provides translated subtitles, not spoken audio tracks. Attendees must read along with technical presentations, reducing engagement and retention.
-* **Model Latency and Hallucinations:** Microsoftâ€™s centralized cognitive services pipeline processes translation sequentially: 
+* **Model Latency and Hallucinations:** Microsoft’s centralized cognitive services pipeline processes translation sequentially: 
   
 ```text
 Audio \longrightarrow Acoustic Model \longrightarrow Tokenized Text \longrightarrow Machine Translation \longrightarrow Client Render
@@ -223,7 +223,7 @@ For engineering leads looking for alternatives to Microsoft's closed ecosystem, 
 | **Core Media Engine** | Centralized Azure Communication Services (ACS) | Browser-based online meeting platform |
 | **Max Concurrent Scale** | 1,000 interactive / 10,000 view-only (Premium: 20k) | Up to 100 people per meeting |
 | **Real-Time Translation** | Subtitles only; requires paid Teams Premium add-on | **Native 19-Language AI Audio & Voice Translation** |
-| **Audio Translation Latency** | N/A (Text-only captions: ~2.5sâ€“4s delay) | Live spoken translation and translated captions |
+| **Audio Translation Latency** | N/A (Text-only captions: ~2.5s–4s delay) | Live spoken translation and translated captions |
 | **Client Requirement** | Heavy Electron client or restricted browser app | Used in the browser |
 | **Presenter Ingestion** | Native Client, RTMP (Basic) | Browser-based; no broadcast or RTMP streaming |
 | **Base Infrastructure Cost** | High (Bundled into recurring M365 + Premium seats) | **From $5 per seat a month; guests join without a paid seat** |
@@ -237,10 +237,10 @@ While Microsoft attempts to solve globalization by layering text translation ove
 OllaSync translates the presenter's speech and provides it as live voice and captions across **19 languages in real time**. 
 
 ```
-[Presenter Stream] â”€â”€> [OllaSync] â”€â”€Live Translationâ”€â”€> [19 Voice/Caption Languages]
-                                                                      â”‚
-                                         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-                                         â–¼                                                        â–¼
+[Presenter Stream] ──> [OllaSync] ──Live Translation──> [19 Voice/Caption Languages]
+                                                                      │
+                                         ┌────────────────────────────┴───────────────────────────┐
+                                         ▼                                                        ▼
                             [Listener: Spanish Audio]                                [Listener: Japanese Audio]
                              (Live translation)                                (Live translation)
 ```
@@ -249,9 +249,9 @@ By eliminating the need for separate third-party human interpreters or expensive
 
 For enterprise IT teams tasked with connecting global workforces, understanding these architectural boundaries is the difference between a high-friction executive event and a reliable broadcast.# Chapter 4: The Enterprise Playbook & ROI: Solving the Global Scale Problem
 
-Enterprise IT leaders do not replace infrastructure because of minor feature gaps. They replace itâ€”or supplement itâ€”when the operational friction and financial leakage of keeping the status quo exceed the risk of change.
+Enterprise IT leaders do not replace infrastructure because of minor feature gaps. They replace it—or supplement it—when the operational friction and financial leakage of keeping the status quo exceed the risk of change.
 
-If you have deployed Microsoft 365 across tens of thousands of seats, the default impulse is to mandate Teams for everything: daily standups, town halls, external marketing events, and multi-region customer summits. But when global reach is a strategic priority, the operational reality breaks down. The cumulative **microsoft teams webinar limitations**â€”specifically around real-time language localization, cross-border latency, and rigid licensing tiersâ€”transform an "included" tool into a recurring cost center.
+If you have deployed Microsoft 365 across tens of thousands of seats, the default impulse is to mandate Teams for everything: daily standups, town halls, external marketing events, and multi-region customer summits. But when global reach is a strategic priority, the operational reality breaks down. The cumulative **microsoft teams webinar limitations**—specifically around real-time language localization, cross-border latency, and rigid licensing tiers—transform an "included" tool into a recurring cost center.
 
 Here is the operational playbook for auditing your real costs, re-architecting your event stack, and delivering a measurable return on investment (ROI).
 
@@ -273,7 +273,7 @@ The primary justification for using Teams for external and global webinars is li
 ```
 
 ### 1. The Localization Tax
-Teams Premium offers real-time translated captions, but captions are not audio. In non-English speaking marketsâ€”across APAC, LATAM, and EMEAâ€”reading text while tracking technical slides decreases attendee retention by over 40%. 
+Teams Premium offers real-time translated captions, but captions are not audio. In non-English speaking markets—across APAC, LATAM, and EMEA—reading text while tracking technical slides decreases attendee retention by over 40%. 
 
 To get actual live audio translation in Teams, IT departments must provision Remote Simultaneous Interpretation (RSI). This requires hiring human interpreters, setting up separate audio channels, and managing audio routing manually. At standard corporate rates, covering four languages across a two-day global virtual event costs between $12,000 and $25,000 in agency fees alone.
 
@@ -302,7 +302,7 @@ Instead of stacking expensive human interpreter agencies onto a platform not bui
 
 OllaSync is an online meeting platform with **live translation in 19 languages** built in. 
 
-Rather than relying purely on translated text tracks, OllaSync handles real-time voice translation natively. Attendees across Tokyo, SÃ£o Paulo, Frankfurt, and New York can consume the same keynote presentation simultaneously in their local languages without external RSI agencies, dedicated translation hardware, or per-minute human audio bridge fees, in meetings of up to 100 people.
+Rather than relying purely on translated text tracks, OllaSync handles real-time voice translation natively. Attendees across Tokyo, São Paulo, Frankfurt, and New York can consume the same keynote presentation simultaneously in their local languages without external RSI agencies, dedicated translation hardware, or per-minute human audio bridge fees, in meetings of up to 100 people.
 
 ### Step 3: Implement Zero-Trust Identity Integration
 A primary concern for IT leaders adopting specialized event tools is security fragmentation. Ensure the dedicated platform integrates directly with your existing identity provider:
@@ -313,7 +313,7 @@ A primary concern for IT leaders adopting specialized event tools is security fr
 
 ## Quantifying the ROI
 
-Letâ€™s model the baseline economics for an enterprise running 24 global webinars per year with an average attendance of 1,500 participants across four regions:
+Let’s model the baseline economics for an enterprise running 24 global webinars per year with an average attendance of 1,500 participants across four regions:
 
 ### Scenario A: Microsoft Teams + Add-ons + RSI
 * **Base Licensing:** Teams Premium seats for core marketing/sales operations ($2,400/yr).
@@ -365,11 +365,11 @@ Audit Checklist:
 
 IT teams routinely try to patch Microsoft Teams webinar limitations using a brittle stack of third-party tooling:
 
-* **The Production Workaround:** Routing Teams video feeds via NDI or RTMP out to OBS or vMix, then restreaming to a secondary video platform. *Problem:* Introduces 5â€“15 seconds of latency, eliminates real-time Q&A interactivity, and requires a dedicated AV engineer.
+* **The Production Workaround:** Routing Teams video feeds via NDI or RTMP out to OBS or vMix, then restreaming to a secondary video platform. *Problem:* Introduces 5–15 seconds of latency, eliminates real-time Q&A interactivity, and requires a dedicated AV engineer.
 * **The Registration Workaround:** Bypassing native Teams registration with HubSpot or Marketo webhooks. *Problem:* API rate limits frequently delay magic-link delivery, resulting in missed starts and swollen Tier 1 IT support queues.
 * **The Language Workaround:** Embedding third-party translation widgets into a custom portal alongside an embedded stream. *Problem:* High per-minute transcription costs, audio-sync drift, and awkward mobile UX.
 
-When you add Teams Premium licenses ($7â€“$10/user/month) to third-party interpretation software ($1,500â€“$4,000 per event) and external landing page tools, Teams ceases to be "free with our Office 365 bundle." It becomes an expensive, fragile patchwork.
+When you add Teams Premium licenses ($7–$10/user/month) to third-party interpretation software ($1,500–$4,000 per event) and external landing page tools, Teams ceases to be "free with our Office 365 bundle." It becomes an expensive, fragile patchwork.
 
 ---
 

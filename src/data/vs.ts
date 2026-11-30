@@ -71,8 +71,8 @@ export const COMPETITORS: Competitor[] = [
       'You want recordings, transcripts and AI notes alongside your meetings.',
     ],
     faq: [
-      { q: 'Is OllaSync a Zoom alternative for online classes?', a: 'Yes. Trainers, tutors and coaches get the same one-click browser meeting — screen share, recording, chat — plus live voice translation so each learner follows in their own language, and class notes written automatically after the session.' },
-      { q: 'Is OllaSync a drop-in Zoom replacement?', a: 'For the core experience — one-click, no-download browser meetings with screen share, recording, chat and AI notes — yes. OllaSync adds translated captions and spoken translation for every listener on every plan, where Zoom sells them as add-ons.' },
+      { q: 'Is OllaSync a Zoom alternative for online classes?', a: 'Yes. Trainers, tutors and coaches get the same one-click browser meeting — screen share, recording — plus live voice translation so each learner follows in their own language, and class notes written automatically after the session.' },
+      { q: 'Is OllaSync a drop-in Zoom replacement?', a: 'For the core experience — one-click, no-download browser meetings with screen share, recording and AI notes — yes. OllaSync adds translated captions and spoken translation for every listener on every plan, where Zoom sells them as add-ons.' },
       { q: 'Can students join without a download?', a: 'Yes. Learners join from a link in the browser, with no account and no app; Zoom often pushes its desktop app on join.' },
       { q: 'Does Zoom offer end-to-end encryption?', a: 'Yes — Zoom has an optional E2EE meeting mode you enable per meeting, though it disables some features. OllaSync also offers optional per-meeting E2EE.' },
     ],
