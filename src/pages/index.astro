@@ -21,6 +21,15 @@ const description = `OllaSync brings video meetings, live voice translation and 
 
 // Every language named on this page is a real translate target
 // (XLATE_LANGS / the server TRANSLATE_LANGS default). Nothing here is aspirational.
+// Hero feature strip: the five things every plan gets, each a link to its own page.
+const heroFeatures = [
+  { icon: 'video', label: 'Free video meetings', href: '/features/video-meetings' },
+  { icon: 'cc', label: 'Translated captions', href: '/features/live-captions' },
+  { icon: 'mic', label: 'Voice translation', href: '/features/live-translation' },
+  { icon: 'sparkles', label: 'AI meeting notes', href: '/features/ai' },
+  { icon: 'record', label: 'Local recording', href: '/features/local-recording' },
+];
+
 const benefits = [
   {
     n: '01', theme: 'Understand', head: 'Every learner can follow you.',
@@ -86,17 +95,21 @@ const homeSchema = {
         <a href="/features/live-translation" class="btn btn-ghost">See how it works</a>
         <p class="hero-aud">No credit card</p>
       </div>
-      {/* Every shipped language, in the banner — the list IS src/data/languages.ts, never a bigger number. */}
+      {/* The five things you get, named with icons, above the fold — each links to its feature page. */}
+      <ul class="feats" data-reveal aria-label="What every meeting includes">
+        {heroFeatures.map((f) => <li><a href={f.href} class="feats__i"><span class="feats__ic"><Icon name={f.icon} size={20} /></span>{f.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="container hero-stage">
+      <HeroStage />
+      {/* Every shipped language — the list IS src/data/languages.ts, never a bigger number. */}
       <div class="ribbon" id="languages" data-reveal aria-label={`${LANG_COUNT} live translation languages`}>
         <span class="ribbon__badge"><Icon name="globe" size={16} stroke="var(--blue)" /><strong>{LANG_COUNT} languages</strong></span>
         <ul class="ribbon__list">
           {LANGUAGES.map((l) => <li><a class="chip ribbon__chip" lang={l.code} title={l.name} aria-label={`${l.name} — live translation`} href={l.code === 'en' ? '/languages' : `/languages/${l.code}`}><b>{l.native}</b></a></li>)}
         </ul>
       </div>
-    </div>
-
-    <div class="container hero-stage">
-      <HeroStage />
     </div>
 
   </section>
@@ -315,6 +328,18 @@ const homeSchema = {
   .hero-pill .wave i:nth-child(2) { animation-delay: .14s } .hero-pill .wave i:nth-child(3) { animation-delay: .28s } .hero-pill .wave i:nth-child(4) { animation-delay: .42s }
   @keyframes heroWave { 0%, 100% { height: 4px } 50% { height: 11px } }
   /* every shipped language, as chips — static wrap, no marquee (readable, crawlable, no motion) */
+  /* five icon + label features, ruled between, like a spec strip */
+  .feats { list-style: none; margin: 18px auto 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; }
+  .feats li + li { border-left: 1px solid var(--line-2); }
+  .feats__i { display: flex; align-items: center; gap: 10px; padding: 4px 22px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .feats__i:hover { color: var(--blue); }
+  .feats__ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--blue); color: #fff; flex: none; }
+  @media (max-width: 900px) {
+    .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; }
+    .feats li + li { border-left: 0; }
+    .feats__i { flex-direction: column; gap: 6px; padding: 0; font-size: 12.5px; text-align: center; }
+  }
+
   /* badge and chips share one row on a wide screen, wrapping below on narrower ones */
   .ribbon { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; }
   .ribbon__badge {
