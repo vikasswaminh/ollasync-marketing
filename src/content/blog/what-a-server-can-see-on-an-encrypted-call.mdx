@@ -56,13 +56,13 @@ In a standard instant meeting, your media is **encrypted in transit** (WebRTC's 
 There are two honest things we *can* say:
 
 - **A per-frame end-to-end encryption mode exists.** With insertable streams and SFrame-style per-frame encryption, media can be encrypted so even the relay only forwards ciphertext. It's real, but it's an opt-in mode with trade-offs, not the default.
-- **When you self-host, the relay is yours.** This is the one that resolves the whole question for most regulated buyers: if you [self-host](/self-hosted) the SFU, there is no third-party operator in the media path at all. The relay still sees who's connected and for how long — that's unavoidable routing metadata — but it's *your* infrastructure seeing it, inside your own trust boundary.
+- **When you self-host, the relay is yours.** This is the one that resolves the whole question for most regulated buyers: if you [self-host](/blog/self-hosted-video-conferencing/) the SFU, there is no third-party operator in the media path at all. The relay still sees who's connected and for how long — that's unavoidable routing metadata — but it's *your* infrastructure seeing it, inside your own trust boundary.
 
 Even for encrypted media, then, some metadata is inherent: that a call is happening, between how many endpoints, for how long, at roughly what bandwidth. What changes with self-hosting isn't the existence of that metadata — it's *whose* servers hold it.
 
 ## Documents: a different control set, stated plainly
 
-To keep the picture complete: documents shared in a deal room are **encrypted in transit and access-controlled**, with NDA gating and audit logging of who opened what. They are **not** client-side end-to-end encrypted in the current web flow — that's on our roadmap, and we won't imply otherwise. So for documents, the server *can* process the content (to preview, index, watermark and permission it), and the protection comes from strict access control rather than server-blindness. Different layer, different honest answer. We spell this out on the [deal-rooms feature page](/features/deal-rooms).
+To keep the picture complete: documents shared in a deal room are **encrypted in transit and access-controlled**, with NDA gating and audit logging of who opened what. They are **not** client-side end-to-end encrypted in the current web flow — that's on our roadmap, and we won't imply otherwise. So for documents, the server *can* process the content (to preview, index, watermark and permission it), and the protection comes from strict access control rather than server-blindness. Different layer, different honest answer. We spell this out on the [video meetings feature page](/features/video-meetings/).
 
 ## The design principle: structurally unable, not merely promising
 
@@ -72,7 +72,7 @@ Notice the pattern across all three layers. The strongest privacy claim isn't "w
 - For media, self-hosting removes us from the path entirely, so there's no operator who *could* be compelled to produce content they never had.
 - Everywhere, we try to design so the server handles the *minimum* metadata delivery requires, and no more.
 
-This is a more durable guarantee than trust, because it survives changes of ownership, jurisdiction and pressure. A promise depends on who's making it; a structural property doesn't. It's the same reasoning behind self-hosting in general, which we cover in the [self-hosted guide](/self-hosted), and behind how we describe our controls honestly on the [security page](/security).
+This is a more durable guarantee than trust, because it survives changes of ownership, jurisdiction and pressure. A promise depends on who's making it; a structural property doesn't. It's the same reasoning behind self-hosting in general, which we cover in the [self-hosted guide](/blog/self-hosted-video-conferencing/), and behind how we describe our controls honestly on the [security page](/security).
 
 ## What to ask any vendor
 

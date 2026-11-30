@@ -108,7 +108,7 @@ A common point of confusion among IT procurement teams is conflating simple End-
 | **Infrastructure Authority** | Hosted on vendor multi-tenant cloud | Sovereign control: Private cloud VPC, On-Prem, or Air-Gapped |
 | **Feature Availability** | Breakout rooms & recording disabled | Server composite recording via dedicated sovereign worker nodes |
 
-Relying solely on an E2EE toggle offered by a multi-tenant cloud SaaS provider leaves signaling, authentication, metadata logging, and key escrow under third-party vendor control. True zero-trust architecture enforces security across all three core planes: the data plane (media packets), the control plane (signaling & key exchange), and the identity plane (authentication & authorization). Discover our full [security posture](/security) and deployment models on our [self-hosted solutions page](/self-hosted).
+Relying solely on an E2EE toggle offered by a multi-tenant cloud SaaS provider leaves signaling, authentication, metadata logging, and key escrow under third-party vendor control. True zero-trust architecture enforces security across all three core planes: the data plane (media packets), the control plane (signaling & key exchange), and the identity plane (authentication & authorization). Discover our full [security posture](/security) and deployment models on our [self-hosted solutions page](/blog/self-hosted-video-conferencing/).
 
 To understand the shortcomings of standard commercial E2EE add-ons, security teams must examine how key escrow functions in multi-tenant cloud models. Many cloud platforms offering optional "E2EE modes" generate room encryption keys on central vendor control servers and distribute them to participants over standard TLS signaling channels. Under this key escrow arrangement, the vendor retains the technical ability to intercept key generation handshakes, extract key material, and decrypt media sessions on demand. True zero-trust platforms reject centralized key escrow entirely, mandating that key derivation algorithms execute exclusively within the client memory space of verified session participants.
 
@@ -134,7 +134,7 @@ Furthermore, ephemeral authorization frameworks enforce dynamic session re-authe
 
 Managing cryptographic keys in multi-party video calls historically presented severe performance challenges. Early E2EE implementations required pairwise key exchanges, causing exponential computational overhead (O(N²) scaling) as participant counts grew.
 
-Modern zero-trust platforms utilize Messaging Layer Security (MLS) (IETF RFC 9420) combined with WebRTC Insertable Streams to deliver scalable O(log N) key management for large enterprise meetings. For our detailed protocol analysis, read [how MLS encryption works](/blog/how-mls-encryption-works) and how it powers [server-blind messaging](/features/messaging).
+Modern zero-trust platforms utilize Messaging Layer Security (MLS) (IETF RFC 9420) combined with WebRTC Insertable Streams to deliver scalable O(log N) key management for large enterprise meetings. For our detailed protocol analysis, read [how MLS encryption works](/blog/how-mls-encryption-works) and how it powers [server-blind messaging](/security/).
 
 ### How MLS Powers Zero-Trust Video
 

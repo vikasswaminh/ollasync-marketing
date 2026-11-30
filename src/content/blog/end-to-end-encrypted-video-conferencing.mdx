@@ -56,7 +56,7 @@ A collaboration platform isn't one channel; it's several, each with different th
 
 Text messaging is the layer where full E2EE is both achievable and on by default. Our messaging is built on the **IETF Messaging Layer Security standard (MLS, RFC 9420)** using an independently audited open-source MLS library rather than a home-grown protocol. Messages are encrypted on your device; the server stores and forwards ciphertext only. We hold no message keys.
 
-The precise, honest claim is: **we can't read your messages.** The server still sees the routing metadata described above — room, membership, size, timing — but never the plaintext. MLS is what makes this work efficiently for *groups*, with forward secrecy and post-compromise security as members come and go. If you want the mechanics, we wrote a friendly explainer in [how MLS encryption works](/blog/how-mls-encryption-works), and there's a plain summary on the [security page](/security) and the [messaging feature page](/features/messaging).
+The precise, honest claim is: **we can't read your messages.** The server still sees the routing metadata described above — room, membership, size, timing — but never the plaintext. MLS is what makes this work efficiently for *groups*, with forward secrecy and post-compromise security as members come and go. If you want the mechanics, we wrote a friendly explainer in [how MLS encryption works](/blog/how-mls-encryption-works), and there's a plain summary on the [security page](/security) and the [messaging feature page](/security/).
 
 ### Live meeting media: encrypted in transit, with an optional per-frame mode
 
@@ -65,13 +65,13 @@ Live audio and video is the layer where the honest story diverges most from the 
 That relay decrypts the transport layer to route packets, which means a *hosted* relay is, in principle, in a position to see decrypted media. So we will **not** tell you "all your video calls are always end-to-end encrypted" — that would be false for the default instant-meeting path, and it's false for most competitors' defaults too. There are two honest strengths instead:
 
 1. **A per-frame E2EE mode exists.** Using insertable streams with SFrame-style per-frame encryption, media can be encrypted end-to-end so even the relay only forwards ciphertext. This is a real capability — but it is **not the default** for instant meetings, because it carries trade-offs (compatibility, some features, cost). We cover the mechanics and the trade-offs in [per-frame media encryption explained](/blog/per-frame-media-encryption-explained).
-2. **When you self-host, the relay is yours.** This is the point that actually matters for most regulated buyers. If you [self-host](/self-hosted) the SFU, the media never reaches a third-party operator in the first place — the "who runs the relay?" question answers itself. Control of the infrastructure often does more for your real risk than toggling a per-frame mode on a vendor's cloud.
+2. **When you self-host, the relay is yours.** This is the point that actually matters for most regulated buyers. If you [self-host](/blog/self-hosted-video-conferencing/) the SFU, the media never reaches a third-party operator in the first place — the "who runs the relay?" question answers itself. Control of the infrastructure often does more for your real risk than toggling a per-frame mode on a vendor's cloud.
 
 ### Documents and deal rooms: encrypted in transit, access-controlled, NDA-gated
 
 The document layer — the files shared in a deal room — is protected by **encryption in transit, granular access control and NDA gating**, with audit logging of who opened what. That is the appropriate control set for a workflow where documents must be indexed, watermarked, permissioned and revoked.
 
-We are deliberately precise here: deal-room documents are **not** client-side end-to-end encrypted in the current web flow. Client-side E2EE for documents is on our roadmap, but it is not shipped, and we will never imply otherwise. If a vendor claims their browser-based document room is "fully end-to-end encrypted" while also offering server-side search, preview and watermarking, ask how both can be true at once. Our honest position is written up on the [deal-rooms feature page](/features/deal-rooms).
+We are deliberately precise here: deal-room documents are **not** client-side end-to-end encrypted in the current web flow. Client-side E2EE for documents is on our roadmap, but it is not shipped, and we will never imply otherwise. If a vendor claims their browser-based document room is "fully end-to-end encrypted" while also offering server-side search, preview and watermarking, ask how both can be true at once. Our honest position is written up on the [video meetings feature page](/features/video-meetings/).
 
 ## Why "is it E2EE?" is the wrong question
 

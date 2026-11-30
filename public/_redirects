@@ -53,3 +53,15 @@
 /features/ai-live-captions/    /features/live-captions/    301
 /features/multilingual-video-conferencing    /    301
 /features/multilingual-video-conferencing/    /    301
+
+# One comparison page per competitor (2026-11-30): the thin /alternatives/ pages competed with /vs/ for the same searches.
+/alternatives/zoom    /vs/zoom/    301
+/alternatives/zoom/    /vs/zoom/    301
+/alternatives/microsoft-teams    /vs/microsoft-teams/    301
+/alternatives/microsoft-teams/    /vs/microsoft-teams/    301
+/alternatives/google-meet    /vs/google-meet/    301
+/alternatives/google-meet/    /vs/google-meet/    301
+/alternatives/webex    /vs/webex/    301
+/alternatives/webex/    /vs/webex/    301
+/alternatives    /vs/    301
+/alternatives/    /vs/    301

@@ -92,6 +92,7 @@ const redirectedPaths = new Set(redirects.map(([from]) => from).filter((from) =>
 let internalLinks = 0;
 let contextualArticleLinks = 0;
 const brokenInternalLinks = new Map();
+const redirectedInternalLinks = new Map();
 for (const [route, html] of htmlByRoute) {
   if (/<meta\b[^>]*http-equiv="refresh"/i.test(html)) continue;
   for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
@@ -103,6 +104,12 @@ for (const [route, html] of htmlByRoute) {
       const sources = brokenInternalLinks.get(url.pathname) || [];
       sources.push(route);
       brokenInternalLinks.set(url.pathname, sources);
+    }
+    // A redirect still resolves, but every internal hop through one wastes crawl and dilutes the link: point at the destination.
+    if (redirectedPaths.has(url.pathname)) {
+      const sources = redirectedInternalLinks.get(url.pathname) || [];
+      sources.push(route);
+      redirectedInternalLinks.set(url.pathname, sources);
     }
     internalLinks++;
   }
@@ -118,6 +125,7 @@ for (const [from, to] of redirects) {
   assert.ok(htmlByRoute.has(to) || isFile(join(root, decodeURIComponent(to))) || isFile(join(root, decodeURIComponent(to), 'index.html')), `Redirect ${from} has no destination: ${to}`);
 }
 assert.equal(brokenInternalLinks.size, 0, `Broken internal links:\n${[...brokenInternalLinks].map(([url, routes]) => `${url} (${routes.length} pages; e.g. ${routes.slice(0, 2).join(', ')})`).join('\n')}`);
+assert.equal(redirectedInternalLinks.size, 0, `Internal links through a 301:\n${[...redirectedInternalLinks].map(([url, routes]) => `${url} (${routes.length} pages; e.g. ${routes.slice(0, 2).join(', ')})`).join('\n')}`);
 assert.equal(listedArticles.size, articleRoutes.length, 'Every published article must appear once in the main listing');
 for (const route of articleRoutes) assert.ok(listedArticles.has(route.split('/')[2]), `${route}: missing from main listing`);
 assert.equal(listingPages.length, Math.ceil(articleRoutes.length / 18), 'Unexpected main blog page count');

@@ -46,10 +46,10 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
   {
     title: 'Compare',
     links: [
-      { label: 'vs Zoom', href: '/alternatives/zoom' },
-      { label: 'vs Microsoft Teams', href: '/alternatives/microsoft-teams' },
-      { label: 'vs Google Meet', href: '/alternatives/google-meet' },
-      { label: 'vs Webex', href: '/alternatives/webex' },
+      { label: 'vs Zoom', href: '/vs/zoom' },
+      { label: 'vs Microsoft Teams', href: '/vs/microsoft-teams' },
+      { label: 'vs Google Meet', href: '/vs/google-meet' },
+      { label: 'vs Webex', href: '/vs/webex' },
     ],
   },
   {

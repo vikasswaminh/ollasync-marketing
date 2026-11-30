@@ -37,6 +37,7 @@ export interface Competitor {
   eyebrow: string;
   intro: string;
   fair: string; // credit where due — keeps the page honest and credible
+  alongside: string[]; // how a team runs OllaSync next to this tool — most don't switch everything on day one
   cells: Cell[]; // aligned to DIMENSIONS by index
   switchReasons: string[];
   faq: { q: string; a: string }[];
@@ -52,11 +53,16 @@ export const COMPETITORS: Competitor[] = [
     eyebrow: 'OllaSync vs Zoom',
     intro: "OllaSync brings live translated captions, spoken translation and AI notes to browser meetings. Use it for team conversations, client calls and live training with participants who choose their own language.",
     fair: "Zoom is a familiar choice for video meetings. When evaluating OllaSync, compare the meeting workflow, language support, host controls and pricing that your team needs.",
+    alongside: [
+      "Most teams don’t cancel Zoom on the first day. They keep it for the meetings that already work and move the calls where language gets in the way to an OllaSync link: the weekly sync with a regional office, the client review where one stakeholder is more comfortable in Spanish or Hindi, the training session for a team that reads English better than it listens to it.",
+      "Nobody has to install anything. Guests open the link in a browser on a laptop or phone, without an account, and pick their language from the captions menu. The host speaks as normal; each person reads translated captions or hears a spoken translation, a beat behind, like listening through an interpreter.",
+      "After a few weeks, compare the bills. On Zoom, translated captions and spoken translation sit on higher plans or paid add-ons. On OllaSync, translated captions come with every plan, and spoken translation is included by the hour: 4 hours a month on Free, 20 on Pro and unlimited on Business.",
+    ],
     cells: [
       { state: 'yes', note: 'AI Companion' },
       { state: 'yes', note: 'Opt-in; disables some features' },
       { state: 'partial', note: 'Translated captions (add-on)' },
-      { state: 'no', note: 'Captions only' },
+      { state: 'partial', note: 'Paid add-on or ZoomMate' },
       { state: 'partial', note: 'App often pushed' },
     ],
     switchReasons: [
@@ -66,7 +72,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     faq: [
       { q: 'Is OllaSync a Zoom alternative for online classes?', a: 'Yes. Trainers, tutors and coaches get the same one-click browser meeting — screen share, recording, chat — plus live voice translation so each learner follows in their own language, and class notes written automatically after the session.' },
-      { q: 'Is OllaSync a drop-in Zoom replacement?', a: 'For the core experience — one-click, no-download browser meetings with screen share, recording, chat and AI notes — yes. OllaSync adds per-listener live translation and confidential deal rooms that Zoom doesn’t offer.' },
+      { q: 'Is OllaSync a drop-in Zoom replacement?', a: 'For the core experience — one-click, no-download browser meetings with screen share, recording, chat and AI notes — yes. OllaSync adds translated captions and spoken translation for every listener on every plan, where Zoom sells them as add-ons.' },
       { q: 'Can students join without a download?', a: 'Yes. Learners join from a link in the browser, with no account and no app; Zoom often pushes its desktop app on join.' },
       { q: 'Does Zoom offer end-to-end encryption?', a: 'Yes — Zoom has an optional E2EE meeting mode you enable per meeting, though it disables some features. OllaSync also offers optional per-meeting E2EE.' },
     ],
@@ -80,11 +86,16 @@ export const COMPETITORS: Competitor[] = [
     eyebrow: 'OllaSync vs Microsoft Teams',
     intro: "OllaSync offers browser meetings with live translated captions and spoken audio per participant, recordings and AI notes. Teams using Microsoft 365 can evaluate it for multilingual conversations and training.",
     fair: "Microsoft Teams brings meetings into the Microsoft 365 workflow. Consider how your team uses that suite alongside its requirements for meeting translation, browser access and host controls.",
+    alongside: [
+      "If your company runs on Microsoft 365, Teams stays where it is: chat, files and channels don’t move. OllaSync is for the meetings inside that week where people don’t share a first language — a project call with a supplier in Shenzhen, an all-hands for a plant where most of the floor speaks Marathi, a sales review with a team in Brazil.",
+      "Paste the OllaSync link into the calendar invite you already send. People join in the browser without signing in to anything, which matters for suppliers and customers outside your tenant. Business plans add single sign-on for your own staff.",
+      "The cost difference is the licence model. Spoken translation in Teams comes with the interpreter agent, which needs a Microsoft 365 Copilot licence for each listener. In OllaSync, only hosts need a seat; guests and listeners join free and hear the translation.",
+    ],
     cells: [
       { state: 'yes', note: 'Copilot' },
       { state: 'partial', note: '1:1 calls only, opt-in' },
       { state: 'partial', note: 'Live-translated captions' },
-      { state: 'partial', note: 'Human interpreters (setup)' },
+      { state: 'partial', note: 'Interpreter agent (Copilot licence)' },
       { state: 'partial', note: 'Desktop app pushed' },
     ],
     switchReasons: [
@@ -106,11 +117,16 @@ export const COMPETITORS: Competitor[] = [
     eyebrow: 'OllaSync vs Google Meet',
     intro: "OllaSync offers browser meetings where participants choose translated captions or spoken audio, with recordings, AI notes and optional end-to-end encryption.",
     fair: "Google Meet fits into the Google Workspace workflow. Compare the language options, meeting controls and recording workflow that matter to your participants.",
+    alongside: [
+      "Meet is the default in Google Workspace companies, and for a quick internal call it is hard to beat. The gap shows up when the people on the call don’t share a language: translated captions and speech translation are tied to specific Workspace editions, so a tutor, a trainer or a small team on a basic plan can’t turn them on.",
+      "OllaSync runs in the same place Meet does — the browser — so nothing changes for participants: they click a link and join. The difference is the language menu. Each person picks one of 19 languages and reads captions or hears a spoken translation, and up to 5 languages run in one meeting at the same time.",
+      "A tutor teaching in English to learners in Spain, India and Saudi Arabia can keep Meet for parent calls and use OllaSync for the class itself, then send everyone the AI notes when it ends.",
+    ],
     cells: [
       { state: 'yes', note: 'Gemini' },
       { state: 'partial', note: 'Client-side enc. on some tiers' },
       { state: 'partial', note: 'Translated captions (some tiers)' },
-      { state: 'no', note: 'Captions only' },
+      { state: 'partial', note: 'Business Standard and up' },
       { state: 'yes', note: 'Browser-native' },
     ],
     switchReasons: [
@@ -132,6 +148,11 @@ export const COMPETITORS: Competitor[] = [
     eyebrow: 'OllaSync vs Cisco Webex',
     intro: "OllaSync focuses on browser meetings with live translation, captions, recordings and AI notes, plus optional end-to-end encryption for sensitive conversations.",
     fair: "Webex serves teams using Cisco collaboration tools. Evaluate your meeting workflow, participant access and language needs when considering OllaSync.",
+    alongside: [
+      "Webex is often bought with Cisco calling and room hardware, and that investment usually stays. Teams reach for OllaSync when a meeting needs spoken translation: Webex sells real-time translation as a paid add-on for captions, and its spoken translation for meetings is announced but not yet available.",
+      "Use OllaSync for those sessions — a global customer briefing, training for a multilingual support team, a partner call across three countries — and keep Webex for everything else. External guests join from a browser link with no account and no client to install.",
+      "Pricing is published and per seat: free to start, then $5 or $19 per host a month, less on annual billing. There is no sales negotiation needed to switch translation on.",
+    ],
     cells: [
       { state: 'yes', note: 'Webex AI Assistant' },
       { state: 'yes', note: 'Opt-in E2EE meetings' },
@@ -146,7 +167,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     faq: [
       { q: 'Does Webex support end-to-end encryption?', a: 'Yes — Webex offers opt-in end-to-end encryption for meetings. OllaSync also offers optional per-meeting E2EE, in a lighter, browser-first product.' },
-      { q: 'Is OllaSync simpler than Webex?', a: 'Yes. OllaSync is a focused, browser-first platform — meetings, webinars, recordings and deal rooms — without the surface area of a full enterprise collaboration suite.' },
+      { q: 'Is OllaSync simpler than Webex?', a: 'Yes. OllaSync is a focused, browser-first platform — meetings, live translation, recordings and AI notes — without the surface area of a full enterprise collaboration suite.' },
     ],
   },
   {
@@ -155,10 +176,16 @@ export const COMPETITORS: Competitor[] = [
     metaTitle: 'BigBlueButton Alternative with Live Translation — OllaSync',
     metaDescription:
       'A BigBlueButton alternative for online classes: live voice translation per learner, AI meeting notes and recordings, nothing to host yourself.',
+    eyebrow: 'OllaSync vs BigBlueButton',
     intro:
       'BigBlueButton is the open-source standard for virtual classrooms — whiteboard, breakout rooms, polls, and deep LMS integrations, run by many schools on their own servers. What it doesn’t do is translate: every learner hears the class in the language it was taught in, notes are whoever wrote them, and recordings management is basic. OllaSync is the AI-classroom take: your voice translated live into each learner’s language, class notes written automatically, and replays kept behind access control.',
     fair:
       'BigBlueButton is free, open source, education-first and integrates tightly with LMS platforms via LTI — for an institution with the ops capacity to run it, a serious offer. The gap opens when your learners span languages, when you want the class notes written for you, or when nobody on staff wants to operate video infrastructure.',
+    alongside: [
+      'Schools that already run BigBlueButton rarely tear it out: the LMS links, the whiteboard habits and the server are all in place. OllaSync tends to arrive for one kind of class first — the cohort whose learners speak different first languages, or the short course an instructor teaches to learners in several countries.',
+      'The instructor teaches in English as usual. Each learner picks a language and follows as captions or spoken audio, and can record the class on their own device in that language. When the class is recorded in the workspace, the transcript, summary and action items are written automatically and can be emailed to the invite list.',
+      'There is nothing to host: no media servers to scale, no recording storage to manage. Paste the class link into a course page, and access to replays is controlled per person in the workspace.',
+    ],
     cells: [
       { state: 'no', note: 'No native AI notes' },
       { state: 'no', note: 'Media not end-to-end encrypted' },

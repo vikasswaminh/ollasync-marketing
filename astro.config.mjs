@@ -22,7 +22,13 @@ const lastChanged = (paths) => {
     return COMMIT_DATE;
   }
 };
-const CORE_DATE = lastChanged(['src/layouts', 'src/components', 'src/styles', 'src/consts.ts', 'src/data']);
+// Pages built from a [param] template: the template plus the data file it renders.
+const DYNAMIC_DATES = Object.fromEntries(Object.entries({
+  features: ['src/pages/features/[slug].astro', 'src/data/features.ts'],
+  'use-cases': ['src/pages/use-cases/[slug].astro', 'src/data/useCases.ts'],
+  vs: ['src/pages/vs/[slug].astro', 'src/data/vs.ts'],
+  languages: ['src/pages/languages/[code].astro', 'src/data/languages.ts'],
+}).map(([dir, paths]) => [dir, lastChanged(paths)]));
 const BLOG_LIST_DATE = lastChanged(['src/content/blog', 'src/pages/blog', 'src/layouts/BlogPost.astro', 'src/data/blogTopics.ts']);
 const PAGE_DATES = (() => {
   const dates = {};
@@ -72,37 +78,28 @@ const POST_DATES = (() => {
   return out;
 })();
 
-// Retired product URLs stay reachable for existing links, including blog articles.
-const retiredRoutes = {
-  "/features/webinars": "/features/video-meetings/",
-  "/features/deal-rooms": "/features/video-meetings/",
-  "/roles/customer-success-webinars": "/roles/customer-success-meetings/",
-  "/use-cases/customer-education-webinars": "/use-cases/customer-education-meetings/",
-  "/alternatives/cvent": "/features/video-meetings/",
-  "/integrations/scorm-virtual-classroom": "/virtual-classroom-software/",
-  "/integrations/ai-video-analytics": "/features/ai/"
-};
-
 // Multi-page static marketing site for OllaSync.
 // output: 'static' + directory URLs → /security serves /security/index.html.
+// Retired URLs are real 301s in public/_redirects only — Astro's `redirects` also built a noindex
+// "Redirecting to:" stub page for each, a second, weaker copy of the same redirect.
 export default defineConfig({
   site: 'https://www.ollasync.com',
   output: 'static',
-  redirects: retiredRoutes,
   compressHTML: true,
   trailingSlash: 'ignore',
   integrations: [
     mdx(),
     sitemap({
       // /licenses is noindex (OSS attribution page) — keep it out of the sitemap too.
-      filter: (page) => !page.includes('/thanks') && !page.includes('/licenses') && !Object.hasOwn(retiredRoutes, new URL(page).pathname.replace(/\/$/, '')),
+      filter: (page) => !page.includes('/thanks') && !page.includes('/licenses'),
       serialize(item) {
         const pathname = new URL(item.url).pathname.replace(/^\/|\/$/g, '');
         const post = pathname.match(/^blog\/(.+)$/);
         const changed = post && POST_DATES[post[1]];
-        const sourceDate = changed || (pathname.startsWith('blog/') ? BLOG_LIST_DATE : PAGE_DATES[pathname]);
-        const dates = (changed ? [changed] : [sourceDate, CORE_DATE]).filter(Boolean).map((date) => new Date(date).getTime());
-        if (dates.length) item.lastmod = new Date(Math.max(...dates)).toISOString();
+        // Only the page's own source moves its date. A shared component or style change is not a content update,
+        // and a lastmod that moves on every deploy teaches search engines to ignore it.
+        const sourceDate = changed || (pathname.startsWith('blog/') ? BLOG_LIST_DATE : PAGE_DATES[pathname] || DYNAMIC_DATES[pathname.split('/')[0]] || COMMIT_DATE);
+        if (sourceDate) item.lastmod = new Date(sourceDate).toISOString();
         item.changefreq = item.url === 'https://www.ollasync.com/' ? 'weekly' : 'monthly';
         item.priority = item.url === 'https://www.ollasync.com/' ? 1.0 : item.url.includes('/blog/') ? 0.6 : 0.8;
         return item;

@@ -101,11 +101,11 @@ Because this is a compliance topic, the exact framing matters:
 - For **hosted** use, OllaSync acts as a **processor**, offers a **DPA** and **SCCs** for any transfer that genuinely applies, and states where data is processed (application data in the United States, live media in Germany). We do not claim EU hosting for the managed service.
 - **Messaging** is fully end-to-end encrypted, server-blind and default-on, built on the open [IETF MLS standard (RFC 9420)](/security) via an independently audited library — we hold no keys.
 - **Meeting media** is encrypted in transit (TLS 1.3 / DTLS-SRTP) to a self-hostable relay; a per-frame end-to-end mode exists but is not the default. **Documents** are encrypted in transit and access-controlled, not client-side end-to-end encrypted. We do not claim otherwise.
-- When you **self-host**, you get full control of residency and jurisdiction: the data sits where you put it, operated by you, under your law. See [self-hosted](/self-hosted).
+- When you **self-host**, you get full control of residency and jurisdiction: the data sits where you put it, operated by you, under your law. See [self-hosted](/blog/self-hosted-video-conferencing/).
 - We hold **no** external certification today; **SOC 2 Type 1 is a stated roadmap target, not a badge we currently hold.** The MLS library is independently audited; our overall integration is not audited yet.
 
 ## The bottom line
 
 GDPR-compliant video conferencing is not a product you buy — it is a programme you run, using tools that give you the right roles, contracts and hosting. Get the roles right (you are the controller), sign the DPA, understand the difference between where your data *sits* and whose laws *reach* it, and choose a deployment that matches your risk. For most EU teams, EU-region hosting with a DPA and SCCs is a solid baseline. For sovereignty-sensitive workloads, self-hosting is the answer that removes the foreign-jurisdiction question altogether.
 
-Go deeper on the residency question in [EU data residency, actually explained](/blog/eu-data-residency-explained), see [how we approach compliance](/compliance), or explore [running it on your own infrastructure](/self-hosted).
+Go deeper on the residency question in [EU data residency, actually explained](/blog/eu-data-residency-explained), see [how we approach compliance](/compliance), or explore [running it on your own infrastructure](/blog/self-hosted-video-conferencing/).

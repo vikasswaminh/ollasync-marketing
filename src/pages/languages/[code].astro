@@ -8,6 +8,7 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
 import { LANGUAGES, LANG_COUNT, LANGS_PER_SESSION } from '../../data/languages';
+import { LANGUAGE_PAGES, EXAMPLE_LINES } from '../../data/languagePages';
 import { SITE } from '../../consts';
 
 export function getStaticPaths() {
@@ -18,11 +19,16 @@ const indian = l.region === 'india';
 const title = `Live ${l.name} Translation for Online Classes`; // + " · OllaSync" from the layout → ≤ 60 for every language name
 const description = `Teach in English while learners follow in ${l.name} (${l.native}) as live captions or spoken audio, each choosing for themselves. ${LANG_COUNT} languages, no download.`;
 const others = LANGUAGES.filter((x) => x.code !== l.code && x.code !== 'en');
+const page = LANGUAGE_PAGES[l.code];
+if (!page) throw new Error(`data/languagePages.ts has no entry for ${l.code}`);
 const faq = [
   { q: `Do my learners need to set anything up to hear ${l.name}?`, a: `No. They join from the link in a browser, open the Captions menu and pick ${l.name} — captions, with spoken audio as an extra toggle. You keep teaching in your language.` },
   { q: `Can some learners pick ${l.name} while others pick a different language?`, a: `Yes. Each learner chooses independently; one live session runs up to ${LANGS_PER_SESSION} different languages at the same time.` },
   { q: `Is the ${l.name} voice natural?`, a: indian ? 'A natural voice with an Indian accent reads the translation, and technical terms and numbers are spoken in English the way an Indian classroom hears them.' : `A natural ${l.name} voice reads the translation a beat behind the speaker; common technical terms are kept in English.` },
   { q: 'Is this certified interpretation?', a: 'No. It is machine translation of live speech — excellent for following a lesson, not a substitute for a certified interpreter where the stakes are legal or medical.' },
+  { q: `What does ${l.name} translation cost?`, a: `Translated ${l.name} captions are included on every plan, including Free. Spoken ${l.name} audio is included by the hour: 4 hours a month on Free, 20 hours on Pro ($5 per seat a month) and unlimited on Business. Only hosts need a seat — learners and guests join free.` },
+  { q: `Does ${l.name} translation work on a phone?`, a: 'Yes. Participants join from a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
+  { q: `Can a learner keep a recording in ${l.name}?`, a: `Yes. A participant can record the session on their own device in the language they are listening to — ${l.name} included — and nothing is uploaded to a server.` },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -61,6 +67,27 @@ const schema = {
 
   <section class="section" style="padding-top:12px">
     <div class="container">
+      <div class="who" data-reveal>
+        <div><span class="eyebrow-label">Who it’s for</span><h2 class="h2" style="margin-top:12px;max-width:18ch">Meetings where {l.name} matters</h2></div>
+        <p class="lead" style="margin:0">{page.who}</p>
+      </div>
+      <div class="lines card card--bold" data-reveal>
+        <h3 class="h3">How a meeting sounds in {l.name}</h3>
+        <table class="lines__t">
+          <thead><tr><th scope="col">The host says</th><th scope="col">{l.name} listeners read or hear</th></tr></thead>
+          <tbody>
+            {EXAMPLE_LINES.map((en, i) => (
+              <tr><td>{en}</td><td lang={l.code} dir={l.rtl ? 'rtl' : undefined}>{page.lines[i]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="lines__note">Example translations written for this page. Live output follows how the speaker phrases each sentence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow-label">What you get</span>
         <h2 class="h2" style="margin-top:12px">{l.name} in every live class</h2>
@@ -89,6 +116,12 @@ const schema = {
 
   <Faq items={faq} title={`${l.name} — questions`} />
 
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="muted" data-reveal style="font-size:15px">Already on another platform? See how {l.name} translation compares: <a class="inline" href="/vs/zoom/">vs Zoom</a> · <a class="inline" href="/vs/microsoft-teams/">vs Microsoft Teams</a> · <a class="inline" href="/vs/google-meet/">vs Google Meet</a> · <a class="inline" href="/vs/webex/">vs Webex</a> · <a class="inline" href="/pricing/">pricing</a></p>
+    </div>
+  </section>
+
   <section class="section" style="padding-top:12px">
     <div class="container">
       <div class="section-head" data-reveal><h2 class="h3">Other languages</h2></div>
@@ -112,11 +145,20 @@ const schema = {
   .wave i:nth-child(2) { animation-delay: .14s } .wave i:nth-child(3) { animation-delay: .28s } .wave i:nth-child(4) { animation-delay: .42s }
   @keyframes langWave { 0%, 100% { height: 4px } 50% { height: 11px } }
   .deep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
+  .who { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: start; }
+  .lines { margin-top: 28px; }
+  .lines__t { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 16px; }
+  .lines__t th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 12px 8px 0; border-bottom: 2px solid var(--ink); }
+  .lines__t td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); width: 50%; }
+  .lines__t td[lang] { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .lines__t td[dir="rtl"] { text-align: right; }
+  .lines__note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .inline { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   .band { background: var(--bg-2); border-block: 1px solid var(--line); }
   .explore { display: flex; flex-wrap: wrap; gap: 12px; }
   .explore__chip { padding: 10px 16px; font-size: 14px; }
   .explore__chip:hover { border-color: var(--violet-300); color: var(--ink); }
   .explore__en { color: var(--muted-2); font-size: 12px; margin-left: 4px; }
-  @media (max-width: 900px) { .deep { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 900px) { .deep, .who { grid-template-columns: 1fr; gap: 16px; } }
   @media (prefers-reduced-motion: reduce) { .wave i { animation: none; height: 8px; } }
 </style>

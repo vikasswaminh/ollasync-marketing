@@ -4,22 +4,31 @@ import BlogPost from '../../layouts/BlogPost.astro';
 import { getPrimaryTopic } from '../../data/blogTopics';
 
 export async function getStaticPaths() {
+  // (Helpers live in here: Astro hoists getStaticPaths out of the frontmatter, so it can't see top-level consts.)
+  // Words that say nothing about a post's subject; everything else in the slug counts as a topic word.
+  const STOP = new Set(['how', 'what', 'which', 'why', 'when', 'the', 'and', 'for', 'with', 'your', 'you', 'can', 'are', 'does', 'that', 'from', 'into', 'best', 'guide', 'vs', 'is', 'to', 'of', 'in', 'a', 'an', 'do', 'it', 'on', 'or', 'my', 'our', 'use', 'using', 'there', 'actually', 'really', '2026']);
+  const words = (slug: string) => new Set(slug.toLowerCase().split('-').filter((w) => w.length > 2 && !STOP.has(w)));
+  // Stable per-pair shuffle: ties used to go to the newest post, so a handful of recent articles took every
+  // "Related reading" slot on the site while older ones got none.
+  const pairHash = (a: string, b: string) => { let h = 2166136261; for (const c of a + '|' + b) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
   return posts.map((post) => {
-    // related: the post's explicit `related` slugs first, then same pillar cluster, then same category
+    // related: the post's explicit `related` slugs first, then same pillar cluster, shared subject words, same topic, same category
     const explicit = post.data.related.map((s) => posts.find((p) => p.slug === s)).filter((p): p is typeof post => !!p && p.slug !== post.slug);
     const topic = getPrimaryTopic(post);
+    const own = words(post.slug);
     const scored = posts
       .filter((p) => p.slug !== post.slug && !explicit.includes(p))
       .map((p) => {
         let score = 0;
         if (post.data.pillarSlug && (p.slug === post.data.pillarSlug || p.data.pillarSlug === post.data.pillarSlug)) score += 3;
+        score += Math.min(3, [...words(p.slug)].filter((w) => own.has(w)).length);
         if (topic && getPrimaryTopic(p) === topic) score += 2;
         if (p.data.category === post.data.category) score += 1;
-        return { p, score };
+        return { p, score, tie: pairHash(post.slug, p.slug) };
       })
       .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf() || a.p.slug.localeCompare(b.p.slug))
+      .sort((a, b) => b.score - a.score || a.tie - b.tie)
       .map((x) => x.p);
     const related = [...explicit, ...scored].slice(0, 3);
     return { params: { slug: post.slug }, props: { post, related } };

@@ -79,7 +79,7 @@ So when should you reach for per-frame E2EE versus transport encryption? If your
 
 Per-frame encryption exists to defend against an SFU you don't trust. The most direct way to trust the SFU is to **own it**.
 
-When you [self-host](/self-hosted) the relay, "the third party in the middle" isn't a third party at all — it's your own infrastructure, inside your own trust boundary, under your own jurisdiction. Transport encryption to a relay *you* operate means the media never reaches an outside operator in the first place. Per-frame E2EE then becomes defence-in-depth on top of infrastructure you already control, rather than the only thing standing between your video and a vendor's cloud.
+When you [self-host](/blog/self-hosted-video-conferencing/) the relay, "the third party in the middle" isn't a third party at all — it's your own infrastructure, inside your own trust boundary, under your own jurisdiction. Transport encryption to a relay *you* operate means the media never reaches an outside operator in the first place. Per-frame E2EE then becomes defence-in-depth on top of infrastructure you already control, rather than the only thing standing between your video and a vendor's cloud.
 
 That combination — a self-hostable SFU plus a per-frame E2EE mode for the highest-sensitivity calls — is the model we think holds up honestly. Neither claim overreaches the other.
 

@@ -286,7 +286,7 @@ Under E2EE, intermediate servers process only unreadable ciphertext. To generate
 - **Client-Side Recording:** A participant's local client device decrypts the incoming streams, renders the meeting layout, encodes the resulting composite video, and uploads the final file to secure storage.
 - **Cryptographic Bot Participant:** An authenticated, headless virtual participant joins the meeting key hierarchy as a legitimate endpoint, decrypting and recording the session with explicit client consent.
 
-For workflows requiring strict compliance recording without compromising cloud zero-trust boundaries, organizations deploy dedicated architectures like encryption-gated [deal rooms](/features/deal-rooms).
+For workflows requiring strict compliance recording without compromising cloud zero-trust boundaries, organizations deploy dedicated architectures like encryption-gated [deal rooms](/features/video-meetings/).
 
 #### 2. Active Speaker Detection & Layout Switching
 In standard SFU environments, servers evaluate unencrypted audio streams to identify the primary speaker and promote their video stream to high resolution.
@@ -332,7 +332,7 @@ For organizations operating in defense, central banking, intelligence, or critic
 
 Deploying server-blind video architecture within on-premises data centers or private cloud environments eliminates public cloud exposure entirely. When paired with end-to-end encryption, self-hosting establishes a dual security perimeter: physical boundary isolation enforced by enterprise firewalls, and mathematical payload security enforced by client-side E2EE ratchets.
 
-To evaluate self-hosted architecture requirements, review our guide on [self-hosting](/self-hosted) in air-gapped enterprise environments.
+To evaluate self-hosted architecture requirements, review our guide on [self-hosting](/blog/self-hosted-video-conferencing/) in air-gapped enterprise environments.
 
 ## What to Ask Any Video Conferencing Vendor
 

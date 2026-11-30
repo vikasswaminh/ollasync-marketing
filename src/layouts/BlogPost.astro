@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import { SITE } from '../consts';
 import { getPrimaryTopic, topics } from '../data/blogTopics';
+import { LANGUAGES } from '../data/languages';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -19,6 +20,30 @@ const topic = getPrimaryTopic(post);
 const fmt = (dt: Date) => dt.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const cover = d.cover || d.heroImage || SITE.ogImage;
+
+// "See it in OllaSync": up to three product pages that match what the post is about, so every article passes
+// readers (and link equity) on to the pages that answer the buying question. Most specific matches first.
+const subject = `${post.slug} ${d.title} ${d.description}`.toLowerCase();
+const PRODUCT_LINKS: [RegExp, string, string][] = [
+  [/zoom/, '/vs/zoom/', 'OllaSync vs Zoom'],
+  [/microsoft|\bteams\b/, '/vs/microsoft-teams/', 'OllaSync vs Microsoft Teams'],
+  [/google[- ]meet/, '/vs/google-meet/', 'OllaSync vs Google Meet'],
+  [/webex/, '/vs/webex/', 'OllaSync vs Webex'],
+  [/bigbluebutton/, '/vs/bigbluebutton/', 'OllaSync vs BigBlueButton'],
+  ...LANGUAGES.filter((l) => l.code !== 'en').map((l): [RegExp, string, string] => [new RegExp(`\\b${l.name.toLowerCase()}\\b`), `/languages/${l.code}/`, `Live ${l.name} translation`]),
+  [/translat|multilingual|language|interpret/, '/features/live-translation/', 'Live voice translation'],
+  [/caption|subtitle|accessib|deaf|hearing/, '/features/live-captions/', 'Live translated captions'],
+  [/notes|transcri|summar|minutes|action item/, '/features/ai/', 'AI meeting notes'],
+  [/record/, '/features/recordings/', 'Meeting recordings'],
+  [/encrypt|secur|privacy|gdpr|hipaa|complian|self-host/, '/security/', 'How OllaSync secures meetings'],
+  [/classroom|train|onboard|teach|learn|educat|tutor/, '/virtual-classroom-software/', 'Virtual classroom software'],
+  [/pric|cost|cheap|budget|licen/, '/pricing/', 'OllaSync pricing'],
+  [/meeting|town hall|webinar|all-hands|conferenc|remote/, '/features/video-meetings/', 'Video meetings with translation'],
+];
+const productLinks = PRODUCT_LINKS.filter(([re]) => re.test(subject)).slice(0, 3);
+for (const fallback of [PRODUCT_LINKS.find(([, href]) => href === '/features/live-translation/')!, PRODUCT_LINKS.find(([, href]) => href === '/pricing/')!]) {
+  if (productLinks.length < 2 && !productLinks.includes(fallback)) productLinks.push(fallback);
+}
 
 const schema = {
   '@context': 'https://schema.org',
@@ -145,6 +170,10 @@ const schema = {
         {topic && (
           <p class="post__topic-link">Explore more in <a href={`/blog/topics/${topic}/`}>{topics[topic].title}</a> and <a href={topics[topic].product.href}>{topics[topic].product.label.toLowerCase()}</a>.</p>
         )}
+        <nav class="post__product" aria-label="See it in OllaSync">
+          <span class="post__product-label">See it in OllaSync</span>
+          {productLinks.map(([, href, label]) => <a href={href} class="post__product-link">{label} <span aria-hidden="true">→</span></a>)}
+        </nav>
         {d.sources.length > 0 && (
           <section class="sources" aria-labelledby="sources-h">
             <h2 id="sources-h">Sources</h2>
@@ -281,6 +310,10 @@ const schema = {
   .post__body { min-width: 0; }
   .post__topic-link { margin-top: 32px; color: var(--muted); line-height: 1.6; }
   .post__topic-link a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .post__product { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 18px; border: 2px solid var(--ink); border-radius: var(--r-bold); box-shadow: var(--sh-hard); background: var(--bg); }
+  .post__product-label { font-weight: 800; font-size: 14px; color: var(--ink); margin-right: 4px; }
+  .post__product-link { font-size: 14px; font-weight: 600; color: var(--blue); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
+  .post__product-link:hover { border-color: var(--blue); }
   .takeaways { border: 1.5px solid var(--teal-150); background: var(--teal-050); border-radius: var(--r-lg); padding: 22px 24px; margin-bottom: 34px; box-shadow: 0 1px 2px rgba(15, 138, 95, 0.05); }
   .takeaways ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
   .takeaways li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); line-height: 1.55; }

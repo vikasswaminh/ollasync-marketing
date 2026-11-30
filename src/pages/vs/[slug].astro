@@ -5,13 +5,42 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
 import Compare from '../../components/Compare.astro';
-import { COMPETITORS } from '../../data/vs';
+import { COMPETITORS, TRANSLATION_PRICING, PRICES_CHECKED } from '../../data/vs';
+import { LANGUAGES, LANG_COUNT, LANGS_PER_SESSION, LANG_LIST_SENTENCE } from '../../data/languages';
 import { SITE } from '../../consts';
 
 export function getStaticPaths() {
   return COMPETITORS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
+
+// The sourced price rows (data/vs.ts) for OllaSync and this competitor; BigBlueButton is self-hosted software with no row.
+const ours = TRANSLATION_PRICING.find((r) => r.name === 'OllaSync')!;
+const theirs = TRANSLATION_PRICING.find((r) => r.name === c.name);
+const priceRows = theirs ? [ours, theirs] : [];
+
+// What every comparison needs answered, on top of the competitor's own questions. Facts: content-engine/product-facts.json F02, F03, F08, F20, F22.
+const faq = [
+  ...c.faq,
+  { q: `How much does OllaSync cost compared with ${c.name}?`, a: `OllaSync is free to start. Pro is $5 per seat a month ($3.50 billed annually) and Business is $19 ($13 billed annually). Translated captions are included on every plan, and spoken translation comes with 4 hours a month on Free, 20 hours on Pro and unlimited on Business.${theirs ? ` The table above shows what ${c.name} charges for translation, from its own published prices.` : ''}` },
+  { q: `Can people who use ${c.name} join an OllaSync meeting?`, a: 'Yes. Anyone with the link joins from a modern browser on desktop or mobile, with no account and nothing to install. Only hosts need a seat; guests join free.' },
+  { q: 'How many people can join an OllaSync meeting?', a: 'Up to 100 people per meeting on Pro and Business, and up to 50 on Free. Large broadcast webinars are not offered yet.' },
+  { q: 'Which languages does OllaSync translate?', a: `${LANG_COUNT} languages: ${LANG_LIST_SENTENCE}. Each participant chooses their own, and one meeting runs up to ${LANGS_PER_SESSION} languages at the same time.` },
+];
+
+const steps = [
+  { icon: 'video', title: 'Start a meeting', body: 'Create a meeting from the browser and share its link. Links are reusable and can carry a passcode.' },
+  { icon: 'users', title: 'Guests join from the link', body: 'No download and no account — a modern browser on a laptop or phone is enough.' },
+  { icon: 'globe', title: 'Each person picks a language', body: `Translated captions, spoken audio, or both, in any of ${LANG_COUNT} languages. Up to ${LANGS_PER_SESSION} languages run at once.` },
+  { icon: 'sparkles', title: 'Notes after the call', body: 'Record the meeting and the transcript, summary and action items are written for you, ready to send to everyone invited.' },
+];
+
+const limits = [
+  'Meetings hold up to 100 people (50 on Free), and Free meetings end after 30 minutes. Large broadcast webinars are not offered yet.',
+  'Translation is machine translation of live speech, a beat behind the speaker. It is excellent for following a meeting, not a replacement for a certified interpreter in legal or medical settings.',
+  'An end-to-end encrypted meeting cannot be translated, recorded, transcribed or summarised. That trade is deliberate: nothing on our side can read the audio.',
+  'No calendar, LMS or CRM integrations are published: you share the meeting link the way you share any link.',
+];
 ---
 <Base title={c.metaTitle} description={c.metaDescription}>
   <PageHero
@@ -49,6 +78,34 @@ const { c } = Astro.props;
     </div>
   </section>
 
+  <!-- TRANSLATION COST -->
+  {priceRows.length > 0 && (
+    <section class="section" style="padding-top:12px" id="translation-cost">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow-label">What translation costs</span>
+          <h2 class="h2" style="margin-top:12px">Translation in a meeting: OllaSync vs {c.name}</h2>
+          <p class="lead" style="margin-top:12px;max-width:70ch">Published list prices, US dollars per user a month on annual billing, checked {PRICES_CHECKED}. Where a vendor doesn’t publish a price, we say so.</p>
+        </div>
+        <div class="prices" data-reveal>
+          {priceRows.map((r) => (
+            <div class={`price card card--bold${r === ours ? ' price--ours' : ''}`}>
+              <h3 class="h3">{r.name}</h3>
+              <p class="price__big">{r.price}</p>
+              {r.priceNote && <p class="price__note">{r.priceNote}</p>}
+              <dl class="price__dl">
+                <dt>Translated captions</dt><dd>{r.captions}</dd>
+                <dt>Spoken translation</dt><dd>{r.voice}</dd>
+              </dl>
+              <p class="price__src">Source: {r.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel={s.url.startsWith('http') ? 'noopener' : undefined}>{s.label}</a></>)}</p>
+            </div>
+          ))}
+        </div>
+        <p class="muted" data-reveal style="margin-top:14px;font-size:14px">All five platforms side by side: <a href="/vs/#translation-pricing">the full translation pricing table</a>.</p>
+      </div>
+    </section>
+  )}
+
   <!-- WHY SWITCH -->
   <section class="section" style="padding-top:12px">
     <div class="container">
@@ -64,10 +121,65 @@ const { c } = Astro.props;
     </div>
   </section>
 
-  <Faq items={c.faq} title={`OllaSync vs ${c.name} — FAQ`} />
+  <!-- ALONGSIDE -->
+  <section class="section band" style="padding-block:40px">
+    <div class="container">
+      <div class="deep" data-reveal>
+        <div><span class="eyebrow-label">In practice</span><h2 class="h2" style="margin-top:12px;max-width:18ch">Running OllaSync alongside {c.name}</h2></div>
+        <div class="deep__body">{c.alongside.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-label">How it works</span>
+        <h2 class="h2" style="margin-top:12px">A translated meeting in four steps</h2>
+      </div>
+      <ol class="steps" data-reveal>
+        {steps.map((s, i) => (
+          <li class="card card--bold">
+            <span class="steps__n">{i + 1}</span>
+            <div class="card__icon"><Icon name={s.icon} size={20} /></div>
+            <h3 class="h3">{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="muted" data-reveal style="margin-top:16px;font-size:15px">More detail: <a href="/features/live-translation/">live voice translation</a> · <a href="/features/live-captions/">translated captions</a> · <a href="/features/ai/">AI meeting notes</a> · <a href="/pricing/">pricing</a></p>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-label">Languages</span>
+        <h2 class="h2" style="margin-top:12px">{LANG_COUNT} languages, chosen by each listener</h2>
+      </div>
+      <div class="explore" data-reveal>
+        {LANGUAGES.filter((l) => l.code !== 'en').map((l) => <a href={`/languages/${l.code}/`} class="chip explore__chip" lang={l.code}>{l.native} <span class="explore__en">{l.name}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="fair panel" data-reveal>
+        <span class="badge-soft">Honest limits</span>
+        <h2 class="h3" style="margin-top:14px">What to know before you move meetings from {c.name}</h2>
+        <ul class="limits">{limits.map((l) => <li>{l}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title={`OllaSync vs ${c.name} — FAQ`} />
   <Cta
-    title={`Move your confidential meetings off ${c.name}.`}
-    sub="Keep the one-click experience your team expects — with live translation, AI notes and end-to-end encryption. Start free, or book a demo."
+    title={`Translate your ${c.name} meetings into ${LANG_COUNT} languages.`}
+    sub="Keep the one-click experience your team expects, with live translation, AI notes and optional end-to-end encryption. Start free, or book a demo."
     primary={{ label: 'Start free', href: SITE.appUrl }}
     secondary={{ label: 'Book a demo', href: '/contact' }}
   />
@@ -78,5 +190,27 @@ const { c } = Astro.props;
   .switch-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
   .switch-list li { display: flex; gap: 13px; align-items: flex-start; font-size: 15px; color: var(--ink-2); }
   .switch-list .tick { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--teal-150); flex: none; margin-top: 1px; }
-  @media (max-width: 760px) { .switch-list { grid-template-columns: 1fr; } }
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .price { display: grid; gap: 8px; align-content: start; }
+  .price--ours { box-shadow: 6px 6px 0 var(--blue); }
+  .price__big { margin: 0; font-size: 34px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  .price__note { margin: 0; color: var(--muted); font-size: 14px; }
+  .price__dl { display: grid; gap: 4px; margin: 8px 0 0; font-size: 15px; }
+  .price__dl dt { font-weight: 700; color: var(--ink); margin-top: 6px; }
+  .price__dl dd { margin: 0; color: var(--ink-2); }
+  .price__src { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .price__src a, .section a:not(.btn):not(.chip):not(.card) { color: var(--blue); }
+  .band { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .deep { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: start; }
+  .deep__body { display: grid; gap: 14px; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+  .deep__body p { margin: 0; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: none; }
+  .steps li { position: relative; }
+  .steps__n { position: absolute; top: 14px; right: 16px; font-size: 28px; font-weight: 900; color: var(--line-2); }
+  .explore { display: flex; flex-wrap: wrap; gap: 10px; }
+  .explore__chip { padding: 9px 15px; font-size: 14px; }
+  .explore__en { color: var(--muted-2); font-size: 12px; margin-left: 4px; }
+  .limits { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; max-width: 80ch; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .switch-list, .prices, .steps { grid-template-columns: 1fr; } .deep { grid-template-columns: 1fr; gap: 16px; } }
 </style>
