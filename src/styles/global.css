@@ -69,6 +69,10 @@
   --sh-btn:   0 10px 24px rgba(31, 79, 216, .22), inset 0 1px 0 rgba(255, 255, 255, .22);
   --sh-card:  0 1px 2px rgba(0, 0, 0, .04), 0 18px 44px -30px rgba(0, 0, 0, .22);
   --sh-float: 0 2px 4px rgba(0, 0, 0, .04), 0 34px 70px -34px rgba(0, 0, 0, .28);
+  /* hard offset shadows, no blur — the networkershome.com look (buttons 3px, bold cards 4px) */
+  --sh-hard:    3px 3px 0 var(--ink);
+  --sh-hard-lg: 4px 4px 0 var(--ink);
+  --r-bold: 12px;
 
   /* ---- layout ---- */
   /* ~80% of a 1920 viewport once padding is removed (1600 - 56 = 1544 = 80.4%). The old 1280
@@ -159,13 +163,16 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
   border: 1.5px solid transparent; transition: transform var(--dur) ease, background var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease;
   white-space: nowrap;
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: scale(0.98); }
-.btn-primary { color: #fff; background: var(--red); border-color: var(--red-dark); box-shadow: 0 8px 20px rgba(218, 41, 28, .24); }
-.btn-primary:hover { color: #fff; background: var(--red-dark); box-shadow: 0 12px 26px rgba(218, 41, 28, .3); }
-.btn-ghost { color: var(--ink); background: #fff; border-color: var(--line-strong); }
-.btn-ghost:hover { color: var(--blue); background: var(--bg-2); border-color: var(--violet-300); }
-.btn-sm { padding: 9px 15px; font-size: 14px; border-radius: var(--r-sm); }
+/* Light neo-brutalist (2026-11-30, after networkershome.com): 2px ink outline and a hard offset shadow, no blur.
+   Hover lifts the button off its shadow; press pushes it into it. */
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-primary { color: #fff; background: var(--red); border: 2px solid var(--ink); box-shadow: var(--sh-hard); }
+.btn-primary:hover { color: #fff; background: var(--red-dark); box-shadow: var(--sh-hard-lg); }
+.btn-ghost { color: var(--ink); background: #fff; border: 2px solid var(--ink); box-shadow: var(--sh-hard); }
+.btn-ghost:hover { color: var(--blue); background: #fff; box-shadow: var(--sh-hard-lg); }
+.btn-sm { padding: 8px 14px; font-size: 14px; border-radius: var(--r-sm); box-shadow: 2px 2px 0 var(--ink); }
+.btn-sm:hover { box-shadow: 3px 3px 0 var(--ink); }
 .btn .arrow { opacity: .8; transition: transform var(--dur) ease; }
 .btn:hover .arrow { transform: translateX(3px); }
 
@@ -179,6 +186,10 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
   transition: border-color var(--dur) ease, transform var(--dur) ease;
 }
 .card--hover:hover { border-color: var(--violet-300); transform: translateY(-3px); }
+/* Bold card: key blocks only (pricing tiers, homepage benefits and capabilities, steps, CTA). Everything else keeps
+   the thin border so the brutalist accent stays light. */
+.card--bold { border: 2px solid var(--ink); border-radius: var(--r-bold); box-shadow: var(--sh-hard-lg); }
+.card--bold.card--hover:hover, a.card--bold:hover { border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 .card__icon {
   /* filled dark square badge, as NH uses on its three cards */
   display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px;
@@ -280,6 +291,28 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.03em; font-weight: 700; te
   position: absolute; inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 .5H40M.5 0V40' fill='none' stroke='%23000' stroke-opacity='.045'/%3E%3C/svg%3E");
   background-size: var(--grid-cell) var(--grid-cell);
+}
+
+/* Graph-paper hero: an opaque band over the page grid with stronger, blue-tinted 40px squares. Same SVG-tile
+   technique as the page grid (no gradients). */
+.graph {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 .5H40M.5 0V40' fill='none' stroke='%231f4fd8' stroke-opacity='.09'/%3E%3C/svg%3E");
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-attachment: fixed; /* pinned to the viewport like the page grid, so the squares line up at the seam */
+}
+
+/* Big-number stats row, ruled top and bottom in ink (components/Stats.astro) */
+.stats { border-block: 2px solid var(--ink); background: var(--bg); }
+.stats__row { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+.stats__i { padding: 22px 20px; border-left: 1px solid var(--line-2); }
+.stats__i:first-child { border-left: 0; }
+.stats__n { display: block; font-size: clamp(30px, 3.4vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+.stats__l { display: block; margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 900px) {
+  .stats__row { grid-template-columns: repeat(3, 1fr); }
+  .stats__i:nth-child(3n + 1) { border-left: 0; }
+  .stats__i:nth-child(n + 4) { border-top: 1px solid var(--line-2); }
 }
 
 @keyframes auroraA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8%, 6%) scale(1.15); } 100% { transform: translate(0, 0) scale(1); } }

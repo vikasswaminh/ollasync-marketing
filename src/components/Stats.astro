@@ -1,0 +1,19 @@
+---
+// Big-number stats row (networkershome.com style). Every number is a product fact (content-engine/product-facts.json)
+// or comes from src/data — never usage or customer counts we cannot source.
+import { LANG_COUNT, LANGS_PER_SESSION } from '../data/languages';
+
+const stats = [
+  { n: String(LANG_COUNT), l: 'Languages' },
+  { n: String(LANGS_PER_SESSION), l: 'Per meeting' },
+  { n: '4K', l: 'Video' },
+  { n: '100', l: 'People per meeting' },
+  { n: '50', l: 'People on Free' },
+  { n: '0', l: 'Downloads needed' },
+];
+---
+<section class="stats" aria-label="OllaSync in numbers">
+  <ul class="container--wide stats__row">
+    {stats.map((s) => <li class="stats__i"><strong class="stats__n">{s.n}</strong><span class="stats__l">{s.l}</span></li>)}
+  </ul>
+</section>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import HeroStage from '../components/HeroStage.astro';
 import Customers from '../components/Customers.astro';
+import Stats from '../components/Stats.astro';
 import FloatingCta from '../components/FloatingCta.astro';
 import { SITE } from '../consts';
 import { getCollection } from 'astro:content';
@@ -75,7 +76,7 @@ const homeSchema = {
 <Base title={title} description={description} schema={homeSchema}>
 
   <!-- ── HERO ─────────────────────────────────────────────── -->
-  <section class="section hero-s" id="product">
+  <section class="section hero-s graph" id="product">
     <div class="container hero-copy">
       <span class="hero-pill" data-reveal><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Live translate <span class="hero-pill__dot" aria-hidden="true"></span></span>
       <h1 class="display hero-h1" data-reveal>Meet beyond <span class="accent-text">language.</span></h1>
@@ -99,6 +100,8 @@ const homeSchema = {
     </div>
 
   </section>
+
+  <Stats />
 
   <!-- ── OUR CUSTOMERS ────────────────────────────────────── -->
   <Customers />
@@ -133,7 +136,7 @@ const homeSchema = {
   <section class="section">
     <div class="container ben">
       {benefits.map((b) => (
-        <article class="card ben__item" data-reveal>
+        <article class="card card--bold ben__item" data-reveal>
           <span class="ben__n mono">{b.n}</span>
           <span class="ben__theme">{b.theme}</span>
           <h3 class="h3">{b.head}</h3>
@@ -180,7 +183,7 @@ const homeSchema = {
       </div>
       <div class="caps" data-reveal>
         {capabilities.map((c) => (
-          <div class="card caps__i">
+          <div class="card card--bold caps__i">
             <span class="card__icon"><Icon name={c.icon} size={19} /></span>
             <h3 class="h3" style="font-size:17px">{c.title}</h3>
             <p class="muted" style="font-size:14px">{c.copy}</p>

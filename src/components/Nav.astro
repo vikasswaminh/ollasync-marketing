@@ -11,7 +11,7 @@ const isActive = (g: typeof NAV[number]) => {
 ---
 <a class="annbar" href={SITE.appUrl}>
   <span class="annbar__inner">
-    <span class="annbar__item">Live translated voice in {LANG_COUNT} languages — free for up to 50 people →</span>
+    <span class="annbar__item"><span class="annbar__new">NEW</span> Live translated voice in {LANG_COUNT} languages — free for up to 50 people →</span>
   </span>
 </a>
 
@@ -60,12 +60,12 @@ const isActive = (g: typeof NAV[number]) => {
 </header>
 
 <style>
-  /* Full-bleed announcement bar: solid near-black (no gradients on the site) */
+  /* Full-bleed announcement bar: solid blue with a white NEW pill, as networkershome.com (no gradients on the site) */
   .annbar {
     position: relative;
     display: block;
-    background: #08080c;
-    color: #f1f3f7;
+    background: var(--blue);
+    color: #ffffff;
     text-align: center;
     padding: 10px 16px;
     font-size: 12.5px;
@@ -73,14 +73,23 @@ const isActive = (g: typeof NAV[number]) => {
     letter-spacing: .04em;
     overflow: hidden;
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, .12);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 4px 16px rgba(0, 0, 0, .45);
+    border-bottom: 2px solid var(--ink);
   }
-
 
   .annbar:hover {
     color: #ffffff;
-    background: #000000;
+    background: var(--blue-dark);
+  }
+
+  .annbar__new {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
   }
 
 
