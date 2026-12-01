@@ -41,7 +41,7 @@ const isActive = (g: typeof NAV[number]) => {
       <a href={SITE.appUrl} class="btn-ghost btn btn-sm">Log in</a>
       <a href={SITE.appUrl} class="btn btn-primary btn-sm">Start free <span class="arrow">→</span></a>
       <button class="nav__toggle btn-ghost btn btn-sm" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <Icon name="layers" size={18} />
+        <Icon name="menu" size={20} />
       </button>
     </div>
   </div>
@@ -115,16 +115,17 @@ const isActive = (g: typeof NAV[number]) => {
 
   @media (max-width: 768px) {
     .annbar {
-      font-size: 11.5px;
+      font-size: 12.5px;
       padding: 8px 12px;
     }
   }
 
   @media (max-width: 520px) {
     .annbar {
-      font-size: 11px;
-      padding: 7px 10px;
+      font-size: 12.5px;
+      padding: 8px 12px;
     }
+    .annbar__new { font-size: 11px; }
   }
 
   .nav__mobile { border-top: 1px solid var(--line); background: rgba(255,255,255,.97); backdrop-filter: blur(14px); padding-block: 14px; }

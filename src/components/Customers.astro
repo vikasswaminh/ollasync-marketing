@@ -263,11 +263,13 @@ import { CUSTOMERS } from '../data/customers';
   /* ── OUR CUSTOMERS GRID ── */
   .customer-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-top: 10px;
   }
   .customer-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -285,6 +287,7 @@ import { CUSTOMERS } from '../data/customers';
     border-color: var(--violet-300);
   }
   .customer-card__header {
+    flex-wrap: wrap;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -381,7 +384,7 @@ import { CUSTOMERS } from '../data/customers';
   /* ── RESPONSIVE ADAPTATIONS ── */
   @media (max-width: 1200px) {
     .customer-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .customer-strip__logos {
       justify-content: flex-start;
@@ -390,8 +393,9 @@ import { CUSTOMERS } from '../data/customers';
 
   @media (max-width: 640px) {
     .customer-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+    .customer-card { padding: 20px; }
     .customer-strip {
       flex-direction: column;
       align-items: flex-start;

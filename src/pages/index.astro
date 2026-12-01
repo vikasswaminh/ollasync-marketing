@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import homeHero from '../assets/home-hero.webp';
+import homeHeroTall from '../assets/home-hero-portrait.webp';
 import Customers from '../components/Customers.astro';
 import Stats from '../components/Stats.astro';
 import FloatingCta from '../components/FloatingCta.astro';
@@ -93,6 +94,8 @@ const zoomFaq = [
   { q: 'Do guests need to download an app, like with Zoom?', a: 'No. Participants join from a link in a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
   { q: 'Can we keep Zoom and use OllaSync alongside it?', a: 'Yes. Keep Zoom for internal calls and use OllaSync for meetings where people speak different languages — client calls, training and cross-border teams.' },
 ];
+// Phones get the portrait cut of the same creative: the 16:9 one shrinks its text below reading size at 360px.
+const heroTall = await getImage({ src: homeHeroTall, widths: [540, 810, 1080], format: 'webp', quality: 82 });
 const homeSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -132,7 +135,10 @@ const homeSchema = {
     <div class="container hero-stage">
       {/* Designer hero creative (marketing.networkershome.com, features set, 1920x1080). HeroStage.astro is kept for reuse. */}
       <figure class="hero-img">
+        <picture>
+        <source media="(max-width: 640px)" srcset={heroTall.srcSet.attribute} sizes="calc(100vw - 32px)" type="image/webp" width="1080" height="1350" />
         <Image src={homeHero} alt="OllaSync video meeting: a host speaks English while participants follow in Hindi, French, Spanish and Chinese, with free video meetings, translated captions, voice translation, AI meeting notes and local recording" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1200px" format="webp" quality={82} loading="eager" fetchpriority="high" />
+        </picture>
       </figure>
       {/* Every shipped language — the list IS src/data/languages.ts, never a bigger number. */}
       <div class="ribbon" id="languages" data-reveal aria-label={`${LANG_COUNT} live translation languages`}>
@@ -405,6 +411,9 @@ const homeSchema = {
   .ribbon__chip:hover { border-color: var(--violet-300); }
   .ribbon__chip b { font-weight: 700; color: var(--ink); }
   .ribbon__chip span { color: var(--muted-2); font-size: 11px; }
+  @media (max-width: 640px) {
+    .ribbon__chip { font-size: 13px; padding: 8px 12px; min-height: 36px; align-items: center; }
+  }
   .hero-strip span :global(svg) { flex: none; }
   .hero-strip span::before { display: none; }
   @media (prefers-reduced-motion: reduce) { .hero-pill .wave i { animation: none; height: 8px; } }
