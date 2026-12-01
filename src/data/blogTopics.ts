@@ -23,7 +23,7 @@ export const topics = {
       { slug: 'best-practices-for-multilingual-virtual-classrooms', reason: 'Design a better virtual classroom' },
       { slug: 'how-to-standardize-l-d-across-global-offices', reason: 'Coordinate learning across offices' },
     ],
-    product: { href: '/use-cases/global-workforce-training/', label: 'Explore global workforce training' },
+    product: { href: '/use-cases/trainers/', label: 'Explore live training' },
   },
   'secure-collaboration': {
     title: 'Secure collaboration',

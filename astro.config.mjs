@@ -28,6 +28,7 @@ const DYNAMIC_DATES = Object.fromEntries(Object.entries({
   'use-cases': ['src/pages/use-cases/[slug].astro', 'src/data/useCases.ts'],
   vs: ['src/pages/vs/[slug].astro', 'src/data/vs.ts'],
   languages: ['src/pages/languages/[code].astro', 'src/data/languages.ts'],
+  translate: ['src/pages/translate/[pair].astro', 'src/data/languagePairs.ts'],
 }).map(([dir, paths]) => [dir, lastChanged(paths)]));
 const BLOG_LIST_DATE = lastChanged(['src/content/blog', 'src/pages/blog', 'src/layouts/BlogPost.astro', 'src/data/blogTopics.ts']);
 const PAGE_DATES = (() => {

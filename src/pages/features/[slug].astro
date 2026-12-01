@@ -53,9 +53,9 @@ const schema = {
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow-label">How it works</span>
-          <h2 class="h2" style="margin-top:12px">Three steps, no setup per participant</h2>
+          <h2 class="h2" style="margin-top:12px">{f.stepsTitle || 'Three steps, no setup per participant'}</h2>
         </div>
-        <ol class="steps" data-reveal>
+        <ol class={'steps' + (f.steps.length === 4 ? ' steps--4' : '')} data-reveal>
           {f.steps.map((st, i) => (
             <li class="step card card--bold">
               <span class="step__n">{i + 1}</span>
@@ -87,6 +87,26 @@ const schema = {
     </div>
   </section>
 
+  {f.audiences && f.audiences.items.length > 0 && (
+    <section class="section" style="padding-top:12px">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow-label">Who it’s for</span>
+          <h2 class="h2" style="margin-top:12px">{f.audiences.title}</h2>
+        </div>
+        <div class="grid grid-3" data-reveal>
+          {f.audiences.items.map((a) => (
+            <div class="card">
+              <div class="card__icon"><Icon name={a.icon} size={20} /></div>
+              <h3 class="h3">{a.title}</h3>
+              <p>{a.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   {(f.sections || []).map((sec, i) => (
     <section class={"section" + (i % 2 === 0 ? ' band' : '')} style="padding-top:34px;padding-bottom:34px">
       <div class="container">
@@ -107,6 +127,34 @@ const schema = {
       </div>
     </section>
   ))}
+
+  {f.comparison && (
+    <section class="section" style="padding-top:34px">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow-label">{f.comparison.eyebrow}</span>
+          <h2 class="h2" style="margin-top:12px">{f.comparison.title}</h2>
+          {f.comparison.intro && <p class="lead" style="margin-top:12px;max-width:62ch">{f.comparison.intro}</p>}
+        </div>
+        <div class="cmp-wrap" data-reveal>
+          <table class="cmp">
+            <thead>
+              <tr>{f.comparison.columns.map((c, j) => <th scope="col" class={j === 1 ? 'cmp__us' : ''}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {f.comparison.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r[0]}</th>
+                  <td class="cmp__us">{r[1]}</td>
+                  <td>{r[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
 
   {/* The live-translation page carries the sourced Zoom / Teams / Meet / Webex comparison (data/vs.ts), since
       that is where "real-time meeting translation" searches land; /vs/ keeps the full brand comparisons. */}
@@ -173,6 +221,15 @@ const schema = {
     position: absolute; top: -14px; left: 18px; width: 30px; height: 30px; border-radius: 50%;
     display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 900; font-size: 13px; box-shadow: var(--sh-btn);
   }
+  .steps--4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1100px) { .steps--4 { grid-template-columns: repeat(2, 1fr); row-gap: 28px; } }
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .cmp { width: 100%; border-collapse: collapse; min-width: 560px; }
+  .cmp th, .cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+  .cmp thead th { font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-2); background: var(--bg-2); }
+  .cmp tbody th { font-weight: 600; }
+  .cmp td.cmp__us { background: var(--violet-050); }
   .deep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
   .deep__list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
   .deep__list li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
@@ -183,6 +240,6 @@ const schema = {
   .explore { display: flex; flex-wrap: wrap; gap: 12px; }
   .explore__chip { padding: 10px 16px; font-size: 14px; }
   .explore__chip:hover { border-color: var(--violet-300); color: var(--ink); }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .deep { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 900px) { .steps, .steps--4 { grid-template-columns: 1fr; } .deep { grid-template-columns: 1fr; gap: 16px; } }
   @media (max-width: 640px) { .secnote { flex-direction: column; } }
 </style>

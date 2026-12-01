@@ -6,12 +6,14 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
 import { LANGUAGES, LANG_COUNT, LANGS_PER_SESSION } from '../../data/languages';
+import { LANGUAGE_PAIRS } from '../../data/languagePairs';
 import { SITE } from '../../consts';
 
 const title = `${LANG_COUNT} Languages for Live Class Translation`; // + " · OllaSync" from the layout
 const description = `Every language OllaSync translates live. Learners pick captions or spoken audio per person, up to ${LANGS_PER_SESSION} languages in one session; you teach in English.`; // ≤ 160 — the full language list is on the page itself
 const global = LANGUAGES.filter((l) => l.region === 'global');
 const india = LANGUAGES.filter((l) => l.region === 'india');
+const pairs = LANGUAGES.filter((l) => l.code !== 'en');
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -69,6 +71,19 @@ const schema = {
     </div>
   </section>
 
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-label">Language pairs</span>
+        <h2 class="h2" style="margin-top:12px">English ↔ every language, both ways</h2>
+        <p class="lead" style="margin-top:12px;max-width:62ch">Each pair has its own page: where it comes up in meetings, example lines and tips for the people speaking.</p>
+      </div>
+      <div class="pairs" data-reveal>
+        {pairs.map((l) => <a href={`/translate/english-to-${LANGUAGE_PAIRS[l.code].slug}/`} class="chip pairs__chip">English ↔ {l.name} <span class="pairs__native" lang={l.code}>{l.native}</span></a>)}
+      </div>
+    </div>
+  </section>
+
   <section class="section band" style="padding-top:34px;padding-bottom:34px">
     <div class="container">
       <div class="deep" data-reveal>
@@ -90,5 +105,9 @@ const schema = {
   .lang__sample { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
   .deep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
   .band { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .pairs { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pairs__chip { padding: 10px 16px; font-size: 14px; text-decoration: none; }
+  .pairs__chip:hover { border-color: var(--violet-300); color: var(--ink); }
+  .pairs__native { color: var(--muted-2); font-size: 12px; margin-left: 4px; }
   @media (max-width: 900px) { .deep { grid-template-columns: 1fr; gap: 16px; } }
 </style>

@@ -9,6 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
 import { LANGUAGES, LANG_COUNT, LANGS_PER_SESSION } from '../../data/languages';
 import { LANGUAGE_PAGES, EXAMPLE_LINES } from '../../data/languagePages';
+import { LANGUAGE_PAIRS } from '../../data/languagePairs';
 import { SITE } from '../../consts';
 
 export function getStaticPaths() {
@@ -21,6 +22,7 @@ const description = `Teach in English while learners follow in ${l.name} (${l.na
 const others = LANGUAGES.filter((x) => x.code !== l.code && x.code !== 'en');
 const page = LANGUAGE_PAGES[l.code];
 if (!page) throw new Error(`data/languagePages.ts has no entry for ${l.code}`);
+const pairHref = `/translate/english-to-${LANGUAGE_PAIRS[l.code].slug}/`;
 const faq = [
   { q: `Do my learners need to set anything up to hear ${l.name}?`, a: `No. They join from the link in a browser, open the Captions menu and pick ${l.name} — captions, with spoken audio as an extra toggle. You keep teaching in your language.` },
   { q: `Can some learners pick ${l.name} while others pick a different language?`, a: `Yes. Each learner chooses independently; one live session runs up to ${LANGS_PER_SESSION} different languages at the same time.` },
@@ -82,6 +84,7 @@ const schema = {
           </tbody>
         </table>
         <p class="lines__note">Example translations written for this page. Live output follows how the speaker phrases each sentence.</p>
+        <p class="lines__pair"><a class="inline" href={pairHref}>English ↔ {l.name} live translation for meetings →</a></p>
       </div>
     </div>
   </section>
@@ -153,6 +156,7 @@ const schema = {
   .lines__t td[lang] { font-size: 18px; font-weight: 700; color: var(--ink); }
   .lines__t td[dir="rtl"] { text-align: right; }
   .lines__note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .lines__pair { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
   .inline { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   .band { background: var(--bg-2); border-block: 1px solid var(--line); }
   .explore { display: flex; flex-wrap: wrap; gap: 12px; }

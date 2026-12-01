@@ -1,0 +1,188 @@
+---
+// One page per language pair: /translate/english-to-<slug>/. The pair-specific copy (intro, scenarios, tips,
+// example lines, FAQ) lives in data/languagePairs.ts; this template holds only statements from
+// content-engine/product-facts.json — both directions (F28), a beat behind (F04), machine translation not certified
+// interpretation (F05), up to 5 languages (F02), plans and limits (F20/F22), guests join from a link (F08).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { LANGUAGES, LANGS_PER_SESSION } from '../../data/languages';
+import { LANGUAGE_PAIRS } from '../../data/languagePairs';
+import { SITE } from '../../consts';
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code !== 'en').map((l) => {
+    const pair = LANGUAGE_PAIRS[l.code];
+    if (!pair) throw new Error(`data/languagePairs.ts has no entry for ${l.code}`);
+    return { params: { pair: `english-to-${pair.slug}` }, props: { l, pair } };
+  });
+}
+const { l, pair } = Astro.props;
+const name = l.name;
+const dir = l.rtl ? 'rtl' : undefined;
+// + " · OllaSync" from the layout; the long form fits names up to 8 letters, the rest take the short form.
+const longTitle = `English to ${name} Live Translation for Meetings`;
+const title = longTitle.length <= 49 ? longTitle : `English to ${name} Live Meeting Translation`;
+const longDescription = `Live English to ${name} translation for meetings: ${name} captions and spoken voice, and ${name} speakers heard in English. Both ways, in the browser.`;
+const description = longDescription.length <= 158 ? longDescription : longDescription.replace('in the browser', 'in a browser'); // 140–158 for every name
+const others = LANGUAGES.filter((x) => x.code !== 'en' && x.code !== l.code);
+const faq = [
+  ...pair.faq,
+  { q: 'Do guests need an account or a paid seat?', a: 'No. Guests join from the meeting link in a modern browser on desktop or mobile, with nothing to install and no account. Only the people who host need a seat: Free is $0, Pro is $5 and Business is $19 per seat a month, or $3.50 and $13 a month billed annually.' },
+  { q: 'How far behind the speaker is the translation?', a: 'A beat behind, like listening through an interpreter. Captions appear as soon as someone starts speaking and refine as the sentence completes; the spoken translation follows the speaker in the same way. Short, complete sentences and a good headset microphone help most.' },
+];
+const pageUrl = new URL(`/translate/english-to-${pair.slug}/`, SITE.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `English to ${name} live translation for meetings`,
+  serviceType: 'Real-time voice translation for meetings and live training',
+  description,
+  url: pageUrl,
+  provider: { '@type': 'Organization', name: 'OllaSync' },
+  availableLanguage: ['English', name],
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHero
+    eyebrow="Language pair"
+    eyebrowIcon="globe"
+    crumbs={[{ label: 'Languages', href: '/languages/' }, { label: name, href: `/languages/${l.code}/` }, { label: `English ↔ ${name}` }]}
+    title={`English to ${name}`}
+    titleAccent="live translation for meetings."
+    lead={pair.intro}
+  >
+    <div class="hero__cta" data-reveal style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px">
+      <a href={SITE.appUrl} class="btn btn-primary">Start free <span class="arrow">→</span></a>
+      <a href="/features/live-translation/" class="btn btn-ghost">How live translation works</a>
+    </div>
+  </PageHero>
+
+  <section class="section" style="padding-top:34px">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-label">Both directions</span>
+        <h2 class="h2" style="margin-top:12px">How English ↔ {name} works in a meeting</h2>
+      </div>
+      <div class="grid grid-3" data-reveal>
+        <div class="card"><div class="card__icon"><Icon name="cc" size={20} /></div><h3 class="h3">English → {name}</h3><p>The host speaks English as usual. Each {name} speaker picks {name} for themselves and reads captions in <span lang={l.code} dir={dir}>{l.native}</span>, hears a spoken {name} voice, or both.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="mic" size={20} /></div><h3 class="h3">{name} → English</h3><p>A {name} speaker answers in {name}. Everyone who chose English reads English captions or hears English a beat later. Nobody switches language for anyone else — the host included.</p></div>
+        <div class="card"><div class="card__icon"><Icon name="users" size={20} /></div><h3 class="h3">Join from a link</h3><p>Everyone joins in a modern browser on desktop or mobile. Nothing to install, and invited guests need no account.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="lines card card--bold" data-reveal>
+        <h2 class="h3">Six meeting lines in English and {name}</h2>
+        <table class="lines__t">
+          <thead><tr><th scope="col">English</th><th scope="col" class:list={[{ rtl: l.rtl }]}>{name} · <span lang={l.code}>{l.native}</span></th></tr></thead>
+          <tbody>
+            {pair.lines.map((line) => (
+              <tr><td lang="en">{line.en}</td><td class="xx" lang={l.code} dir={dir}>{line.xx}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="lines__note">Example translations written for this page. Live output follows how each speaker phrases the sentence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="split" data-reveal>
+        <div>
+          <span class="eyebrow-label">Where it comes up</span>
+          <h2 class="h2" style="margin-top:12px">Meetings that need English and {name}</h2>
+          <ul class="check-list" style="margin-top:20px">
+            {pair.scenarios.map((s) => <li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{s}</li>)}
+          </ul>
+        </div>
+        <div>
+          <span class="eyebrow-label">Tips</span>
+          <h2 class="h2" style="margin-top:12px">For a smoother English ↔ {name} meeting</h2>
+          <ol class="tips">
+            {pair.tips.map((t) => <li>{t}</li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-label">Plans</span>
+        <h2 class="h2" style="margin-top:12px">What’s included for {name}</h2>
+        <p class="lead" style="margin-top:12px;max-width:62ch">Translated {name} captions are on every plan, Free included. Spoken {name} is included by the hour. Guests need no seat.</p>
+      </div>
+      <div class="grid grid-3" data-reveal>
+        <div class="card plan"><h3 class="h3">Free · $0</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>4 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>30-minute meetings, up to 50 people</li></ul></div>
+        <div class="card plan"><h3 class="h3">Pro · $5 per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>20 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 100 people</li></ul><p class="plan__note">$3.50 billed annually</p></div>
+        <div class="card plan"><h3 class="h3">Business · $19 per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited spoken translation</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 100 people</li></ul><p class="plan__note">$13 billed annually</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px;font-size:14px"><a class="inline" href="/pricing/">Full pricing</a> · <a class="inline" href="/vs/#translation-pricing">what other platforms charge for translation</a></p>
+    </div>
+  </section>
+
+  <section class="section band" style="padding-top:34px;padding-bottom:34px">
+    <div class="container">
+      <div class="deep" data-reveal>
+        <div><span class="eyebrow-label">Honest limits</span><h2 class="h2" style="margin-top:12px;max-width:20ch">What English ↔ {name} translation isn’t.</h2></div>
+        <ul class="limits">
+          <li><strong>Not certified interpretation.</strong> It is machine translation of live speech — excellent for following a meeting, not a substitute for a certified interpreter in legal or medical settings.</li>
+          <li><strong>A beat behind.</strong> Like listening through an interpreter; captions appear immediately and refine as each sentence completes.</li>
+          <li><strong>Up to {LANGS_PER_SESSION} languages per meeting.</strong> {name} and English count as two.</li>
+          <li><strong>Meetings, not webinars.</strong> Meetings hold up to 100 people; webinars and large broadcast events are not offered.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title={`English ↔ ${name} — questions`} />
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="muted" data-reveal style="font-size:15px">More on {name}: <a class="inline" href={`/languages/${l.code}/`}>{name} live translation</a> · <a class="inline" href="/features/live-translation/">how live translation works</a> · <a class="inline" href="/pricing/">pricing</a> · <a class="inline" href="/vs/zoom/">OllaSync vs Zoom</a></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 class="h3">Other language pairs</h2></div>
+      <div class="explore" data-reveal>
+        {others.map((o) => <a href={`/translate/english-to-${LANGUAGE_PAIRS[o.code].slug}/`} class="chip explore__chip">English ↔ {o.name} <span class="explore__en" lang={o.code}>{o.native}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .lines__t { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 16px; table-layout: fixed; }
+  .lines__t th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 12px 8px 0; border-bottom: 2px solid var(--ink); }
+  .lines__t th.rtl { text-align: right; }
+  .lines__t td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); width: 50%; overflow-wrap: anywhere; }
+  .lines__t td.xx { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .lines__t td[dir="rtl"] { text-align: right; padding: 12px 0 12px 12px; }
+  .lines__note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .tips { margin: 20px 0 0; padding-left: 22px; display: grid; gap: 12px; color: var(--ink-2); font-size: 15px; }
+  .tips li::marker { color: var(--blue); font-weight: 800; }
+  .plan .check-list { margin-top: 12px; }
+  .plan__note { margin-top: 10px; font-size: 13px; }
+  .limits { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--ink-2); font-size: 15px; max-width: 62ch; }
+  .limits strong { color: var(--ink); }
+  .inline { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .band { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .deep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
+  .explore { display: flex; flex-wrap: wrap; gap: 12px; }
+  .explore__chip { padding: 10px 16px; font-size: 14px; }
+  .explore__chip:hover { border-color: var(--violet-300); color: var(--ink); }
+  .explore__en { color: var(--muted-2); font-size: 12px; margin-left: 4px; }
+  @media (max-width: 900px) { .deep, .split { grid-template-columns: 1fr; gap: 24px; } }
+</style>
