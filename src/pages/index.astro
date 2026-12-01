@@ -92,8 +92,6 @@ const zoomFaq = [
   { q: 'Do guests need to download an app, like with Zoom?', a: 'No. Participants join from a link in a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
   { q: 'Can we keep Zoom and use OllaSync alongside it?', a: 'Yes. Keep Zoom for internal calls and use OllaSync for meetings where people speak different languages — client calls, training and cross-border teams.' },
 ];
-// Landscape link-share creative for the home page (LinkedIn/Facebook 1.91:1); other pages keep SITE.shareImage.
-const homeShare = { src: '/og-ollasync-home.jpg?v=1', width: 1200, height: 630, alt: SITE.shareImage.alt };
 const homeSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -111,7 +109,7 @@ const homeSchema = {
   url: SITE.url,
 };
 ---
-<Base title={title} description={description} schema={homeSchema} shareImage={homeShare}>
+<Base title={title} description={description} schema={homeSchema}>
 
   <!-- ── HERO ─────────────────────────────────────────────── -->
   <section class="section hero-s graph" id="product">
