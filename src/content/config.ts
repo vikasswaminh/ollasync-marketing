@@ -40,6 +40,10 @@ const blog = defineCollection({
       .default([]),
     /** explicit related-post slugs (shown first in "Related reading"; older posts gain one when a new post links them) */
     related: z.array(z.string()).default([]),
+    /** question/answer pairs shown as an FAQ section and emitted as FAQPage JSON-LD */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** for ranked lists ("top 10 …"): the items in order, emitted as ItemList JSON-LD; url may be external or a site path */
+    itemList: z.array(z.object({ name: z.string(), url: z.string().optional() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

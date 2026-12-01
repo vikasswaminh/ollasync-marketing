@@ -59,8 +59,12 @@ const schema = {
   publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: new URL('/logo.png', SITE.url).href } },
   mainEntityOfPage: new URL(`/blog/${post.slug}/`, SITE.url).href, // the canonical form (directory URLs end with a slash)
 };
+// Optional frontmatter blocks: an FAQ (rendered under the article) and, for ranked lists, the items in order.
+const faqSchema = d.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
+const listSchema = d.itemList.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: d.title, itemListOrder: 'https://schema.org/ItemListOrderAscending', numberOfItems: d.itemList.length, itemListElement: d.itemList.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, ...(it.url ? { url: new URL(it.url, SITE.url).href } : {}) })) } : null;
+const schemas = [schema, faqSchema, listSchema].filter(Boolean) as object[];
 ---
-<Base title={d.title} description={d.description} ogType="article" ogImage={cover} schema={schema}>
+<Base title={d.title} description={d.description} ogType="article" ogImage={cover} schema={schemas}>
   <article class="post">
     <header class="post__head section" style="padding-block:40px 8px">
       <div class="container">
@@ -167,6 +171,14 @@ const schema = {
         <div class="prose-post">
           <slot />
         </div>
+        {d.faq.length > 0 && (
+          <section class="post-faq" aria-labelledby="post-faq-h">
+            <h2 id="post-faq-h">Frequently asked questions</h2>
+            {d.faq.map((f) => (
+              <details class="post-faq__i"><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </section>
+        )}
         {topic && (
           <p class="post__topic-link">Explore more in <a href={`/blog/topics/${topic}/`}>{topics[topic].title}</a> and <a href={topics[topic].product.href}>{topics[topic].product.label.toLowerCase()}</a>.</p>
         )}
@@ -319,6 +331,11 @@ const schema = {
   .takeaways li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
   .takeaways .tick { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--teal-150); flex: none; margin-top: 2px; }
 
+  .post-faq { margin-top: 40px; border-top: 2px solid var(--ink); padding-top: 24px; }
+  .post-faq h2 { font-size: 22px; color: var(--ink); margin-bottom: 12px; }
+  .post-faq__i { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .post-faq__i summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 16.5px; }
+  .post-faq__i p { margin: 10px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
   .sources { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
   .sources h2 { font-size: 20px; color: var(--ink); }
   .sources ol { padding-left: 20px; display: grid; gap: 8px; margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }
