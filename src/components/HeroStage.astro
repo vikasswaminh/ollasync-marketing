@@ -136,7 +136,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 
   .lr__lang { position: absolute; left: 6px; top: 6px; padding: 3px 9px; border-radius: var(--r-pill); background: #fff; border: 1.5px solid var(--ink); font-size: 12px; color: var(--ink); }
   .lr__lang b { font-weight: 800; }
   /* speech bubble with a tail pointing up at the face (flat fill, border-drawn tail — no gradients) */
-  .lr__line { position: relative; margin: 12px 0 0; padding: 9px 11px; border-radius: var(--r-sm); background: var(--tint-blue); border: 1.5px solid var(--violet-300); font-size: 16.5px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+  .lr__line { position: relative; margin: 12px 0 0; padding: 9px 11px; border-radius: var(--r-sm); background: var(--tint-blue); border: 1.5px solid var(--violet-300); font-size: 16.5px; font-weight: 400; line-height: 1.3; color: var(--ink); }
   .lr__line::before { content: ""; position: absolute; top: -8px; left: 16px; border: 7px solid transparent; border-top: 0; border-bottom: 8px solid var(--violet-300); }
   .lr__line[dir='rtl']::before { left: auto; right: 16px; }
   .lr__mode { align-self: end; display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
