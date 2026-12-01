@@ -47,7 +47,7 @@ export const COMPETITORS: Competitor[] = [
   {
     slug: 'zoom',
     name: 'Zoom',
-    metaTitle: 'Zoom Alternative for Online Classes — OllaSync vs Zoom',
+    metaTitle: 'A Zoom Alternative Built for Teaching', // matches the anchor text networkershome.com links with
     metaDescription:
       'Looking for a Zoom alternative for teaching? OllaSync adds live voice translation, AI class notes and optional end-to-end encryption to browser meetings.',
     eyebrow: 'OllaSync vs Zoom',
