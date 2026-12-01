@@ -34,10 +34,10 @@ export const FEATURES: Feature[] = [
     slug: 'live-translation',
     icon: 'globe',
     label: 'Live translation',
-    metaTitle: 'Real-Time Meeting Translation: Voice & Captions',
+    metaTitle: 'Live Translation App for Real-Time Meetings',
     metaDescription: `Live AI translation built into the video meeting: each participant hears the speaker in their own language or reads translated captions. ${LANG_COUNT} languages, no bot, no add-on.`,
     eyebrow: 'Real-time translation',
-    title: 'Speak once.',
+    title: 'Live translation: speak once.',
     titleAccent: 'Everyone hears their own language.',
     lead: `Real-time AI voice translation built into the meeting itself — not a bot and not an add-on. Each participant picks a language and reads translated captions or also hears it spoken, independently, while you talk exactly as you do today. ${LANG_COUNT} languages, including ten Indian languages.`,
     steps: [
@@ -79,10 +79,10 @@ export const FEATURES: Feature[] = [
     slug: 'live-captions',
     icon: 'doc',
     label: 'Live captions',
-    metaTitle: 'Live Translated Captions for Video Meetings',
+    metaTitle: 'Live Captions for Video Meetings, Translated',
     metaDescription: 'Real-time captions for every meeting participant: read the speaker’s own language, or translated captions in yours. Per-person choice, in the browser, no download.',
     eyebrow: 'Live captions',
-    title: 'Every word on screen,',
+    title: 'Live captions for every word,',
     titleAccent: 'in the language each person reads',
     lead: 'Live captions run continuously while people talk. Each participant can read the original language for accessibility or switch to translated captions — independently, from the same menu.',
     steps: [
@@ -150,7 +150,7 @@ export const FEATURES: Feature[] = [
     slug: 'video-meetings',
     icon: 'video',
     label: 'Video meetings',
-    metaTitle: '4K Video Meetings in Your Browser, No Download',
+    metaTitle: 'Video Conferencing App in Your Browser, Up to 4K',
     metaDescription:
       'Browser video meetings in up to 4K with screen sharing, whiteboard, breakout rooms, background blur and full host controls. Guests join from a link; encryption optional.',
     eyebrow: 'Video meetings',
@@ -160,7 +160,7 @@ export const FEATURES: Feature[] = [
       { title: 'Run it with the tools in the room', body: 'Screen share, whiteboard, breakouts — and live translation for every participant.' },
     ],
     related: ['live-translation', 'live-captions', 'recordings', 'ai'],
-    title: '4K video meetings,',
+    title: 'A 4K video conferencing app,',
     titleAccent: 'straight from the browser',
     lead: 'One-click, no-download meetings with video up to 4K, studio-grade audio and everything a real meeting needs — screen share, whiteboard, breakouts and full host controls. Encrypted in transit, with end-to-end encryption available per meeting.',
     capabilities: [
@@ -186,7 +186,7 @@ export const FEATURES: Feature[] = [
     slug: 'ai',
     icon: 'sparkles',
     label: 'AI meeting notes',
-    metaTitle: 'AI Meeting Notes — Summaries & Action Items',
+    metaTitle: 'AI Meeting Notes: Summaries & Action Items',
     metaDescription:
       'AI meeting notes built into OllaSync: transcripts, summaries and action items from your recorded meetings, plus an assistant you can ask. No note-taking bot joins the call.',
     eyebrow: 'AI meeting notes',
@@ -196,8 +196,8 @@ export const FEATURES: Feature[] = [
       { title: 'Share it or ask it', body: 'Send the notes to everyone invited, or ask questions about what was said and get answers grounded in the transcript.' },
     ],
     related: ['recordings', 'live-captions', 'live-translation'],
-    title: 'Meet now, get the',
-    titleAccent: 'notes and context after',
+    title: 'AI meeting notes',
+    titleAccent: 'from every recorded meeting',
     lead: 'Record a meeting and OllaSync turns it into a transcript, a clean summary and a list of action items — then lets you ask questions about what was said. No note-taking bot joins your call: the AI works after the meeting, on the recordings your workspace chooses.',
     capabilities: [
       { icon: 'doc', title: 'Automatic transcripts', body: 'Recorded meetings are transcribed into timestamped text you can scan or share.' },

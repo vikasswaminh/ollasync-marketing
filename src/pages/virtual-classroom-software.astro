@@ -13,8 +13,8 @@ import { USE_CASES } from '../data/useCases';
 import { LANG_COUNT, LANGS_PER_SESSION } from '../data/languages';
 import { SITE } from '../consts';
 
-const title = 'Video Meetings for Live Training | OllaSync';
-const description = `Browser meetings for live training: voice translation in ${LANG_COUNT} languages, screen sharing, breakout rooms, AI notes and meeting recordings.`;
+const title = 'Online Teaching Platform with Live Translation | OllaSync';
+const description = `An online teaching platform and online class app in the browser: voice translation in ${LANG_COUNT} languages, screen sharing, breakout rooms, AI notes and recordings.`;
 
 const feat = (slug: string) => FEATURES.find((f) => f.slug === slug)!;
 const inside = ['live-translation', 'video-meetings', 'ai', 'live-captions', 'local-recording', 'recordings'].map(feat);
@@ -58,8 +58,8 @@ const schema = {
     eyebrow="Meetings for live training"
     eyebrowIcon="video"
     crumbs={[{ label: 'Virtual classroom software' }]}
-    title="Video meetings built around"
-    titleAccent="live teaching"
+    title="The online teaching platform"
+    titleAccent="for live classes"
     lead={`Run live classes in the browser where every learner follows in their own language, the notes write themselves and the replay stays under your control — made for trainers, tutors and academies, not for status meetings.`}
   >
     <div class="hero__cta" data-reveal style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px">
