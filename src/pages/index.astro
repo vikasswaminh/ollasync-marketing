@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import HeroStage from '../components/HeroStage.astro';
+import { Image } from 'astro:assets';
+import homeHero from '../assets/home-hero.webp';
 import Customers from '../components/Customers.astro';
 import Stats from '../components/Stats.astro';
 import FloatingCta from '../components/FloatingCta.astro';
@@ -129,7 +130,10 @@ const homeSchema = {
     </div>
 
     <div class="container hero-stage">
-      <HeroStage />
+      {/* Designer hero creative (marketing.networkershome.com, features set, 1920x1080). HeroStage.astro is kept for reuse. */}
+      <figure class="hero-img">
+        <Image src={homeHero} alt="OllaSync video meeting: a host speaks English while participants follow in Hindi, French, Spanish and Chinese, with free video meetings, translated captions, voice translation, AI meeting notes and local recording" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1200px" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </figure>
       {/* Every shipped language — the list IS src/data/languages.ts, never a bigger number. */}
       <div class="ribbon" id="languages" data-reveal aria-label={`${LANG_COUNT} live translation languages`}>
         <span class="ribbon__badge"><Icon name="globe" size={16} stroke="var(--blue)" /><strong>{LANG_COUNT} languages</strong></span>
@@ -367,6 +371,8 @@ const homeSchema = {
 
   /* The hero visual is real HTML (HeroStage) — same container as the copy so edges line up. */
   .hero-stage { margin-top: 18px; }
+  .hero-img { margin: 0; border: 2px solid var(--ink); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-hard); background: #f4f7fd; }
+  .hero-img :global(img) { display: block; width: 100%; height: auto; }
   .hero-pill { display: inline-flex; align-items: center; gap: 8px; }
   .hero-pill__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
   .hero-pill .wave { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
