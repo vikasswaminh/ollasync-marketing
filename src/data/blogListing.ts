@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export const BLOG_PAGE_SIZE = 18;
+export const BLOG_PAGE_SIZE = 40; // product owner 2026-12-02: 40 posts per listing page
 export type BlogEntry = CollectionEntry<'blog'>;
 
 export async function getBlogPosts(): Promise<BlogEntry[]> {

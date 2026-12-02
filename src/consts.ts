@@ -28,6 +28,7 @@ export const NAV: NavGroup[] = [
   { label: 'Features', href: '/features' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Compare', href: '/vs' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Download', href: '/download' },
 ];
 

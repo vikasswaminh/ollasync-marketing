@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+// Listing page sizes come from the site source, so the check follows any change to them.
+const PAGE_SIZE = Number(readFileSync(new URL('../src/data/blogListing.ts', import.meta.url), 'utf8').match(/BLOG_PAGE_SIZE = (\d+)/)[1]);
+const TOPIC_SIZE = Number(readFileSync(new URL('../src/data/blogTopics.ts', import.meta.url), 'utf8').match(/TOPIC_PAGE_SIZE = (\d+)/)[1]);
+
 
 const root = resolve(process.argv[2] || 'dist');
 assert.ok(existsSync(join(root, 'index.html')), 'Build the site before running the SEO checks.');
@@ -74,7 +78,7 @@ for (const [route, html] of listingPages) {
   const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
   assert.equal(canonical, `https://www.ollasync.com${route}`, `${route}: wrong canonical`);
   const cards = [...html.matchAll(/<a\b[^>]*href="\/blog\/([^"/]+)\/"[^>]*class="(?:feat|post-card)[^"]*"/g)].map((match) => match[1]);
-  assert.ok(cards.length > 0 && cards.length <= 18, `${route}: expected 1–18 article cards`);
+  assert.ok(cards.length > 0 && cards.length <= PAGE_SIZE, `${route}: expected 1–${PAGE_SIZE} article cards`);
   assert.equal(cards.length, new Set(cards).size, `${route}: duplicate article cards`);
   for (const slug of cards) {
     assert.ok(!listedArticles.has(slug), `${slug}: repeated across ${listedArticles.get(slug)} and ${route}`);
@@ -128,7 +132,7 @@ assert.equal(brokenInternalLinks.size, 0, `Broken internal links:\n${[...brokenI
 assert.equal(redirectedInternalLinks.size, 0, `Internal links through a 301:\n${[...redirectedInternalLinks].map(([url, routes]) => `${url} (${routes.length} pages; e.g. ${routes.slice(0, 2).join(', ')})`).join('\n')}`);
 assert.equal(listedArticles.size, articleRoutes.length, 'Every published article must appear once in the main listing');
 for (const route of articleRoutes) assert.ok(listedArticles.has(route.split('/')[2]), `${route}: missing from main listing`);
-assert.equal(listingPages.length, Math.ceil(articleRoutes.length / 18), 'Unexpected main blog page count');
+assert.equal(listingPages.length, Math.ceil(articleRoutes.length / PAGE_SIZE), 'Unexpected main blog page count');
 
 const hubRoutes = [...htmlByRoute.keys()].filter((route) => /^\/blog\/topics\/[^/]+\/$/.test(route));
 assert.equal(hubRoutes.length, 4, 'Expected four distinct blog topic hubs');
@@ -141,7 +145,7 @@ for (const route of hubRoutes) {
     const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
     assert.equal(canonical, `https://www.ollasync.com${pageRoute}`, `${pageRoute}: wrong canonical`);
     const cards = [...html.matchAll(/<article\b[^>]*class="topic-card"[^>]*>[\s\S]*?<h3\b[^>]*>\s*<a\b[^>]*href="\/blog\/([^/]+)\//g)].map((match) => match[1]);
-    assert.ok(cards.length > 0 && cards.length <= 18, `${pageRoute}: expected 1–18 topic cards`);
+    assert.ok(cards.length > 0 && cards.length <= TOPIC_SIZE, `${pageRoute}: expected 1–${TOPIC_SIZE} topic cards`);
     for (const article of cards) {
       assert.ok(!listed.has(article), `${pageRoute}: duplicate topic article ${article}`);
       assert.ok(htmlByRoute.has(`/blog/${article}/`), `${pageRoute}: missing article ${article}`);
@@ -151,7 +155,7 @@ for (const route of hubRoutes) {
   }
   const advertised = Number(htmlByRoute.get(route).match(/<p\b[^>]*class="topic-count"[^>]*>(\d+) articles/)?.[1]);
   assert.equal(listed.size, advertised, `${route}: topic listing omitted articles`);
-  assert.equal(topicPages.length, Math.ceil(advertised / 18), `${route}: incorrect topic page count`);
+  assert.equal(topicPages.length, Math.ceil(advertised / TOPIC_SIZE), `${route}: incorrect topic page count`);
 }
 const sitemap = readFileSync(join(root, 'sitemap-0.xml'), 'utf8');
 const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));

@@ -101,3 +101,35 @@
 /use-cases/sales-enablement-training/    /use-cases/trainers/    301
 /features/virtual-classroom    /virtual-classroom-software/    301
 /features/virtual-classroom/    /virtual-classroom-software/    301
+
+# Blog listings moved from 18 to 40 posts per page (2026-12-02): old page N -> page holding its first post
+/blogs    /blog/    301
+/blogs/    /blog/    301
+/blog/page/10    /blog/page/5/    301
+/blog/page/10/    /blog/page/5/    301
+/blog/page/11    /blog/page/5/    301
+/blog/page/11/    /blog/page/5/    301
+/blog/page/12    /blog/page/5/    301
+/blog/page/12/    /blog/page/5/    301
+/blog/page/13    /blog/page/6/    301
+/blog/page/13/    /blog/page/6/    301
+/blog/page/14    /blog/page/6/    301
+/blog/page/14/    /blog/page/6/    301
+/blog/page/15    /blog/page/7/    301
+/blog/page/15/    /blog/page/7/    301
+/blog/page/8    /blog/page/4/    301
+/blog/page/8/    /blog/page/4/    301
+/blog/page/9    /blog/page/4/    301
+/blog/page/9/    /blog/page/4/    301
+/blog/topics/global-training/page/3    /blog/topics/global-training/    301
+/blog/topics/global-training/page/3/    /blog/topics/global-training/    301
+/blog/topics/global-training/page/4    /blog/topics/global-training/page/2/    301
+/blog/topics/global-training/page/4/    /blog/topics/global-training/page/2/    301
+/blog/topics/multilingual-meetings/page/2    /blog/topics/multilingual-meetings/    301
+/blog/topics/multilingual-meetings/page/2/    /blog/topics/multilingual-meetings/    301
+/blog/topics/multilingual-meetings/page/3    /blog/topics/multilingual-meetings/    301
+/blog/topics/multilingual-meetings/page/3/    /blog/topics/multilingual-meetings/    301
+/blog/topics/secure-collaboration/page/2    /blog/topics/secure-collaboration/    301
+/blog/topics/secure-collaboration/page/2/    /blog/topics/secure-collaboration/    301
+/blog/topics/software-comparisons/page/3    /blog/topics/software-comparisons/    301
+/blog/topics/software-comparisons/page/3/    /blog/topics/software-comparisons/    301

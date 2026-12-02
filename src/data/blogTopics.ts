@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 
-export const TOPIC_PAGE_SIZE = 18;
+export const TOPIC_PAGE_SIZE = 40;
 
 export const topics = {
   'multilingual-meetings': {
