@@ -18,6 +18,24 @@ export const DESKTOP_APP_NAME = 'Ollasync Studio';
 
 export const DESKTOP_RELEASES: DesktopRelease[] = [
   {
+    version: '0.9.16',
+    date: '2026-12-02',
+    installer: {
+      file: 'OllasyncStudio-Setup-0.9.16.exe',
+      bytes: 121360104,
+      sha256: 'c48a13c5d6cebad83ca4d0b12685bc1a7f3f58ab26ef50a1454ff7cbd8f84940',
+    },
+    portable: {
+      file: 'OllasyncStudio-0.9.16-portable.exe',
+      bytes: 110481088,
+      sha256: 'e5e8da2ecfce4c05be6ca819710ca8f280543b9a81e87d014da4bc9e233d31a8',
+    },
+    changes: [
+      'The app opens with a white window, matching the sign-in page and the workspace.',
+      'When a local recording ends, the app’s log notes why it ended.',
+    ],
+  },
+  {
     version: '0.9.15',
     date: '2026-12-01',
     installer: {
