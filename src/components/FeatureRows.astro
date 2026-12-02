@@ -1,0 +1,153 @@
+---
+// Home page core features: alternating text | image rows. Text is real HTML (one H2 per feature, keyword first)
+// so search engines and screen readers get the content; the image is a generated scene (no text baked in) and any
+// words on it are HTML labels laid over it. Every claim maps to content-engine/product-facts.json.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import imgTranslation from '../assets/features/live-translation.webp';
+import imgCaptions from '../assets/features/live-captions.webp';
+import imgNotes from '../assets/features/ai-note-taker.webp';
+import imgVideo from '../assets/features/video-conferencing.webp';
+import imgTeaching from '../assets/features/online-teaching.webp';
+import imgRecording from '../assets/features/local-recording.webp';
+import imgSecurity from '../assets/features/security.webp';
+
+// Overlay labels: x/y are the label's position on the image in percent (top-left anchor); `card` is a small panel.
+type Label = { text: string; lang?: string; dir?: 'rtl'; x: number; y: number; kind?: 'chip' | 'plain' };
+type Row = {
+  id: string; eyebrow: string; title: string; lead: string; points: string[];
+  href: string; more: string; img: ImageMetadata; alt: string;
+  labels?: Label[]; card?: { x: number; y: number; w: number; title: string; lines: { text: string; lang?: string; dir?: 'rtl' }[] };
+};
+
+const rows: Row[] = [
+  {
+    id: 'live-translation', eyebrow: 'Live translation',
+    title: 'Live translation, spoken in every listener’s language',
+    lead: 'Speak in your own language. Everyone else in the meeting hears you in theirs, as a natural voice or as translated captions, a beat behind you. When they reply in their language, you follow in yours.',
+    points: ['19 languages, up to 5 in one meeting', 'Works both ways, host included', 'Technical terms and numbers stay in English'],
+    href: '/features/live-translation/', more: 'Learn more about live translation', img: imgTranslation,
+    alt: 'A presenter speaks in a video meeting while three participants in headphones listen in their own languages',
+    labels: [
+      { text: 'हिन्दी', lang: 'hi', x: 83.6, y: 24.4 },
+      { text: 'Español', lang: 'es', x: 82.6, y: 40.6 },
+      { text: 'العربية', lang: 'ar', dir: 'rtl', x: 83.2, y: 56.2 },
+    ],
+  },
+  {
+    id: 'live-captions', eyebrow: 'Live captions',
+    title: 'Live captions in the language each person reads',
+    lead: 'Captions appear as people speak and settle as each sentence completes. Each participant picks the language they read, or keeps the original for accessibility, with the speaker’s name on every line.',
+    points: ['Each person chooses their own caption language', 'Same-language captions for accessibility', 'Translated captions on every plan, Free included'],
+    href: '/features/live-captions/', more: 'Learn more about live captions', img: imgCaptions,
+    alt: 'A video meeting with a caption band under the speaker while a participant follows along',
+    card: { x: 34, y: 47, w: 54, title: 'Live captions', lines: [
+      { text: 'Lin: Let’s review the launch plan.' },
+      { text: 'Lin: चलिए, लॉन्च प्लान की समीक्षा करते हैं।', lang: 'hi' },
+      { text: 'Lin: Revisemos el plan de lanzamiento.', lang: 'es' },
+    ] },
+  },
+  {
+    id: 'ai-note-taker', eyebrow: 'AI note taker',
+    title: 'An AI note taker, with no bot in your meeting',
+    lead: 'Record the meeting and OllaSync turns it into a transcript, a clean summary, key topics and action items. Send the notes to everyone on the invite list in one step, or ask questions about what was said.',
+    points: ['Summary, key topics and action items', 'Send to the whole invite list in one step', 'Opt-in, and never on end-to-end encrypted meetings'],
+    href: '/features/ai/', more: 'Learn more about the AI note taker', img: imgNotes,
+    alt: 'After a video call, a tablet beside the laptop shows the meeting notes',
+    card: { x: 65, y: 20, w: 30, title: 'Meeting notes', lines: [
+      { text: 'Summary' }, { text: 'Key topics' }, { text: 'Action items' }, { text: 'Send to invite list →' },
+    ] },
+  },
+  {
+    id: 'video-conferencing', eyebrow: 'Video meetings',
+    title: 'A video conferencing app that opens from a link',
+    lead: 'Meetings run in the browser on desktop or mobile, with video up to 4K, screen sharing, a whiteboard and breakout rooms. Invited guests join from the link with nothing to install and no account.',
+    points: ['Up to 4K video, screen share, whiteboard, breakouts', 'Guests need no download, account or seat', 'Up to 100 people (50 on Free)'],
+    href: '/features/video-meetings/', more: 'Learn more about video meetings', img: imgVideo,
+    alt: 'The same video meeting open on a laptop and a phone, with a shared screen and participant tiles',
+    labels: [{ text: 'Join from a link · no download', x: 5, y: 7 }],
+  },
+  {
+    id: 'online-teaching', eyebrow: 'For trainers',
+    title: 'An online teaching platform built around live classes',
+    lead: 'Teach in your language while learners follow in theirs. Every session keeps its attendance, a wrap-up email can reach you when class ends, and one reusable class link with a passcode serves the whole course.',
+    points: ['Attendance kept for every session', 'Wrap-up email when the class ends', 'Reusable class link with a passcode'],
+    href: '/virtual-classroom-software/', more: 'See OllaSync for online teaching', img: imgTeaching,
+    alt: 'A trainer presents on a large screen with learners in video tiles and an attendance list on a laptop',
+    labels: [{ text: 'Attendance · 6 joined', x: 63, y: 53 }],
+  },
+  {
+    id: 'local-recording', eyebrow: 'Recording',
+    title: 'Record the meeting in the language you listen to',
+    lead: 'Any participant can record a meeting on their own device, in the language they are listening to, and nothing is uploaded. Hosts on Pro can also keep a cloud recording for replay and AI notes.',
+    points: ['Local recording in your chosen language', 'Nothing uploaded from your device', 'Cloud recording on Pro'],
+    href: '/features/local-recording/', more: 'Learn more about local recording', img: imgRecording,
+    alt: 'A learner in headphones records a lecture on her laptop',
+    labels: [{ text: '● LOCAL REC · বাংলা', x: 64, y: 29 }],
+  },
+  {
+    id: 'security', eyebrow: 'Security',
+    title: 'Security you choose for each meeting',
+    lead: 'Turn on end-to-end encryption for a sensitive meeting and live translation keeps working. Messaging is end-to-end encrypted with the open MLS standard, and a self-hosted option is available for regulated industries.',
+    points: ['Optional end-to-end encryption per meeting', 'Live translation still works when encrypted', 'Self-hosted option for regulated industries'],
+    href: '/security/', more: 'See how OllaSync protects meetings', img: imgSecurity,
+    alt: 'A secure video meeting with a padlock badge in front of the screen',
+    labels: [{ text: 'End-to-end', x: 72.5, y: 36, kind: 'plain' }, { text: 'encrypted', x: 72.5, y: 43, kind: 'plain' }, { text: 'Translation on', x: 72.5, y: 55, kind: 'plain' }],
+  },
+];
+---
+<section class="section frows" id="features" aria-label="Core features">
+  <div class="container">
+    {rows.map((r, i) => (
+      <article class={`frow ${i % 2 ? 'frow--flip' : ''}`} id={r.id} data-reveal>
+        <div class="frow__text">
+          <span class="eyebrow-label">{r.eyebrow}</span>
+          <h2 class="h2 frow__h">{r.title}</h2>
+          <p class="frow__lead">{r.lead}</p>
+          <ul class="frow__pts">
+            {r.points.map((p) => <li><span class="frow__tick"><Icon name="check" size={12} /></span>{p}</li>)}
+          </ul>
+          <a class="frow__more" href={r.href}>{r.more} <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="frow__fig">
+          <Image src={r.img} alt={r.alt} widths={[480, 768, 1024, 1536]} sizes="(max-width: 900px) calc(100vw - 32px), 600px" format="webp" quality={80} loading="lazy" />
+          {r.labels?.map((l) => (
+            <span class={`frow__lbl frow__lbl--${l.kind || 'chip'}`} style={`left:${l.x}%;top:${l.y}%`} lang={l.lang} dir={l.dir}>{l.text}</span>
+          ))}
+          {r.card && (
+            <div class="frow__card" style={`left:${r.card.x}%;top:${r.card.y}%;width:${r.card.w}%`} aria-hidden="true">
+              <span class="frow__card-h">{r.card.title}</span>
+              {r.card.lines.map((ln) => <span class="frow__card-l" lang={ln.lang} dir={ln.dir}>{ln.text}</span>)}
+            </div>
+          )}
+        </figure>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .frows .container { display: grid; gap: clamp(56px, 8vw, 104px); }
+  .frow { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .frow--flip .frow__text { order: 2; }
+  .frow__h { margin: 12px 0 0; max-width: 18ch; }
+  .frow__lead { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
+  .frow__pts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  .frow__pts li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: var(--ink-2); }
+  .frow__tick { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--tint-blue); color: var(--blue); border: 1.5px solid var(--blue); }
+  .frow__more { display: inline-block; margin-top: 22px; font-weight: 700; font-size: 15.5px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+  .frow__fig { position: relative; margin: 0; border: 2px solid var(--ink); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-hard); background: var(--bg-2); container-type: inline-size; }
+  .frow__fig :global(img) { display: block; width: 100%; height: auto; }
+  .frow__lbl { position: absolute; white-space: nowrap; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .frow__lbl--chip { padding: 5px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--ink); box-shadow: var(--sh-hard); font-size: clamp(9px, 2.3cqi, 14px); }
+  .frow__lbl--plain { font-size: clamp(8px, 2.6cqi, 17px); font-weight: 800; }
+  .frow__card { position: absolute; display: grid; gap: 6px; padding: 10px 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: var(--sh-hard); font-size: clamp(8px, 2.1cqi, 14px); color: var(--ink-2); }
+  @media (max-width: 520px) { .frow__card { padding: 6px 8px; gap: 3px; } }
+  .frow__card-h { font-weight: 800; color: var(--blue); font-size: 1.05em; }
+  .frow__card-l { line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 900px) {
+    .frow { grid-template-columns: 1fr; }
+    .frow--flip .frow__text { order: 0; }
+    .frow__h { max-width: none; }
+  }
+</style>

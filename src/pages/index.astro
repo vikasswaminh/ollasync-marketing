@@ -8,6 +8,7 @@ import Customers from '../components/Customers.astro';
 import Stats from '../components/Stats.astro';
 import FloatingCta from '../components/FloatingCta.astro';
 import Faq from '../components/Faq.astro';
+import FeatureRows from '../components/FeatureRows.astro';
 import { SITE } from '../consts';
 import { getCollection } from 'astro:content';
 import { LANG_COUNT, LANGUAGES } from '../data/languages';
@@ -50,12 +51,6 @@ const benefits = [
   },
 ];
 
-const capabilities = [
-  { icon: 'globe',    title: 'Live translation', copy: 'Learners hear your class in their language.' },
-  { icon: 'video',    title: 'AI meetings',      copy: 'Browser video with screen sharing and host controls.' },
-  { icon: 'sparkles', title: 'AI meeting notes',   copy: 'Transcripts and action items from recorded meetings.' },
-  { icon: 'doc',      title: 'Meeting summaries',  copy: 'A full session becomes a useful recap.' },
-];
 
 const audience = [
   { title: 'Tutors',                copy: 'Teach students anywhere without losing the live-class feel.' },
@@ -196,52 +191,8 @@ const homeSchema = {
     </div>
   </section>
 
-  <!-- ── CLASSROOM, NOT A MEETING ─────────────────────────── -->
-  <section class="section band">
-    <div class="container split">
-      <div data-reveal>
-        <span class="eyebrow-label">BUILT FOR MEETINGS</span>
-        <h2 class="h2" style="margin-top:12px">Everything you need<br />for a better meeting.</h2>
-        <p class="lead" style="margin-top:16px">
-          Lead the discussion with screen sharing, whiteboards and breakout rooms. Keep everyone involved with live translation both ways.
-        </p>
-      </div>
-      {/* Deliberately text, not a second mock — the hero already carries the only image on this page. */}
-      <ul class="classlist" data-reveal>
-        <li>
-          <span class="classlist__ic"><Icon name="users" size={18} /></span>
-          <div><strong>You lead the meeting</strong><span>Waiting rooms, co-hosts and participant controls keep the session in your hands.</span></div>
-        </li>
-        <li>
-          <span class="classlist__ic"><Icon name="doc" size={18} /></span>
-          <div><strong>One link brings everyone together</strong><span>Start an instant meeting or schedule a session. Guests join in their browser.</span></div>
-        </li>
-        <li>
-          <span class="classlist__ic"><Icon name="sparkles" size={18} /></span>
-          <div><strong>Keep the context after the call</strong><span>Turn a meeting recording into a searchable transcript, summary and action items.</span></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ── AI SUPPORTS THE TRAINER ──────────────────────────── -->
-  <section class="section">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <h2 class="h2">Meet, share and follow up.</h2>
-        <p class="lead">Live translation during the meeting. AI notes from your recording afterwards.</p>
-      </div>
-      <div class="caps" data-reveal>
-        {capabilities.map((c) => (
-          <div class="card card--bold caps__i">
-            <span class="card__icon"><Icon name={c.icon} size={19} /></span>
-            <h3 class="h3" style="font-size:17px">{c.title}</h3>
-            <p class="muted" style="font-size:14px">{c.copy}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- ── CORE FEATURES: alternating text | image rows (one H2 per feature) ── -->
+  <FeatureRows />
 
   <!-- ── SWITCHING (keyword-anchored internal links to the comparison pages) ── -->
   <section class="section" id="switching">
@@ -470,18 +421,6 @@ const homeSchema = {
   .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 52px; align-items: center; }
 
   /* replaces the second ClassroomMock — same column, no image */
-  .classlist { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
-  .classlist li {
-    display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
-    padding: 18px 20px; border-radius: var(--r); background: var(--panel);
-    border: 1px solid var(--line); box-shadow: var(--sh-card);
-  }
-  .classlist__ic {
-    display: grid; place-items: center; width: 34px; height: 34px; flex: none;
-    border-radius: 10px; background: var(--ink); color: #fff;
-  }
-  .classlist strong { display: block; font-size: 15px; }
-  .classlist span:not(.classlist__ic) { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
 
   .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .caps__i { display: grid; align-content: start; gap: 8px; padding: 24px; }
