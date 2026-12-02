@@ -18,6 +18,29 @@ export const DESKTOP_APP_NAME = 'Ollasync Studio';
 
 export const DESKTOP_RELEASES: DesktopRelease[] = [
   {
+    version: '0.9.15',
+    date: '2026-12-01',
+    installer: {
+      file: 'OllasyncStudio-Setup-0.9.15.exe',
+      bytes: 121359776,
+      sha256: 'a47f8c25643a73ebe06e692fe2e8c35b6f11e0724dcd7e58dde5c9398fc16713',
+    },
+    portable: {
+      file: 'OllasyncStudio-0.9.15-portable.exe',
+      bytes: 110445808,
+      sha256: 'bb3bba5f386ff0eaadffe1b2c66d7a4f51c499a8ec721600cc92a8e8cc97b75f',
+    },
+    changes: [
+      'Local recordings are written to a file while they are made (in Videos\\Ollasync). A crash or a closed window keeps what was recorded.',
+      'Remote control of a shared screen, with the app’s own consent dialog.',
+      'The floating meeting window: "Return to meeting" brings the meeting window back.',
+      'One workspace window, brought forward when opened again; it never ends a running meeting.',
+      '"Go to that meeting" brings that meeting’s window to the front; the taskbar button flashes when the app is not in front.',
+      'On-screen drawing chooses the method that suits the PC’s graphics hardware, Windows 10 included.',
+      'Safer sign-in and recovery; the updater removes old installers.',
+    ],
+  },
+  {
     version: '0.9.3',
     date: '2026-11-25',
     installer: {
