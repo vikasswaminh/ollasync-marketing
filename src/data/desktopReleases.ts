@@ -18,6 +18,24 @@ export const DESKTOP_APP_NAME = 'Ollasync Studio';
 
 export const DESKTOP_RELEASES: DesktopRelease[] = [
   {
+    version: '0.9.17',
+    date: '2026-12-03',
+    installer: {
+      file: 'OllasyncStudio-Setup-0.9.17.exe',
+      bytes: 121360960,
+      sha256: '38c90d8a01382b4c35efe8db1c9f71d5b3a48953b14755871988b36f8547b92b',
+    },
+    portable: {
+      file: 'OllasyncStudio-0.9.17-portable.exe',
+      bytes: 110441728,
+      sha256: '5396a276815cd920c70d5d71498a2d2234e8e8a99b2adb3b40d9af81df4fb7e5',
+    },
+    changes: [
+      'Security: the app refuses to start with debugging or proxy switches on its command line.',
+      'A local recording whose final save failed is written to disk again when you press Try again.',
+    ],
+  },
+  {
     version: '0.9.16',
     date: '2026-12-02',
     installer: {
