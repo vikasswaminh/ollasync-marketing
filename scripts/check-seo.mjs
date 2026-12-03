@@ -173,6 +173,14 @@ const security = readFileSync(join(root, '.well-known', 'security.txt'), 'utf8')
 assert.ok(security.includes('Contact: mailto:security@ollasync.com'), 'security.txt contact missing');
 assert.ok(Date.parse(security.match(/^Expires:\s*(.+)$/m)?.[1] || '') > Date.now(), 'security.txt has expired');
 
+// Owner's rule (2026-12-03): the site never shows app version numbers or release notes; those belong in the dashboard.
+// Visible text and structured data are checked; the download links themselves carry the bucket's file names.
+const download = htmlByRoute.get('/download/');
+assert.ok(download, 'The download page is missing');
+const downloadText = download.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' ');
+assert.ok(!/\b\d+\.\d+\.\d+\b|\bversion \d|release notes|changelog|what'?s new/i.test(downloadText), '/download/: shows a version number or release notes');
+assert.ok(!/softwareVersion|datePublished/.test(download), '/download/: structured data names a version or release date');
+
 // Brand rule (2026-11-25): no gradient colours anywhere on the static site — solid fills only.
 function* builtAssets(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
