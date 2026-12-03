@@ -13,7 +13,7 @@ takeaways:
   - "The real exposure isn't one villain, it's a chain: the meeting vendor, the transcription engine, the summarization model, the storage layer, and every integration you connect it to (CRM, Slack, project trackers) — each one is a separate subprocessor with its own retention and access rules."
   - "Regulated industries — healthcare, legal, finance, government — face outsized risk because a transcript turns spoken PHI, privileged conversation, or MNPI into a permanent, greppable text record."
   - "'Safe' AI notetaking is achievable, but it requires deliberate choices: no training on your content by default, clear retention limits, granular access control, and — for the most sensitive meetings — processing that never leaves infrastructure you control."
-keywords: ["AI meeting transcripts", "AI notetaking privacy", "automated meeting notes security", "cloud transcription privacy risks", "AI meeting bot security", "HIPAA AI transcription", "self-hosted AI transcription", "OllaSync security", "secure video conferencing"]
+keywords: ["AI meeting transcripts", "AI notetaking privacy", "automated meeting notes security", "cloud transcription privacy risks", "AI meeting bot security", "HIPAA AI transcription", "self-hosted AI transcription", "Ollasync security", "secure video conferencing"]
 ---
 
 Picture a fairly ordinary Tuesday. You join a video call, a small icon appears saying "Recording and transcribing," and twenty minutes later a tidy summary lands in your inbox with action items neatly bolded. It feels efficient. It feels almost invisible. Nobody in that meeting stopped to ask: *where does this text actually go?*
@@ -178,13 +178,13 @@ Put the risks and the checklist together, and a workable definition of "safe" au
 - **Attendee-scoped access as the default, not workspace-wide.** A transcript should start out visible only to the people who were actually in the room, with broader sharing as a deliberate choice rather than the starting condition.
 - **Processing that can move on-premise for the meetings that need it.** For the calls that genuinely can't tolerate any third-party exposure — board meetings, patient consultations, privileged legal calls — the option to run the entire transcription and summarization pipeline on infrastructure you operate, rather than sending audio anywhere external at all, is the only architecture that removes the risk instead of managing it. This is the same logic behind why a genuinely [self-hosted platform](/blog/self-hosted-video-conferencing/) matters for video in the first place — the reasoning applies just as directly to what happens to that video afterward.
 
-## How OllaSync approaches transcripts
+## How Ollasync approaches transcripts
 
 We built our [recordings feature](/features/recordings) around the same principle that shapes the rest of the platform: compliance is a property of your deployment, not a checkbox we sell you. We never mine or sell customer data, and we're explicit about what each layer of the product can and can't see — no blanket claims, just a plain description on our [security page](/security) of exactly what's protected and how.
 
-OllaSync runs in the browser as a cloud service, and is also offered [self-hosted](/blog/self-hosted-video-conferencing/) for regulated industries such as healthcare, legal, finance and government. AI notes are opt-in per workspace, run after the class on its recording, and never run on end-to-end encrypted meetings; an encrypted meeting cannot be recorded, transcribed or summarised. Review our transparent [pricing tiers](/pricing) for plans.
+Ollasync runs in the browser as a cloud service, and is also offered [self-hosted](/blog/self-hosted-video-conferencing/) for regulated industries such as healthcare, legal, finance and government. AI notes are opt-in per workspace, run after the class on its recording, and never run on end-to-end encrypted meetings; an encrypted meeting cannot be recorded, transcribed or summarised. Review our transparent [pricing tiers](/pricing) for plans.
 
-[Messaging](/security/) is end-to-end encrypted and server-blind by default, built on the open [IETF MLS standard (RFC 9420)](/blog/how-mls-encryption-works/). Encryption in transit, access control and audit logging are described on the [security page](/security/), and a data-processing agreement is available. OllaSync holds no certification and says so plainly.
+[Messaging](/security/) is end-to-end encrypted and server-blind by default, built on the open [IETF MLS standard (RFC 9420)](/blog/how-mls-encryption-works/). Encryption in transit, access control and audit logging are described on the [security page](/security/), and a data-processing agreement is available. Ollasync holds no certification and says so plainly.
 
 ## Frequently Asked Questions (FAQs)
 
@@ -234,7 +234,7 @@ No — encryption in transit protects the data while it's moving between servers
 
 Automated meeting notes aren't going away, and they shouldn't — the productivity gain is real. But "AI transcribed my meeting" is a data processing event with a full chain of custody behind it, not a neutral convenience, and it deserves the same due diligence a company would apply to any other place sensitive information leaves the building. The fix isn't paranoia, it's specificity: know exactly who touches the audio, how long the text lives, who inside your own company can find it later, and whether your most sensitive conversations have an option that never sends the recording anywhere at all.
 
-Ask the ten questions above before your next procurement conversation. For the meetings that can't take the risk, look at what a genuinely [self-hostable platform](/blog/self-hosted-video-conferencing/) changes about that equation, compare the landscape in our [secure Zoom alternatives guide](/blog/secure-zoom-alternatives) and [OllaSync vs Zoom](/vs/zoom) comparison, or see the specifics on our [security page](/security).
+Ask the ten questions above before your next procurement conversation. For the meetings that can't take the risk, look at what a genuinely [self-hostable platform](/blog/self-hosted-video-conferencing/) changes about that equation, compare the landscape in our [secure Zoom alternatives guide](/blog/secure-zoom-alternatives) and [Ollasync vs Zoom](/vs/zoom) comparison, or see the specifics on our [security page](/security).
 
 ## Related reading
 

@@ -43,6 +43,7 @@ const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: SITE.name,
+  alternateName: 'OllaSync', // the earlier spelling: kept for a while so search engines link the two (owner chose "Ollasync", 3 Dec 2026)
   url: SITE.url,
   // Both were hardcoded to the previous branding and shipped on all 54 pages — this is the
   // description search engines treat as canonical for the company, so it drifts silently.
@@ -56,6 +57,7 @@ const siteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
+  alternateName: 'OllaSync',
   url: SITE.url,
 };
 const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];

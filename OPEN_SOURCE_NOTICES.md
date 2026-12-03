@@ -1,6 +1,6 @@
-# Open-source notices — OllaSync
+# Open-source notices — Ollasync
 
-Third-party open-source software included in the OllaSync web client and in the service that runs it.
+Third-party open-source software included in the Ollasync web client and in the service that runs it.
 
 **Why this file exists.** The public page at `/licenses` is no longer linked from the site. It is the
 one page exempted from `scripts/mkt_no_leak.sh`, because attribution requires naming components
@@ -15,7 +15,7 @@ Last reviewed: 5 August 2026.
 
 ---
 
-## In the OllaSync web client
+## In the Ollasync web client
 
 Delivered to the browser as part of the application, so attribution is owed.
 

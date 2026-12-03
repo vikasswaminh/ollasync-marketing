@@ -26,7 +26,7 @@ export function articleFile(item, article, { pubDate, sources = [], related = []
   lines.push(`category: ${q(category)}`);
   lines.push(`cover: ${q(cover)}`);
   lines.push(`readTime: ${readTimeFor(article.body)}`);
-  lines.push('author: "The OllaSync team"');
+  lines.push('author: "The Ollasync team"');
   lines.push('authorRole: "Trainer tools & product"');
   lines.push(`keywords: [${keywords.map(q).join(', ')}]`);
   if (article.takeaways?.length) {

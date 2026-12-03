@@ -79,7 +79,7 @@ const POST_DATES = (() => {
   return out;
 })();
 
-// Multi-page static marketing site for OllaSync.
+// Multi-page static marketing site for Ollasync.
 // output: 'static' + directory URLs → /security serves /security/index.html.
 // Retired URLs are real 301s in public/_redirects only — Astro's `redirects` also built a noindex
 // "Redirecting to:" stub page for each, a second, weaker copy of the same redirect.

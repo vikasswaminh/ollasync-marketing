@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">OllaSync multilingual video meetings</title>
+  <title id="title">Ollasync multilingual video meetings</title>
   <desc id="desc">A stylized meeting interface with translated speech and captions, without portraits.</desc>
   <rect width="1200" height="630" fill="#0b1d38"/>
   <circle cx="1055" cy="85" r="285" fill="#438afa" opacity=".12"/>
@@ -13,7 +13,7 @@
       <path d="M260 249L313.8 215.4Q324 209 324 221V316Q324 328 313.8 321.6L260 288Z"/>
       <circle cx="446" cy="62.5" r="44"/>
     </g>
-    <text x="110" y="62" fill="#fff" font-family="Arial, sans-serif" font-size="52" font-weight="700">OllaSync</text>
+    <text x="110" y="62" fill="#fff" font-family="Arial, sans-serif" font-size="52" font-weight="700">Ollasync</text>
   </g>
   <text x="84" y="275" fill="#fff" font-family="Arial, sans-serif" font-size="66" font-weight="700">Meet beyond language.</text>
   <text x="86" y="335" fill="#c9deff" font-family="Arial, sans-serif" font-size="27">Video meetings with live translated voice and captions</text>

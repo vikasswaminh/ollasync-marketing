@@ -22,7 +22,7 @@ const fmtDate = (dt: Date) => dt.toLocaleDateString('en-GB', { year: 'numeric', 
 
 // Search data (product owner 2026-11-30): "live translation" (~18–22k/mo) leads the title and hero; "Zoom alternative"
 // (~0.3–1.3k/mo) stays as the supporting phrase in the description, hero lead, #switching, its guide links and the FAQ.
-const title = 'Live Translation for Video Meetings | OllaSync';
+const title = 'Live Translation for Video Meetings | Ollasync';
 const description = `Live translation for video meetings: voice and captions in ${LANG_COUNT} languages. A Zoom alternative, free for up to 50 people, with nothing to install.`;
 
 // Every language named on this page is a real translate target
@@ -78,16 +78,16 @@ const zoomGuides = [
   { href: '/blog/secure-zoom-alternatives/', label: 'Secure Zoom alternatives: a buyer’s guide' },
   { href: '/blog/is-there-a-cheaper-alternative-to-zooms-translated-captions-add-on/', label: 'A cheaper alternative to Zoom’s translated captions add-on' },
   { href: '/blog/the-hidden-costs-of-zoom-translation-add-ons/', label: 'The hidden costs of Zoom translation add-ons' },
-  { href: '/blog/google-meet-vs-zoom-vs-ollasync-2026-cost-comparison/', label: 'Google Meet vs Zoom vs OllaSync: 2026 cost comparison' },
+  { href: '/blog/google-meet-vs-zoom-vs-ollasync-2026-cost-comparison/', label: 'Google Meet vs Zoom vs Ollasync: 2026 cost comparison' },
   { href: '/blog/is-zoom-end-to-end-encrypted/', label: 'Is Zoom end-to-end encrypted?' },
   { href: '/blog/self-hosted-zoom-alternative/', label: 'The self-hosted Zoom alternative' },
 ];
 const zoomFaq = [
-  { q: 'Is OllaSync a good Zoom alternative?', a: `Yes, if your meetings mix languages. You get the same one-click browser meeting — screen sharing, a whiteboard, breakout rooms, recordings and AI meeting notes — plus live translation in ${LANG_COUNT} languages, where each participant follows as captions or spoken voice.` },
-  { q: 'Is there a free Zoom alternative with live translation?', a: 'OllaSync Free includes translated captions and 4 hours of translated voice a month, for meetings of up to 50 people and 30 minutes. No credit card is needed.' },
-  { q: 'How does OllaSync compare with Zoom on price?', a: 'Pro is $5 per seat a month ($3.50 billed yearly) and Business is $19 ($13 yearly), with translated captions on every plan. On Zoom, translated captions and spoken translation sit on higher plans or paid add-ons. Only hosts need a seat; guests join free.' },
+  { q: 'Is Ollasync a good Zoom alternative?', a: `Yes, if your meetings mix languages. You get the same one-click browser meeting — screen sharing, a whiteboard, breakout rooms, recordings and AI meeting notes — plus live translation in ${LANG_COUNT} languages, where each participant follows as captions or spoken voice.` },
+  { q: 'Is there a free Zoom alternative with live translation?', a: 'Ollasync Free includes translated captions and 4 hours of translated voice a month, for meetings of up to 50 people and 30 minutes. No credit card is needed.' },
+  { q: 'How does Ollasync compare with Zoom on price?', a: 'Pro is $5 per seat a month ($3.50 billed yearly) and Business is $19 ($13 yearly), with translated captions on every plan. On Zoom, translated captions and spoken translation sit on higher plans or paid add-ons. Only hosts need a seat; guests join free.' },
   { q: 'Do guests need to download an app, like with Zoom?', a: 'No. Participants join from a link in a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
-  { q: 'Can we keep Zoom and use OllaSync alongside it?', a: 'Yes. Keep Zoom for internal calls and use OllaSync for meetings where people speak different languages — client calls, training and cross-border teams.' },
+  { q: 'Can we keep Zoom and use Ollasync alongside it?', a: 'Yes. Keep Zoom for internal calls and use Ollasync for meetings where people speak different languages — client calls, training and cross-border teams.' },
 ];
 // Phones get the portrait cut of the same creative: the 16:9 one shrinks its text below reading size at 360px.
 const heroTall = await getImage({ src: homeHeroTall, widths: [540, 810, 1080], format: 'webp', quality: 82 });
@@ -132,7 +132,7 @@ const homeSchema = {
       <figure class="hero-img">
         <picture>
         <source media="(max-width: 640px)" srcset={heroTall.srcSet.attribute} sizes="calc(100vw - 32px)" type="image/webp" width="1080" height="1350" />
-        <Image src={homeHero} alt="OllaSync video meeting: a host speaks English while participants follow in Hindi, French, Spanish and Chinese, with free video meetings, translated captions, voice translation, AI meeting notes and local recording" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1200px" format="webp" quality={82} loading="eager" fetchpriority="high" />
+        <Image src={homeHero} alt="Ollasync video meeting: a host speaks English while participants follow in Hindi, French, Spanish and Chinese, with free video meetings, translated captions, voice translation, AI meeting notes and local recording" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1200px" format="webp" quality={82} loading="eager" fetchpriority="high" />
         </picture>
       </figure>
       {/* Every shipped language — the list IS src/data/languages.ts, never a bigger number. */}
@@ -223,7 +223,7 @@ const homeSchema = {
         <h3 class="guides__h">Zoom alternative guides</h3>
         <ul class="guides__l">
           {zoomGuides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
-          <li><a href="/vs/zoom/">OllaSync vs Zoom: the full comparison</a></li>
+          <li><a href="/vs/zoom/">Ollasync vs Zoom: the full comparison</a></li>
         </ul>
       </nav>
     </div>

@@ -1,4 +1,4 @@
-// The OllaSync for Windows files the /download page offers. Only the current files are kept here: the site never shows
+// The Ollasync for Windows files the /download page offers. Only the current files are kept here: the site never shows
 // version numbers, release dates or release notes (owner, 3 December 2026); those belong in the app's dashboard.
 // The files are served at /desktop/<file> from the release bucket (public/_worker.js), which only answers for
 // names of this shape. Upload a release first, then replace both entries here.

@@ -3,7 +3,7 @@ import { LANG_COUNT } from './data/languages';
 // Language counts come from src/data/languages.ts.
 
 export const SITE = {
-  name: 'OllaSync',
+  name: 'Ollasync',
   domain: 'ollasync.com',
   // Canonical host is www (apex 301-redirects to www). Drives canonicals/OG/schema.
   url: 'https://www.ollasync.com',
@@ -14,7 +14,7 @@ export const SITE = {
   ogImage: '/og-meeting.png', // fallback blog cover
   // Link-preview image for every page (WhatsApp, LinkedIn, Facebook, X, Slack): the official 1200x630 og-link-preview
   // creative from marketing.networkershome.com (features set), laid out to fill the frame, used as published.
-  shareImage: { src: '/og-ollasync-preview.jpg?v=1', width: 1200, height: 630, alt: 'OllaSync: multilingual video meetings with translated captions, voice translation, AI meeting notes and local recording' },
+  shareImage: { src: '/og-ollasync-preview.jpg?v=1', width: 1200, height: 630, alt: 'Ollasync: multilingual video meetings with translated captions, voice translation, AI meeting notes and local recording' },
   email: 'hello@ollasync.com',
   salesEmail: 'sales@ollasync.com',
 };

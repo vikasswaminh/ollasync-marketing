@@ -14,18 +14,18 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props;
 
-// The sourced price rows (data/vs.ts) for OllaSync and this competitor; BigBlueButton is self-hosted software with no row.
-const ours = TRANSLATION_PRICING.find((r) => r.name === 'OllaSync')!;
+// The sourced price rows (data/vs.ts) for Ollasync and this competitor; BigBlueButton is self-hosted software with no row.
+const ours = TRANSLATION_PRICING.find((r) => r.name === 'Ollasync')!;
 const theirs = TRANSLATION_PRICING.find((r) => r.name === c.name);
 const priceRows = theirs ? [ours, theirs] : [];
 
 // What every comparison needs answered, on top of the competitor's own questions. Facts: content-engine/product-facts.json F02, F03, F08, F20, F22.
 const faq = [
   ...c.faq,
-  { q: `How much does OllaSync cost compared with ${c.name}?`, a: `OllaSync is free to start. Pro is $5 per seat a month ($3.50 billed annually) and Business is $19 ($13 billed annually). Translated captions are included on every plan, and spoken translation comes with 4 hours a month on Free, 20 hours on Pro and unlimited on Business.${theirs ? ` The table above shows what ${c.name} charges for translation, from its own published prices.` : ''}` },
-  { q: `Can people who use ${c.name} join an OllaSync meeting?`, a: 'Yes. Anyone with the link joins from a modern browser on desktop or mobile, with no account and nothing to install. Only hosts need a seat; guests join free.' },
-  { q: 'How many people can join an OllaSync meeting?', a: 'Up to 100 people per meeting on Pro and Business, and up to 50 on Free. Large broadcast webinars are not offered yet.' },
-  { q: 'Which languages does OllaSync translate?', a: `${LANG_COUNT} languages: ${LANG_LIST_SENTENCE}. Each participant chooses their own, and one meeting runs up to ${LANGS_PER_SESSION} languages at the same time.` },
+  { q: `How much does Ollasync cost compared with ${c.name}?`, a: `Ollasync is free to start. Pro is $5 per seat a month ($3.50 billed annually) and Business is $19 ($13 billed annually). Translated captions are included on every plan, and spoken translation comes with 4 hours a month on Free, 20 hours on Pro and unlimited on Business.${theirs ? ` The table above shows what ${c.name} charges for translation, from its own published prices.` : ''}` },
+  { q: `Can people who use ${c.name} join an Ollasync meeting?`, a: 'Yes. Anyone with the link joins from a modern browser on desktop or mobile, with no account and nothing to install. Only hosts need a seat; guests join free.' },
+  { q: 'How many people can join an Ollasync meeting?', a: 'Up to 100 people per meeting on Pro and Business, and up to 50 on Free. Large broadcast webinars are not offered yet.' },
+  { q: 'Which languages does Ollasync translate?', a: `${LANG_COUNT} languages: ${LANG_LIST_SENTENCE}. Each participant chooses their own, and one meeting runs up to ${LANGS_PER_SESSION} languages at the same time.` },
 ];
 
 const steps = [
@@ -72,7 +72,7 @@ const limits = [
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow-label">Side by side</span>
-        <h2 class="h2" style="margin-top:12px">OllaSync vs {c.name}, capability by capability</h2>
+        <h2 class="h2" style="margin-top:12px">Ollasync vs {c.name}, capability by capability</h2>
       </div>
       <div data-reveal><Compare competitor={c} /></div>
     </div>
@@ -84,7 +84,7 @@ const limits = [
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow-label">What translation costs</span>
-          <h2 class="h2" style="margin-top:12px">Translation in a meeting: OllaSync vs {c.name}</h2>
+          <h2 class="h2" style="margin-top:12px">Translation in a meeting: Ollasync vs {c.name}</h2>
           <p class="lead" style="margin-top:12px;max-width:70ch">Published list prices, US dollars per user a month on annual billing, checked {PRICES_CHECKED}. Where a vendor doesn’t publish a price, we say so.</p>
         </div>
         <div class="prices" data-reveal>
@@ -111,7 +111,7 @@ const limits = [
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow-label">Why teams switch</span>
-        <h2 class="h2" style="margin-top:12px">When OllaSync is the better fit</h2>
+        <h2 class="h2" style="margin-top:12px">When Ollasync is the better fit</h2>
       </div>
       <ul class="switch-list" data-reveal>
         {c.switchReasons.map((r) => (
@@ -125,7 +125,7 @@ const limits = [
   <section class="section band" style="padding-block:40px">
     <div class="container">
       <div class="deep" data-reveal>
-        <div><span class="eyebrow-label">In practice</span><h2 class="h2" style="margin-top:12px;max-width:18ch">Running OllaSync alongside {c.name}</h2></div>
+        <div><span class="eyebrow-label">In practice</span><h2 class="h2" style="margin-top:12px;max-width:18ch">Running Ollasync alongside {c.name}</h2></div>
         <div class="deep__body">{c.alongside.map((p) => <p>{p}</p>)}</div>
       </div>
     </div>
@@ -176,7 +176,7 @@ const limits = [
     </div>
   </section>
 
-  <Faq items={faq} title={`OllaSync vs ${c.name} — FAQ`} />
+  <Faq items={faq} title={`Ollasync vs ${c.name} — FAQ`} />
   <Cta
     title={`Translate your ${c.name} meetings into ${LANG_COUNT} languages.`}
     sub="Keep the one-click experience your team expects, with live translation, AI notes and optional end-to-end encryption. Start free, or book a demo."

@@ -7,9 +7,9 @@ import Cta from '../components/Cta.astro';
 import { SITE } from '../consts';
 import { DESKTOP_APP_NAME, DESKTOP_PUBLISHER, DESKTOP_DOWNLOAD } from '../data/desktopReleases';
 
-const title = 'Download OllaSync for Windows';
+const title = 'Download Ollasync for Windows';
 const description =
-  'Download the OllaSync desktop app for Windows 10 and 11: signed installer, portable version, checksums and how updates work.';
+  'Download the Ollasync desktop app for Windows 10 and 11: signed installer, portable version, checksums and how updates work.';
 
 // No version, date or release notes on this page: those belong in the app's dashboard (owner, 3 December 2026).
 const latest = DESKTOP_DOWNLOAD;
@@ -20,26 +20,26 @@ const mb = (bytes: number) => `${Math.round(bytes / 1048576)} MB`;
 const reasons = [
   { icon: 'video', title: 'Its own window', body: 'Meetings open in their own window instead of one browser tab among many. Sign in once and you stay signed in.' },
   { icon: 'layers', title: 'Share your screen and draw on it', body: 'Annotate on top of the screen you share. Viewers see your drawings; your toolbar and the floating meeting window stay out of the picture.' },
-  { icon: 'key', title: 'The same OllaSync', body: 'Your account, meetings, recordings and settings are the ones you use in the browser. There is no separate sign-up.' },
+  { icon: 'key', title: 'The same Ollasync', body: 'Your account, meetings, recordings and settings are the ones you use in the browser. There is no separate sign-up.' },
 ];
 
 const steps = [
   { title: 'Download the installer', body: `One file, ${mb(latest.installer.bytes)}. It needs ${REQUIRES}.` },
   { title: 'Run it', body: `Windows shows the publisher as ${DESKTOP_PUBLISHER}. The installer is signed, so Windows can check it has not been changed.` },
-  { title: 'Open it and sign in', body: `The app is listed as “${DESKTOP_APP_NAME}” in the Start menu. Sign in with your OllaSync account.` },
+  { title: 'Open it and sign in', body: `The app is listed as “${DESKTOP_APP_NAME}” in the Start menu. Sign in with your Ollasync account.` },
 ];
 
 const faq = [
-  { q: 'Do I need the app to use OllaSync?', a: 'No. OllaSync runs in the browser with nothing to install. The Windows app gives people who host often a window of its own and screen sharing with annotation.' },
+  { q: 'Do I need the app to use Ollasync?', a: 'No. Ollasync runs in the browser with nothing to install. The Windows app gives people who host often a window of its own and screen sharing with annotation.' },
   { q: 'Which Windows versions are supported?', a: `${REQUIRES}.` },
   { q: 'Installer or portable version: which one should I take?', a: 'The installer suits most people: it adds the app to the Start menu and keeps it up to date. The portable version runs without installing and keeps its data in a folder next to the file, but it does not update itself.' },
-  { q: 'Is there an app for Mac or Linux?', a: 'The desktop app is for Windows. On Mac, Linux, ChromeOS, phones and tablets, OllaSync runs in the browser.' },
+  { q: 'Is there an app for Mac or Linux?', a: 'The desktop app is for Windows. On Mac, Linux, ChromeOS, phones and tablets, Ollasync runs in the browser.' },
 ];
 
 const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'OllaSync for Windows',
+  name: 'Ollasync for Windows',
   operatingSystem: 'Windows 10, Windows 11',
   applicationCategory: 'CommunicationApplication',
   downloadUrl: `${SITE.url}${href(latest.installer.file)}`,
@@ -52,7 +52,7 @@ const appSchema = {
     eyebrow="Desktop app"
     eyebrowIcon="layers"
     crumbs={[{ label: 'Download' }]}
-    title="OllaSync for"
+    title="Ollasync for"
     titleAccent="Windows"
     lead="Your meetings in a window of their own, with the same account and the same meetings as in the browser."
   >
@@ -135,7 +135,7 @@ const appSchema = {
   </section>
 
   <Faq items={faq} title="Questions about the app" />
-  <Cta title="Prefer the browser?" sub="OllaSync runs in the browser with nothing to install. Start a meeting with live translation, screen sharing, recordings and AI notes." />
+  <Cta title="Prefer the browser?" sub="Ollasync runs in the browser with nothing to install. Start a meeting with live translation, screen sharing, recordings and AI notes." />
 </Base>
 
 <style>

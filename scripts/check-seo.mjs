@@ -181,6 +181,12 @@ const downloadText = download.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').r
 assert.ok(!/\b\d+\.\d+\.\d+\b|\bversion \d|release notes|changelog|what'?s new/i.test(downloadText), '/download/: shows a version number or release notes');
 assert.ok(!/softwareVersion|datePublished/.test(download), '/download/: structured data names a version or release date');
 
+// Brand rule (2026-12-03): the name is written "Ollasync". The earlier spelling may appear only as the schema alternateName.
+for (const [route, html] of htmlByRoute) {
+  const rest = html.replace(/"alternateName":"OllaSync"/g, '');
+  assert.ok(!rest.includes('OllaSync'), `${route}: writes "OllaSync"; the name is "Ollasync"`);
+}
+
 // Brand rule (2026-11-25): no gradient colours anywhere on the static site — solid fills only.
 function* builtAssets(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {

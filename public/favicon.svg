@@ -1,4 +1,4 @@
-<!-- OllaSync mark — same paths as src/components/BrandMark.astro. Master for the raster icons:
+<!-- Ollasync mark — same paths as src/components/BrandMark.astro. Master for the raster icons:
      scripts/build-brand-icons.mjs renders this into favicon.ico, apple-touch-icon.png and logo.png.
      Hosted as a real FILE (plus favicon.ico / apple-touch-icon.png) because Google's SERP favicon
      fetcher and bookmark/touch-icon consumers cannot read an inline data: URI. -->

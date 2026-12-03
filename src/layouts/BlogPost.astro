@@ -21,23 +21,23 @@ const fmt = (dt: Date) => dt.toLocaleDateString('en-GB', { year: 'numeric', mont
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const cover = d.cover || d.heroImage || SITE.ogImage;
 
-// "See it in OllaSync": up to three product pages that match what the post is about, so every article passes
+// "See it in Ollasync": up to three product pages that match what the post is about, so every article passes
 // readers (and link equity) on to the pages that answer the buying question. Most specific matches first.
 const subject = `${post.slug} ${d.title} ${d.description}`.toLowerCase();
 const PRODUCT_LINKS: [RegExp, string, string][] = [
-  [/zoom/, '/vs/zoom/', 'OllaSync vs Zoom'],
-  [/microsoft|\bteams\b/, '/vs/microsoft-teams/', 'OllaSync vs Microsoft Teams'],
-  [/google[- ]meet/, '/vs/google-meet/', 'OllaSync vs Google Meet'],
-  [/webex/, '/vs/webex/', 'OllaSync vs Webex'],
-  [/bigbluebutton/, '/vs/bigbluebutton/', 'OllaSync vs BigBlueButton'],
+  [/zoom/, '/vs/zoom/', 'Ollasync vs Zoom'],
+  [/microsoft|\bteams\b/, '/vs/microsoft-teams/', 'Ollasync vs Microsoft Teams'],
+  [/google[- ]meet/, '/vs/google-meet/', 'Ollasync vs Google Meet'],
+  [/webex/, '/vs/webex/', 'Ollasync vs Webex'],
+  [/bigbluebutton/, '/vs/bigbluebutton/', 'Ollasync vs BigBlueButton'],
   ...LANGUAGES.filter((l) => l.code !== 'en').map((l): [RegExp, string, string] => [new RegExp(`\\b${l.name.toLowerCase()}\\b`), `/languages/${l.code}/`, `Live ${l.name} translation`]),
   [/translat|multilingual|language|interpret/, '/features/live-translation/', 'Live voice translation'],
   [/caption|subtitle|accessib|deaf|hearing/, '/features/live-captions/', 'Live translated captions'],
   [/notes|transcri|summar|minutes|action item/, '/features/ai/', 'AI meeting notes'],
   [/record/, '/features/recordings/', 'Meeting recordings'],
-  [/encrypt|secur|privacy|gdpr|hipaa|complian|self-host/, '/security/', 'How OllaSync secures meetings'],
+  [/encrypt|secur|privacy|gdpr|hipaa|complian|self-host/, '/security/', 'How Ollasync secures meetings'],
   [/classroom|train|onboard|teach|learn|educat|tutor/, '/virtual-classroom-software/', 'Virtual classroom software'],
-  [/pric|cost|cheap|budget|licen/, '/pricing/', 'OllaSync pricing'],
+  [/pric|cost|cheap|budget|licen/, '/pricing/', 'Ollasync pricing'],
   [/meeting|town hall|webinar|all-hands|conferenc|remote/, '/features/video-meetings/', 'Video meetings with translation'],
 ];
 const productLinks = PRODUCT_LINKS.filter(([re]) => re.test(subject)).slice(0, 3);
@@ -116,11 +116,11 @@ const schemas = [schema, faqSchema, listSchema].filter(Boolean) as object[];
 
           <div class="sidebar-card promo-card">
             <span class="sidebar-badge sidebar-badge--teal"><Icon name="shield-check" size={13} stroke="var(--teal)" /> Enterprise Alternative</span>
-            <h4 class="promo-card__title">Deploy OllaSync AI Meetings</h4>
+            <h4 class="promo-card__title">Deploy Ollasync AI Meetings</h4>
             <p class="promo-card__desc">Browser-native video meetings with live voice translation, automated meeting minutes, and zero add-on license traps.</p>
             <div class="promo-card__actions">
-              <a href={SITE.appUrl} class="btn btn-primary btn-sm promo-btn">Try OllaSync Free <span class="arrow">→</span></a>
-              <a href="/vs/microsoft-teams" class="promo-link">Compare Teams vs OllaSync</a>
+              <a href={SITE.appUrl} class="btn btn-primary btn-sm promo-btn">Try Ollasync Free <span class="arrow">→</span></a>
+              <a href="/vs/microsoft-teams" class="promo-link">Compare Teams vs Ollasync</a>
             </div>
           </div>
 
@@ -182,8 +182,8 @@ const schemas = [schema, faqSchema, listSchema].filter(Boolean) as object[];
         {topic && (
           <p class="post__topic-link">Explore more in <a href={`/blog/topics/${topic}/`}>{topics[topic].title}</a> and <a href={topics[topic].product.href}>{topics[topic].product.label.toLowerCase()}</a>.</p>
         )}
-        <nav class="post__product" aria-label="See it in OllaSync">
-          <span class="post__product-label">See it in OllaSync</span>
+        <nav class="post__product" aria-label="See it in Ollasync">
+          <span class="post__product-label">See it in Ollasync</span>
           {productLinks.map(([, href, label]) => <a href={href} class="post__product-link">{label} <span aria-hidden="true">→</span></a>)}
         </nav>
         {d.sources.length > 0 && (
@@ -218,8 +218,8 @@ const schemas = [schema, faqSchema, listSchema].filter(Boolean) as object[];
   </article>
   <Cta
     title={d.category === 'Comparisons' ? 'Cut AI meeting costs by up to 64%.' : undefined}
-    sub={d.category === 'Comparisons' ? 'OllaSync delivers browser-based video meetings with real-time translation, transcription, and automated AI summaries without costly add-on license traps.' : undefined}
-    primary={d.category === 'Comparisons' ? { label: 'Start free with OllaSync', href: SITE.appUrl } : undefined}
+    sub={d.category === 'Comparisons' ? 'Ollasync delivers browser-based video meetings with real-time translation, transcription, and automated AI summaries without costly add-on license traps.' : undefined}
+    primary={d.category === 'Comparisons' ? { label: 'Start free with Ollasync', href: SITE.appUrl } : undefined}
     secondary={d.category === 'Comparisons' ? { label: 'Book an enterprise demo', href: '/contact' } : undefined}
   />
 </Base>

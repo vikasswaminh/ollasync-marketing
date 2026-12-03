@@ -19,7 +19,7 @@ export interface LanguagePage {
 
 export const LANGUAGE_PAGES: Record<string, LanguagePage> = {
   es: {
-    who: 'Spanish is the language of the other end of many calls: the sales team in Mexico City joining a quarterly review run from New York, the engineers in Madrid on a product sync led from London, the support team in Bogotá being trained on a new release. With OllaSync the presenter keeps speaking English and the Spanish speakers follow in Spanish, without anyone waiting for a recap.',
+    who: 'Spanish is the language of the other end of many calls: the sales team in Mexico City joining a quarterly review run from New York, the engineers in Madrid on a product sync led from London, the support team in Bogotá being trained on a new release. With Ollasync the presenter keeps speaking English and the Spanish speakers follow in Spanish, without anyone waiting for a recap.',
     lines: ['¿Todos pueden ver mi pantalla?', 'Revisemos el plan de lanzamiento de la próxima semana.', 'Enviaré las notas de la reunión después de la llamada.'],
   },
   fr: {

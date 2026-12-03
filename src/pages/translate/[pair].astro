@@ -22,7 +22,7 @@ export function getStaticPaths() {
 const { l, pair } = Astro.props;
 const name = l.name;
 const dir = l.rtl ? 'rtl' : undefined;
-// + " · OllaSync" from the layout; the long form fits names up to 8 letters, the rest take the short form.
+// + " · Ollasync" from the layout; the long form fits names up to 8 letters, the rest take the short form.
 const longTitle = `English to ${name} Live Translation for Meetings`;
 const title = longTitle.length <= 49 ? longTitle : `English to ${name} Live Meeting Translation`;
 const longDescription = `Live English to ${name} translation for meetings: ${name} captions and spoken voice, and ${name} speakers heard in English. Both ways, in the browser.`;
@@ -41,7 +41,7 @@ const schema = {
   serviceType: 'Real-time voice translation for meetings and live training',
   description,
   url: pageUrl,
-  provider: { '@type': 'Organization', name: 'OllaSync' },
+  provider: { '@type': 'Organization', name: 'Ollasync' },
   availableLanguage: ['English', name],
 };
 ---
@@ -146,7 +146,7 @@ const schema = {
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <p class="muted" data-reveal style="font-size:15px">More on {name}: <a class="inline" href={`/languages/${l.code}/`}>{name} live translation</a> · <a class="inline" href="/features/live-translation/">how live translation works</a> · <a class="inline" href="/pricing/">pricing</a> · <a class="inline" href="/vs/zoom/">OllaSync vs Zoom</a></p>
+      <p class="muted" data-reveal style="font-size:15px">More on {name}: <a class="inline" href={`/languages/${l.code}/`}>{name} live translation</a> · <a class="inline" href="/features/live-translation/">how live translation works</a> · <a class="inline" href="/pricing/">pricing</a> · <a class="inline" href="/vs/zoom/">Ollasync vs Zoom</a></p>
     </div>
   </section>
 
