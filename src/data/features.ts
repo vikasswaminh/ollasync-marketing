@@ -178,7 +178,7 @@ export const FEATURES: Feature[] = [
         bullets: ['Pick your audio language first — language switching is paused while the recorder runs', 'Put the presenter or shared screen you want on your main tile before you start', 'Keep the tab open until the file has saved to your downloads', 'Recording other people may need their consent where you are — ask before you start'] },
       { eyebrow: 'Plans and limits', title: 'On every plan, as long as the meeting runs.',
         body: 'Local recording is included on Free, Pro and Business. A recording can only be as long as the meeting it captures: Free meetings run up to 30 minutes, and Pro and Business meetings up to 8 hours each, with unlimited meetings a month. Cloud recording — the host’s single recording in the workspace — comes with Pro; the pricing page lists what each plan includes.',
-        bullets: ['Local recording: every plan, Free included', 'Free: meetings up to 30 minutes, up to 50 people', 'Pro and Business: unlimited meetings a month, up to 8 hours each, up to 100 people'] },
+        bullets: ['Local recording: every plan, Free included', 'Free: meetings up to 30 minutes, up to 50 people', 'Pro and Business: unlimited meetings a month, up to 8 hours each; up to 100 people on Pro, 300 on Business'] },
     ],
     comparison: {
       eyebrow: 'Local vs cloud recording',
@@ -252,7 +252,7 @@ export const FEATURES: Feature[] = [
         body: 'Every past session keeps its attendance — who joined — in the meeting’s session history in the dashboard. A wrap-up email can reach the host when a meeting ends. Record a meeting and it can be transcribed and summarised into notes with a summary, the key topics and the action items, which the host can send to everyone invited in one step. Attendance, the wrap-up email and automatic notes are each switches in the workspace settings.',
         bullets: ['Attendance kept for every past session', 'Optional wrap-up email to the host', 'AI notes from recorded meetings — opt-in per workspace'] },
       { eyebrow: 'Plans and limits', title: 'Free to start, per seat when you grow.',
-        body: 'The Free plan runs 30-minute meetings for up to 50 people. Pro and Business run unlimited meetings a month, up to 8 hours each, for up to 100 people. Seats are for hosts — guests never need one. Business adds single sign-on (OIDC, Entra ID). Annual billing takes about 30% off; the pricing page has every plan side by side.',
+        body: 'The Free plan runs 30-minute meetings for up to 50 people. Pro and Business run unlimited meetings a month, up to 8 hours each, for up to 100 people on Pro and 300 on Business. Seats are for hosts — guests never need one. Business adds single sign-on (OIDC, Entra ID). Annual billing takes about 30% off; the pricing page has every plan side by side.',
         bullets: ['Free: $0, 30-minute meetings, up to 50 people, 4 h translated voice a month', 'Pro: $5 per seat a month ($3.50 billed annually), 20 h translated voice a month, cloud recording', 'Business: $19 per seat a month ($13 billed annually), unlimited translated voice, SSO'] },
       { eyebrow: 'Security and deployment', title: 'Encrypted in transit, end-to-end when you need it.',
         body: 'Meeting media is encrypted in transit on every call. For sensitive conversations, turn on end-to-end encryption for that meeting: live translation still works, but the meeting cannot be recorded, transcribed or summarised — a deliberate trade. Ollasync runs in the browser as a cloud service and is also offered self-hosted for regulated industries such as healthcare, legal, finance and government. Controls and a data-processing agreement are set out on the security and DPA pages.' },
@@ -261,8 +261,8 @@ export const FEATURES: Feature[] = [
       'Meeting media is encrypted in transit on every call, with end-to-end encryption available per meeting for video, audio and screen share — encrypted in the browser under a key held by the participants. The security page sets out each layer.',
     faq: [
       { q: 'Do participants need to install anything?', a: 'No. Meetings run in any modern browser on desktop or mobile, with no download. Invited guests can join from a link without an account, gated by your waiting room.' },
-      { q: 'Is there a free plan?', a: 'Yes. The Free plan is $0 with 30-minute meetings for up to 50 people. Pro and Business add unlimited meetings a month, up to 8 hours each, for up to 100 people.' },
-      { q: 'How many people can join?', a: 'Up to 100 people on Pro and Business, and 50 on Free. See the pricing page for each plan’s limits.' },
+      { q: 'Is there a free plan?', a: 'Yes. The Free plan is $0 with 30-minute meetings for up to 50 people. Pro and Business add unlimited meetings a month, up to 8 hours each, for up to 100 people on Pro and 300 on Business.' },
+      { q: 'How many people can join?', a: 'Up to 300 people on Business, 100 on Pro and 50 on Free. See the pricing page for each plan’s limits.' },
       { q: 'How long can a meeting last?', a: 'Up to 30 minutes on Free, and up to 8 hours on Pro and Business, with unlimited meetings a month on both.' },
       { q: 'Do I need a 4K camera?', a: 'To send 4K you need a camera that captures it and a connection that can carry it. Video adapts down automatically when either is missing, and a low-data mode is there for weak networks.' },
       { q: 'Are meetings end-to-end encrypted?', a: 'Meeting media is always encrypted in transit. End-to-end encryption is optional per meeting and covers video, audio and screen share; live translation still works, but an end-to-end encrypted meeting cannot be recorded or summarised. See the security page for each layer.' },
@@ -393,7 +393,7 @@ export const FEATURES: Feature[] = [
         body: 'With AI notes switched on for the workspace, a recorded meeting is transcribed and summarised after it ends: a summary, the key topics and the action items. From the recording, the host can send those notes to everyone on the invite list, or to addresses they type, in one step — and anyone with access can ask an assistant questions about the meeting.' },
       { eyebrow: 'Limits', title: 'What recording deliberately does not do.',
         body: 'Some limits are there on purpose. Recording is never silent, and it is not available in meetings that need the strongest privacy. Others come from the plan: a recording can only be as long as the meeting it captures.',
-        bullets: ['No recording, transcript or notes in end-to-end encrypted meetings — a deliberate trade', 'No silent capture: everyone in the meeting can see it is being recorded', 'Free meetings run up to 30 minutes; Pro and Business meetings up to 8 hours each', 'Meetings hold up to 100 people on Pro and Business, 50 on Free'] },
+        bullets: ['No recording, transcript or notes in end-to-end encrypted meetings — a deliberate trade', 'No silent capture: everyone in the meeting can see it is being recorded', 'Free meetings run up to 30 minutes; Pro and Business meetings up to 8 hours each', 'Meetings hold up to 300 people on Business, 100 on Pro and 50 on Free'] },
     ],
     securityNote:
       'Recordings are access-controlled and stored privately in your workspace, never behind a public link, and kept for as long as the host decides. End-to-end encrypted meetings cannot be recorded, transcribed or summarised — they are deliberately kept un-recordable.',

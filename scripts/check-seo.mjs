@@ -181,6 +181,10 @@ const downloadText = download.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').r
 assert.ok(!/\b\d+\.\d+\.\d+\b|\bversion \d|release notes|changelog|what'?s new/i.test(downloadText), '/download/: shows a version number or release notes');
 assert.ok(!/softwareVersion|datePublished/.test(download), '/download/: structured data names a version or release date');
 
+// Plan limits (owner, 2026-12-04): Business meetings hold up to 300 people, Pro 100, Free 50.
+const pricing = htmlByRoute.get('/pricing/') || '';
+assert.ok(pricing.includes('Up to 300 people') && pricing.includes('Up to 100 people'), '/pricing/: Business must list up to 300 people and Pro up to 100');
+
 // Brand rule (2026-12-03): the name is written "Ollasync". The earlier spelling may appear only as the schema alternateName.
 for (const [route, html] of htmlByRoute) {
   const rest = html.replace(/"alternateName":"OllaSync"/g, '');

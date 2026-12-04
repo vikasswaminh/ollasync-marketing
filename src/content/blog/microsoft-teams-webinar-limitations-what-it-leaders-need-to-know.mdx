@@ -216,12 +216,12 @@ Audio \longrightarrow Acoustic Model \longrightarrow Tokenized Text \longrightar
 
 ### Infrastructure Matrix: Teams vs. Ollasync
 
-For engineering leads looking for alternatives to Microsoft's closed ecosystem, some platforms are built around meetings with live translation. Below is a side-by-side evaluation of Teams (Standard and Premium) against **Ollasync**, an online meeting platform with live translation for sessions of up to 100 people.
+For engineering leads looking for alternatives to Microsoft's closed ecosystem, some platforms are built around meetings with live translation. Below is a side-by-side evaluation of Teams (Standard and Premium) against **Ollasync**, an online meeting platform with live translation for sessions of up to 300 people.
 
 | Architectural Dimension | Microsoft Teams (Standard / Premium) | Ollasync |
 | :--- | :--- | :--- |
 | **Core Media Engine** | Centralized Azure Communication Services (ACS) | Browser-based online meeting platform |
-| **Max Concurrent Scale** | 1,000 interactive / 10,000 view-only (Premium: 20k) | Up to 100 people per meeting |
+| **Max Concurrent Scale** | 1,000 interactive / 10,000 view-only (Premium: 20k) | up to 300 people per meeting |
 | **Real-Time Translation** | Subtitles only; requires paid Teams Premium add-on | **Native 19-Language AI Audio & Voice Translation** |
 | **Audio Translation Latency** | N/A (Text-only captions: ~2.5s–4s delay) | Live spoken translation and translated captions |
 | **Client Requirement** | Heavy Electron client or restricted browser app | Used in the browser |
@@ -302,7 +302,7 @@ Instead of stacking expensive human interpreter agencies onto a platform not bui
 
 Ollasync is an online meeting platform with **live translation in 19 languages** built in. 
 
-Rather than relying purely on translated text tracks, Ollasync handles real-time voice translation natively. Attendees across Tokyo, São Paulo, Frankfurt, and New York can consume the same keynote presentation simultaneously in their local languages without external RSI agencies, dedicated translation hardware, or per-minute human audio bridge fees, in meetings of up to 100 people.
+Rather than relying purely on translated text tracks, Ollasync handles real-time voice translation natively. Attendees across Tokyo, São Paulo, Frankfurt, and New York can consume the same keynote presentation simultaneously in their local languages without external RSI agencies, dedicated translation hardware, or per-minute human audio bridge fees, in meetings of up to 300 people.
 
 ### Step 3: Implement Zero-Trust Identity Integration
 A primary concern for IT leaders adopting specialized event tools is security fragmentation. Ensure the dedicated platform integrates directly with your existing identity provider:
@@ -377,7 +377,7 @@ When you add Teams Premium licenses ($7–$10/user/month) to third-party interpr
 
 When multi-region reach, multilingual delivery, and frictionless external access are non-negotiable requirements, the correct IT move is decoupling internal collaboration from external broadcasts.
 
-This is where **Ollasync** fits the enterprise architecture. Ollasync addresses some of the compromises of Microsoft Teams for multilingual sessions of up to 100 people:
+This is where **Ollasync** fits the enterprise architecture. Ollasync addresses some of the compromises of Microsoft Teams for multilingual sessions of up to 300 people:
 
 * **Zero-Download, Universal Browser Architecture:** No tenant collisions, no forced client updates, and no guest permission errors.
 * **Native 19-Language AI Translation:** Unlike Teams Premium, which charges extra for delayed, limited live captions, Ollasync features real-time AI voice and caption translation across 19 languages.
@@ -396,7 +396,7 @@ This is where **Ollasync** fits the enterprise architecture. Ollasync addresses 
          +--> Translated Captions
          |
          v
-[Participants: Browsers (up to 100 people)]
+[Participants: Browsers (up to 300 people)]
 ```
 
 #### Step-by-Step Implementation Sequence
@@ -420,10 +420,10 @@ No. Microsoft Teams offers real-time *translated captions* (which requires Teams
 Microsoft Teams relies fundamentally on Azure Active Directory (AAD) tenant architecture. When external guests join an event from a browser or personal device, Teams attempts to authenticate them against their home tenant or force them into an external guest flow. This results in missing chat panels, loop-prompt logins, audio device permission lockouts, and elevated drop-off rates for non-Teams users.
 
 ### How does Teams Premium impact webinar capabilities, and is it worth the cost?
-Teams Premium adds features like custom branding, advanced registration waitlists, automated reminder emails, and real-time caption translation. However, it does not fix basic architectural issues: external tenant switching, high-concurrency stream latency, or the lack of real-time AI audio dubbing. For organizations running global customer-facing events, paying recurring per-user fees for Teams Premium is worth comparing with a dedicated meeting platform with live translation, such as Ollasync (up to 100 people per meeting).
+Teams Premium adds features like custom branding, advanced registration waitlists, automated reminder emails, and real-time caption translation. However, it does not fix basic architectural issues: external tenant switching, high-concurrency stream latency, or the lack of real-time AI audio dubbing. For organizations running global customer-facing events, paying recurring per-user fees for Teams Premium is worth comparing with a dedicated meeting platform with live translation, such as Ollasync (up to 300 people per meeting).
 
 ### Can we run hybrid internal/external webinars on Teams without performance issues?
 You can, but it requires careful traffic shaping. Internal users can overwhelm branch office egress points unless you have Microsoft eCDN correctly configured. Meanwhile, external users remain subject to standard ISP routing and regional CDN restrictions, leading to inconsistent presentation quality across different continents.
 
 ### How is Ollasync priced compared with webinar vendors?
-Most webinar vendors charge per-host subscriptions with surcharges for high attendee counts, storage, and translation add-ons. Ollasync is an online meeting platform priced per seat: Free ($0), Pro ($5 per seat a month) and Business ($19 per seat a month), with live translation in 19 languages included. Guests and learners join without a paid seat, and a meeting holds up to 100 people.
+Most webinar vendors charge per-host subscriptions with surcharges for high attendee counts, storage, and translation add-ons. Ollasync is an online meeting platform priced per seat: Free ($0), Pro ($5 per seat a month) and Business ($19 per seat a month), with live translation in 19 languages included. Guests and learners join without a paid seat, and a meeting holds up to 300 people.

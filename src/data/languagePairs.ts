@@ -361,7 +361,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'Should Marathi speakers just use Hindi?', a: 'No need. Marathi is offered as its own language, and each person picks the one they understand best. In a mixed Maharashtra meeting, some people can follow in Marathi and others in Hindi, with English speakers alongside — up to five languages in one meeting.' },
       { q: 'Can branch staff join from a phone?', a: 'Yes. They join from the link in a modern mobile browser with nothing to install and no account for invited guests. They choose Marathi captions, spoken Marathi or both, and can switch on whichever suits the place they are joining from.' },
       { q: 'Is it suitable for a co-operative’s formal general meeting?', a: 'It helps members follow, but it is machine translation of live speech, not certified interpretation. Keep the formal minutes and resolutions in writing, in Marathi, and treat the live translation as a way to make sure everyone can follow the discussion.' },
-      { q: 'How many people can join a Marathi meeting?', a: 'Up to 50 people on Free, where meetings run up to 30 minutes, and up to 100 people on Pro and Business, where meetings run up to 8 hours each. Translated captions are included on every plan; spoken Marathi is 4 hours a month on Free, 20 on Pro and unlimited on Business.' },
+      { q: 'How many people can join a Marathi meeting?', a: 'Up to 50 people on Free, where meetings run up to 30 minutes, up to 100 people on Pro and up to 300 on Business, where meetings run up to 8 hours each. Translated captions are included on every plan; spoken Marathi is 4 hours a month on Free, 20 on Pro and unlimited on Business.' },
     ],
   },
   bn: {

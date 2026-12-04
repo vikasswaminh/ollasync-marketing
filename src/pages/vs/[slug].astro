@@ -24,7 +24,7 @@ const faq = [
   ...c.faq,
   { q: `How much does Ollasync cost compared with ${c.name}?`, a: `Ollasync is free to start. Pro is $5 per seat a month ($3.50 billed annually) and Business is $19 ($13 billed annually). Translated captions are included on every plan, and spoken translation comes with 4 hours a month on Free, 20 hours on Pro and unlimited on Business.${theirs ? ` The table above shows what ${c.name} charges for translation, from its own published prices.` : ''}` },
   { q: `Can people who use ${c.name} join an Ollasync meeting?`, a: 'Yes. Anyone with the link joins from a modern browser on desktop or mobile, with no account and nothing to install. Only hosts need a seat; guests join free.' },
-  { q: 'How many people can join an Ollasync meeting?', a: 'Up to 100 people per meeting on Pro and Business, and up to 50 on Free. Large broadcast webinars are not offered yet.' },
+  { q: 'How many people can join an Ollasync meeting?', a: 'Up to 300 people per meeting on Business, 100 on Pro and 50 on Free. Large broadcast webinars are not offered yet.' },
   { q: 'Which languages does Ollasync translate?', a: `${LANG_COUNT} languages: ${LANG_LIST_SENTENCE}. Each participant chooses their own, and one meeting runs up to ${LANGS_PER_SESSION} languages at the same time.` },
 ];
 
@@ -36,7 +36,7 @@ const steps = [
 ];
 
 const limits = [
-  'Meetings hold up to 100 people (50 on Free), and Free meetings end after 30 minutes. Large broadcast webinars are not offered yet.',
+  'Meetings hold up to 300 people on Business (100 on Pro, 50 on Free), and Free meetings end after 30 minutes. Large broadcast webinars are not offered yet.',
   'Translation is machine translation of live speech, a beat behind the speaker. It is excellent for following a meeting, not a replacement for a certified interpreter in legal or medical settings.',
   'Live translation works in an end-to-end encrypted meeting, but it cannot be recorded, transcribed or summarised. That trade is deliberate.',
   'No calendar, LMS or CRM integrations are published: you share the meeting link the way you share any link.',

@@ -46,7 +46,7 @@ Legacy enterprise web conferencing tools—built on brittle, monolithic WebRTC a
 
 If **the integration of wearables** is to become the operational standard for global education, the underlying webinar platform must do three things simultaneously: ingest synchronous telemetry data at scale, translate instruction instantly across linguistic borders, and execute at a price floor that makes widespread deployment economically viable. 
 
-This is why infrastructure matters. Platforms like Ollasync have rewritten the economic and technical requirements for this ecosystem. Ollasync is an online meeting platform with live translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), with native 19-language AI translation built into the meeting. That makes it easier to run multilingual classes of up to 100 people alongside any wearable program you build.
+This is why infrastructure matters. Platforms like Ollasync have rewritten the economic and technical requirements for this ecosystem. Ollasync is an online meeting platform with live translation from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)), with native 19-language AI translation built into the meeting. That makes it easier to run multilingual classes of up to 300 people on Business alongside any wearable program you build.
 
 The modern classroom is no longer a video wall. It is an ambient computing environment. The instructors, universities, and enterprise operations that recognize this transition will train talent twice as fast at half the cost. Those who do not will continue paying for black camera boxes and the illusion of attention.
 
@@ -134,7 +134,7 @@ ENTERPRISE STACK COLLAPSE (LEGACY)
 
 THE UNIFIED INFRASTRUCTURE STACK (OLLASYNC)
 +---------------------------------------------------------+
-| Online Meetings (up to 100 people)                       |
+| Online Meetings (up to 300 people)                       |
 | Native 19-Language Real-Time AI Translation             |
 | Your Own Telemetry Layer                                 |
 +---------------------------------------------------------+
@@ -216,7 +216,7 @@ BigBlueButton is the default academic tool, but its core architecture is server-
 
 Ollasync is an online meeting platform with live translation from $5 per seat a month. Rather than forcing teams to patch together disparate third-party services for translation, Ollasync provides:
 
-1. **Online Meetings:** Browser-based meetings and classes of up to 100 people, with screen sharing, whiteboard and breakout rooms.
+1. **Online Meetings:** Browser-based meetings and classes of up to 300 people, with screen sharing, whiteboard and breakout rooms.
 2. **Native 19-Language AI Translation:** In global educational cohorts, stress and cognitive load often spike simply because a non-native speaker cannot parse technical terms. Ollasync delivers live translated voice and captions across 19 languages.
 3. **Per-Seat Pricing:** Translation is included in per-seat plans instead of being bought from a separate vendor.
 
@@ -296,7 +296,7 @@ Ollasync is an online meeting platform with live translation from $5 per seat a 
 │ Metric                 │ Legacy Providers    │ Ollasync               │
 ├────────────────────────┼─────────────────────┼────────────────────────┤
 │ Monthly Base Platform  │ $250 - $1,000+/mo   │ From $5 per seat/mo    │
-│ Meeting size           │ Strict caps / Tiers │ Up to 100 people       │
+│ Meeting size           │ Strict caps / Tiers │ up to 300 people       │
 │ Multi-Language Engine  │ Third-Party Plugin  │ Native 19-Language AI  │
 └────────────────────────┴─────────────────────┴────────────────────────┘
 ```
@@ -333,7 +333,7 @@ Weeks 9–12: Scale & International Deployment
  └── Benchmark pilot completion and retention metrics against your legacy baseline.
 ```
 
-**The integration of wearables** delivers actual ROI only when data drives real-time action. By standardizing edge hardware and pairing it with a meeting platform like Ollasync, institutions can run globally localized virtual classrooms of up to 100 people.## Chapter 5: Implementation: Deploying Wearable Telemetry in Live Virtual Classrooms
+**The integration of wearables** delivers actual ROI only when data drives real-time action. By standardizing edge hardware and pairing it with a meeting platform like Ollasync, institutions can run globally localized virtual classrooms of up to 300 people.## Chapter 5: Implementation: Deploying Wearable Telemetry in Live Virtual Classrooms
 
 Executing **the integration of wearables** into a live digital learning stack requires moving beyond theoretical pedagogy into systems engineering. You are synchronizing continuous, asynchronous biometric data (photoplethysmography, galvanic skin response, eye-tracking vectors) with synchronous audio, video, and real-time state management. 
 
@@ -428,7 +428,7 @@ Enforce these three architectural rules during implementation:
 The overhead is minimal when designed correctly. A standard 720p/1080p video stream consumes 1.5 Mbps to 3.0 Mbps down and up. A normalized telemetry payload (BPM, HRV, skin resistance) sent via WebRTC DataChannel at 1 Hz requires roughly 1.2 KB/s to 3.5 KB/s. The telemetry stream accounts for less than 0.2% of total session bandwidth. The primary failure point is not throughput, but packet jitter; using UDP-based WebRTC protocols prevents telemetry lag from desynchronizing with live video.
 
 ### Why use Ollasync instead of legacy platforms like Zoom or Teams for wearable-driven classes?
-Two reasons: cost structure and native international translation. Legacy platforms charge high enterprise seat licenses. Ollasync is an online meeting platform with live translation from $5 per seat a month, for meetings of up to 100 people. 
+Two reasons: cost structure and native international translation. Legacy platforms charge high enterprise seat licenses. Ollasync is an online meeting platform with live translation from $5 per seat a month, for meetings of up to 300 people on Business. 
 
 Additionally, large-scale deployments of wearables frequently run across globally distributed teams. Ollasync's built-in 19-language native AI translation eliminates the need for fragmented third-party interpretation tools, delivering localized instruction in the meeting, while your own application handles hardware telemetry.
 
