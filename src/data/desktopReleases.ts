@@ -11,13 +11,13 @@ export const DESKTOP_APP_NAME = 'Ollasync Studio';
 
 export const DESKTOP_DOWNLOAD: { installer: DesktopFile; portable: DesktopFile } = {
   installer: {
-    file: 'OllasyncStudio-Setup-0.9.17.exe',
-    bytes: 121360960,
-    sha256: '38c90d8a01382b4c35efe8db1c9f71d5b3a48953b14755871988b36f8547b92b',
+    file: 'OllasyncStudio-Setup-0.9.19.exe',
+    bytes: 121769168,
+    sha256: 'c9cf1656913e431ee6033a9df23e9ea8f77990935e05466a54338c9c7fbf7d7b',
   },
   portable: {
-    file: 'OllasyncStudio-0.9.17-portable.exe',
-    bytes: 110441728,
-    sha256: '5396a276815cd920c70d5d71498a2d2234e8e8a99b2adb3b40d9af81df4fb7e5',
+    file: 'OllasyncStudio-0.9.19-portable.exe',
+    bytes: 110809672,
+    sha256: '01c02b3908f049e45b05e492fa2ebebc49007a030acc1e109660a896c47c0a89',
   },
 };
