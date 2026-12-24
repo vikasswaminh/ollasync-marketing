@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import StartupOffer from '../components/StartupOffer.astro';
 import { SITE } from '../consts';
 import { LANG_COUNT } from '../data/languages';
 
@@ -123,6 +124,7 @@ const offerSchema = {
       <p class="center muted" style="margin-top:8px;font-size:14px"><a href="/vs/#translation-pricing">Compare what Zoom, Teams, Meet and Webex charge for translation →</a></p>
     </div>
   </section>
+  <StartupOffer />
   <Faq items={faq} title="Pricing questions" />
   <Cta />
 </Base>

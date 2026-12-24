@@ -33,6 +33,7 @@ const text = [
   link('Local recording', '/features/local-recording/'),
   link('AI meeting notes', '/features/ai/'),
   link('Pricing and plan limits', '/pricing/'),
+  link('Startup program', '/startups/'),
   link('Security and encryption', '/security/'),
   link('Compliance', '/compliance/'),
   link('Contact', '/contact/'),

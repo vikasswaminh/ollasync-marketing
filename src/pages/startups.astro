@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../consts';
+import { LANG_COUNT } from '../data/languages';
+import { STARTUP, STAGES, FUNDING, TEAM_SIZES } from '../data/startups';
+
+const { seats, plan, months, value, endpoint } = STARTUP;
+const title = `Ollasync for Startups: ${seats} ${plan} Seats Free for ${months} Months`;
+const description = `Apply to the Ollasync startup program. Approved startups get ${seats} ${plan} seats free for ${months} months, with live translation, AI meeting notes and cloud recording.`;
+
+const benefits = [
+  { icon: 'users', title: `${seats} ${plan} seats`, body: `Free for ${months} months, worth $${value} at the monthly price. Guests join from a link and never need a seat.` },
+  { icon: 'globe', title: 'Live translation', body: `Translated captions in ${LANG_COUNT} languages, and 20 hours of translated voice a month.` },
+  { icon: 'video', title: 'Room to meet', body: 'Unlimited meetings a month, each up to 8 hours and 100 people, in the browser.' },
+  { icon: 'sparkles', title: 'Notes and recordings', body: 'Cloud recording, plus AI transcripts, summaries and action items after the meeting.' },
+];
+const criteria = [
+  'You are an early-stage company building a technology product',
+  'You have a public website and a work email on your company’s domain',
+  'You are not already on a paid Ollasync plan',
+  'Your team meets customers, partners or colleagues across languages',
+];
+const steps = [
+  { title: 'Apply', body: 'Tell us about your company and how your team will use Ollasync.' },
+  { title: 'We review', body: 'We review each application and follow up by email.' },
+  { title: 'Start meeting', body: `If approved, your team gets ${seats} ${plan} seats for ${months} months.` },
+];
+const faq = [
+  { q: 'What does the startup program include?', a: `Each approved startup gets ${seats} ${plan} seats free for ${months} months. Every seat has the full ${plan} plan: unlimited meetings a month, up to 8 hours and 100 people per meeting, 20 hours of translated voice a month, cloud recording and AI notes.` },
+  { q: 'Do we need venture funding to apply?', a: 'No. Bootstrapped startups can apply too. We ask about funding only to understand your stage.' },
+  { q: `What if our team has more than ${seats} people?`, a: `Seats are for the people who host meetings, and everyone else can join free from a link. Extra ${plan} seats are available at the standard price.` },
+  { q: `What happens after ${months} months?`, a: `You can continue on ${plan} at the standard price at that time, or move to the Free plan.` },
+  { q: 'Can we apply more than once?', a: 'The offer is available once per company and can’t be transferred or exchanged for cash.' },
+];
+---
+<Base title={title} description={description}>
+  <PageHero
+    eyebrow="Ollasync for Startups"
+    eyebrowIcon="zap"
+    crumbs={[{ label: 'Startups' }]}
+    title={`${seats} ${plan} seats, free for`}
+    titleAccent={`${months} months`}
+    lead="Meet customers, investors and teammates in their own language. Approved startups get live translation, AI notes and cloud recording at no cost."
+  >
+    <div class="hero-act" data-reveal>
+      <a href="#apply" class="btn btn-primary">Apply now <span class="arrow">→</span></a>
+      <a href="/pricing" class="btn btn-ghost">See {plan} plan</a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="offers-h">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 class="h2" id="offers-h">What the program offers</h2></div>
+      <div class="grid grid-4" data-reveal>
+        {benefits.map((b) => (
+          <div class="card">
+            <div class="card__icon"><Icon name={b.icon} size={20} /></div>
+            <h3 class="h3">{b.title}</h3>
+            <p>{b.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div data-reveal>
+        <h2 class="h2">Who qualifies?</h2>
+        <p class="lead">We prioritize startups that match most of these.</p>
+        <ul class="check-list">
+          {criteria.map((c) => <li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{c}</li>)}
+        </ul>
+      </div>
+      <div data-reveal>
+        <h2 class="h2">How it works</h2>
+        <ol class="steps">
+          {steps.map((s, i) => <li><span class="steps__n" aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p class="muted">{s.body}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply" aria-labelledby="apply-h">
+    <div class="container apply">
+      <div class="section-head"><h2 class="h2" id="apply-h">Apply to the program</h2><p class="lead">Fields marked * are required. No payment card needed.</p></div>
+      <noscript><p class="lead">This form needs JavaScript. You can also apply by email: <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.</p></noscript>
+      <form class="panel form" id="startupForm" method="post" data-endpoint={endpoint}>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="frow">
+            <label>Full name *<input name="name" type="text" required maxlength="120" autocomplete="name" /></label>
+            <label>Work email *<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Your startup</legend>
+          <div class="frow">
+            <label>Company name *<input name="company" type="text" required maxlength="160" autocomplete="organization" /></label>
+            <label>Company website *<input name="website" type="text" inputmode="url" required maxlength="300" placeholder="example.com" autocomplete="url" data-url /></label>
+          </div>
+          <label>What are you building? *<textarea name="building" rows="3" required maxlength="1500"></textarea></label>
+          <div class="frow">
+            {[['stage', 'Product stage', STAGES], ['funding', 'Funding', FUNDING], ['team_size', 'Team size', TEAM_SIZES]].map(([name, label, options]) => (
+              <label>{label} *
+                <select name={name as string} required>
+                  <option value="" selected disabled>Select</option>
+                  {(options as string[]).map((o) => <option>{o}</option>)}
+                </select>
+              </label>
+            ))}
+            <label>Country *<input name="country" type="text" required maxlength="80" autocomplete="country-name" /></label>
+          </div>
+          <label>Founder or company LinkedIn (optional)<input name="linkedin" type="text" inputmode="url" maxlength="300" data-url /></label>
+        </fieldset>
+        <fieldset>
+          <legend>What you need</legend>
+          <label>How will your team use Ollasync? *<textarea name="use_case" rows="3" required maxlength="1500" placeholder="Who you meet, and in which languages"></textarea></label>
+          <label>Were you referred by a person or organization? (optional)<input name="referral" type="text" maxlength="160" /></label>
+        </fieldset>
+        <div class="trap" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit" class="btn btn-primary" disabled>Submit application</button>
+        <p class="form__err" role="alert" id="startupError" hidden></p>
+        <p class="muted form__note">We use these details to review your application, as described in our <a href="/privacy">Privacy Policy</a>.</p>
+      </form>
+      <div class="panel done" id="startupDone" tabindex="-1" hidden>
+        <Icon name="check-circle" size={36} stroke="var(--teal)" />
+        <h3 class="h3">Application received</h3>
+        <p class="muted">Thank you. We’ll review your application and email you about next steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Startup program questions" />
+</Base>
+
+<script>
+  import { SITE } from '../consts';
+  const form = document.querySelector<HTMLFormElement>('#startupForm');
+  const error = document.querySelector<HTMLElement>('#startupError');
+  const done = document.querySelector<HTMLElement>('#startupDone');
+
+  // People type "example.com"; the form service stores full addresses.
+  const toUrl = (raw: string) => {
+    const text = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    try {
+      const url = new URL(text);
+      return /^https?:$/.test(url.protocol) && /^[^.\s]+(\.[^.\s]+)+$/.test(url.hostname) ? url.href : '';
+    } catch { return ''; }
+  };
+  const urlFields = [...(form?.querySelectorAll<HTMLInputElement>('[data-url]') ?? [])];
+  urlFields.forEach((field) => {
+    const check = () => field.setCustomValidity(field.value.trim() && !toUrl(field.value.trim()) ? 'Enter a web address, such as example.com' : '');
+    field.addEventListener('input', check);
+  });
+
+  // The button ships disabled: without this script a submit would reload the page and lose the application.
+  form?.querySelector<HTMLButtonElement>('button[type="submit"]')?.removeAttribute('disabled');
+  let sending = false;
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending || !error || !done) return;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const data: Record<string, string> = {};
+    new FormData(form).forEach((value, key) => { const text = String(value).trim(); if (text) data[key] = text; });
+    urlFields.forEach((field) => { if (data[field.name]) data[field.name] = toUrl(data[field.name]); });
+
+    sending = true;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Submitting…';
+    let message = '';
+    try {
+      const response = await fetch(form.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) {
+        const reply = await response.json().catch(() => null);
+        const names = Object.keys(reply?.error?.fieldErrors ?? {})
+          .map((name) => form.querySelector(`[name="${CSS.escape(name)}"]`)?.closest('label')?.firstChild?.textContent?.replace('*', '').trim())
+          .filter(Boolean);
+        message = names.length ? `Please check: ${names.join(', ')}.` : `We couldn’t submit your application. Please try again, or email ${SITE.salesEmail}.`;
+      }
+    } catch {
+      message = `We couldn’t reach the server. Check your connection and try again, or email ${SITE.salesEmail}.`;
+    }
+    sending = false;
+    button.disabled = false;
+    button.textContent = 'Submit application';
+    if (message) {
+      error.textContent = message;
+      error.hidden = false;
+      return;
+    }
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+</script>
+
+<style>
+  .hero-act { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .two .lead { margin: 12px 0 22px; }
+  .two .check-list { margin: 0; padding: 0; }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 20px; }
+  .steps li { display: flex; gap: 16px; }
+  .steps h3 { font-size: 17px; margin-bottom: 6px; }
+  .steps__n { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; }
+  .apply { max-width: 860px; }
+  #apply { scroll-margin-top: 80px; }
+  .apply .section-head { margin-bottom: 26px; }
+  .form { padding: clamp(22px, 4vw, 40px); display: grid; gap: 34px; }
+  .form[hidden], .done[hidden], .form__err[hidden] { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; }
+  legend { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: var(--ink-2); }
+  input, select, textarea { width: 100%; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 9px; padding: 11px 13px; color: var(--ink); font: inherit; font-size: 16px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  textarea { resize: vertical; }
+  .trap { position: absolute; left: -9999px; }
+  .form .btn { justify-self: start; }
+  .form .btn:disabled { opacity: .6; cursor: default; }
+  .form__err { margin: -18px 0 0; color: var(--red-dark); font-size: 15px; font-weight: 600; }
+  .form__note { margin: -18px 0 0; font-size: 13px; }
+  .done { padding: 48px 28px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+  .done:focus { outline: none; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 44px; } }
+  @media (max-width: 640px) { .frow { grid-template-columns: 1fr; } }
+</style>

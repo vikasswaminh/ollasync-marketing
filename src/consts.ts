@@ -61,6 +61,7 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Use cases', href: '/use-cases' },
+      { label: 'Startups', href: '/startups' },
       { label: 'Blog', href: '/blog' },
       { label: 'Security', href: '/security' },
       { label: 'Docs', href: '/docs' },

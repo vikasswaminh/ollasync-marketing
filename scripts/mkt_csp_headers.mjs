@@ -12,7 +12,8 @@
 //                Analytics injects beacon.min.js at the edge on every page; Email Address Obfuscation injects a
 //                SAME-ORIGIN /cdn-cgi/scripts/…/email-decode.min.js on pages with mail links ('self' covers it).
 //                No Rocket Loader (the edge serves inline bodies byte-identical to the build — checked home + contact).
-//   connect-src  'self' + https://cloudflareinsights.com — the beacon's POST target.
+//   connect-src  'self' + https://cloudflareinsights.com — the beacon's POST target + https://login.ollastack.com — where the
+//                startup program form (/startups) posts.
 //   style-src    'self' 'unsafe-inline' — Astro inlines small stylesheets and the pages carry style attributes;
 //                inline styles are not a script vector.
 //   img-src      'self' data: · font-src 'self' (Lato self-hosted) · frame-ancestors 'none' · base-uri 'self' ·
@@ -145,7 +146,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self' https://cloudflareinsights.com",
+  "connect-src 'self' https://cloudflareinsights.com https://login.ollastack.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

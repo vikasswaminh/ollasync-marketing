@@ -1,0 +1,35 @@
+---
+// Startup program band, shown on the homepage and the pricing page.
+import Icon from './Icon.astro';
+import { STARTUP } from '../data/startups';
+import { LANG_COUNT } from '../data/languages';
+const points = [
+  'Up to 100 people and 8 hours per meeting',
+  '20 h translated voice a month',
+  `Translated captions in ${LANG_COUNT} languages`,
+  'AI notes and cloud recording',
+];
+---
+<section class="section" aria-labelledby="startup-offer-h">
+  <div class="container">
+    <div class="offer" data-reveal>
+      <div>
+        <span class="eyebrow-label">Ollasync for Startups</span>
+        <h2 class="h2" id="startup-offer-h">{STARTUP.seats} {STARTUP.plan} seats, free for {STARTUP.months} months.</h2>
+        <p class="lead">For early-stage teams that sell, hire and build across languages.</p>
+        <a href="/startups/" class="btn btn-primary">Apply now <span class="arrow">→</span></a>
+      </div>
+      <ul class="check-list">
+        {points.map((p) => <li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{p}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: clamp(28px, 4vw, 48px); border: 2px solid var(--ink); border-radius: var(--r-bold); background: var(--tint-blue); box-shadow: var(--sh-hard-lg); }
+  .offer .h2 { margin-top: 12px; }
+  .offer .lead { margin: 12px 0 24px; }
+  .offer ul { margin: 0; padding: 0; }
+  @media (max-width: 900px) { .offer { grid-template-columns: 1fr; gap: 28px; } }
+</style>
