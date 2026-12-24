@@ -1,4 +1,6 @@
 ---
+import { PRICE, IS_INDIA } from '../region';
+import { LANGUAGE_PAGES } from '../data/languagePages';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { Image, getImage } from 'astro:assets';
@@ -23,8 +25,10 @@ const fmtDate = (dt: Date) => dt.toLocaleDateString('en-GB', { year: 'numeric', 
 
 // Search data (product owner 2026-11-30): "live translation" (~18–22k/mo) leads the title and hero; "Zoom alternative"
 // (~0.3–1.3k/mo) stays as the supporting phrase in the description, hero lead, #switching, its guide links and the FAQ.
-const title = 'Live Translation for Video Meetings | Ollasync';
-const description = `Live translation for video meetings: voice and captions in ${LANG_COUNT} languages. A Zoom alternative, free for up to 50 people, with nothing to install.`;
+const title = IS_INDIA ? 'Live Translation for Video Meetings in India | Ollasync' : 'Live Translation for Video Meetings | Ollasync';
+const description = IS_INDIA
+  ? `Video meetings with live translation in Hindi, Tamil, Telugu, Kannada, Marathi, Bengali and more. Free for up to 50 people; Pro from ${PRICE.proYear} per seat a month.`
+  : `Live translation for video meetings: voice and captions in ${LANG_COUNT} languages. A Zoom alternative, free for up to 50 people, with nothing to install.`;
 
 // Every language named on this page is a real translate target
 // (XLATE_LANGS / the server TRANSLATE_LANGS default). Nothing here is aspirational.
@@ -36,6 +40,15 @@ const heroFeatures = [
   { icon: 'sparkles', label: 'AI meeting notes', href: '/features/ai' },
   { icon: 'record', label: 'Local recording', href: '/features/local-recording' },
 ];
+
+// The translation demo: one line, heard in three languages. India shows Indian languages (lines from languagePages.ts).
+const flow = IS_INDIA
+  ? { source: '“Can everyone see my screen?”', lines: ['hi', 'ta', 'te'].map((code, i) => ({ native: LANGUAGES.find((l) => l.code === code)!.native, mode: i ? 'live' : 'voice', text: `“${LANGUAGE_PAGES[code].lines[0]}”` })) }
+  : { source: '“Now let’s build a pivot table…”', lines: [
+      { native: 'Español', mode: 'voice', text: '“Ahora vamos a crear una tabla dinámica…”' },
+      { native: 'Français', mode: 'live', text: '« Créons maintenant un tableau croisé… »' },
+      { native: 'हिन्दी', mode: 'live', text: '“अब हम एक पिवट टेबल बनाएँगे…”' },
+    ] };
 
 const benefits = [
   {
@@ -72,7 +85,7 @@ const whySwitch = [
   { icon: 'cc',    title: 'Translation included, not an add-on', copy: 'On Zoom, translated captions need Business Plus or a paid add-on. Here they come with every plan, Free included.', href: '/vs/#translation-pricing', link: 'Compare translation prices' },
   { icon: 'globe', title: `${LANG_COUNT} languages, each person picks`, copy: 'Every participant follows in their own language as captions or spoken voice — up to 5 languages in one meeting.', href: '/features/live-translation', link: 'How live translation works' },
   { icon: 'video', title: 'Nothing to install', copy: 'Guests join from a link in the browser on desktop or mobile. Invited guests need no account and no seat.', href: '/features/video-meetings', link: 'Browser video meetings' },
-  { icon: 'users', title: 'Unlimited meetings on Pro', copy: 'From $5 per seat a month ($3.50 billed yearly): unlimited meetings a month, up to 8 hours and 100 people each (300 on Business).', href: '/pricing', link: 'See pricing' },
+  { icon: 'users', title: 'Unlimited meetings on Pro', copy: `From ${PRICE.pro} per seat a month (${PRICE.proYear} billed yearly): unlimited meetings a month, up to 8 hours and 100 people each (300 on Business).`, href: '/pricing', link: 'See pricing' },
 ];
 // Keyword-anchored links into the Zoom cluster of the blog.
 const zoomGuides = [
@@ -86,7 +99,7 @@ const zoomGuides = [
 const zoomFaq = [
   { q: 'Is Ollasync a good Zoom alternative?', a: `Yes, if your meetings mix languages. You get the same one-click browser meeting — screen sharing, a whiteboard, breakout rooms, recordings and AI meeting notes — plus live translation in ${LANG_COUNT} languages, where each participant follows as captions or spoken voice.` },
   { q: 'Is there a free Zoom alternative with live translation?', a: 'Ollasync Free includes translated captions and 4 hours of translated voice a month, for meetings of up to 50 people and 30 minutes. No credit card is needed.' },
-  { q: 'How does Ollasync compare with Zoom on price?', a: 'Pro is $5 per seat a month ($3.50 billed yearly) and Business is $19 ($13 yearly), with translated captions on every plan. On Zoom, translated captions and spoken translation sit on higher plans or paid add-ons. Only hosts need a seat; guests join free.' },
+  { q: 'How does Ollasync compare with Zoom on price?', a: `Pro is ${PRICE.pro} per seat a month (${PRICE.proYear} billed yearly) and Business is ${PRICE.business} (${PRICE.businessYear} yearly), with translated captions on every plan. On Zoom, translated captions and spoken translation sit on higher plans or paid add-ons. Only hosts need a seat; guests join free.` },
   { q: 'Do guests need to download an app, like with Zoom?', a: 'No. Participants join from a link in a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
   { q: 'Can we keep Zoom and use Ollasync alongside it?', a: 'Yes. Keep Zoom for internal calls and use Ollasync for meetings where people speak different languages — client calls, training and cross-border teams.' },
 ];
@@ -116,7 +129,7 @@ const homeSchema = {
     <div class="container hero-copy">
       <span class="hero-pill" data-reveal><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Live translate <span class="hero-pill__dot" aria-hidden="true"></span></span>
       <h1 class="display hero-h1" data-reveal>Meet beyond <span class="accent-text">language.</span></h1>
-      <p class="lead" data-reveal>Live translation for video meetings, in voice and captions — the Zoom alternative where everyone takes part.</p>
+      <p class="lead" data-reveal>{IS_INDIA ? 'Speak English and let your team follow in Hindi, Tamil, Telugu, Kannada and more, in voice and captions.' : 'Live translation for video meetings, in voice and captions — the Zoom alternative where everyone takes part.'}</p>
       <div class="hero-cta" data-reveal>
         <a href={SITE.appUrl} class="btn btn-primary">Start free <span class="arrow">→</span></a>
         <a href="/features/live-translation" class="btn btn-ghost">See how it works</a>
@@ -164,13 +177,11 @@ const homeSchema = {
         <div class="flow__src">
           <span class="flow__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <strong>You, speaking English</strong>
-          <span class="muted">“Now let’s build a pivot table…”</span>
+          <span class="muted">{flow.source}</span>
         </div>
         <span class="flow__arrow" aria-hidden="true"></span>
         <ul class="flow__out">
-          <li><span class="flow__lang">Español</span><span class="flow__mode">voice</span><span class="flow__line">“Ahora vamos a crear una tabla dinámica…”</span></li>
-          <li><span class="flow__lang">Français</span><span class="flow__mode">live</span><span class="flow__line">« Créons maintenant un tableau croisé… »</span></li>
-          <li><span class="flow__lang">हिन्दी</span><span class="flow__mode">live</span><span class="flow__line">“अब हम एक पिवट टेबल बनाएँगे…”</span></li>
+          {flow.lines.map((l) => <li><span class="flow__lang">{l.native}</span><span class="flow__mode">{l.mode}</span><span class="flow__line">{l.text}</span></li>)}
         </ul>
       </div>
 

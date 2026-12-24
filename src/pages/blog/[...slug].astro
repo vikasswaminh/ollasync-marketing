@@ -1,9 +1,11 @@
 ---
+import { IS_INDIA } from '../../region';
 import { getCollection } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { getPrimaryTopic } from '../../data/blogTopics';
 
 export async function getStaticPaths() {
+  if (IS_INDIA) return []; // the blog lives on the global site only
   // (Helpers live in here: Astro hoists getStaticPaths out of the frontmatter, so it can't see top-level consts.)
   // Words that say nothing about a post's subject; everything else in the slug counts as a topic word.
   const STOP = new Set(['how', 'what', 'which', 'why', 'when', 'the', 'and', 'for', 'with', 'your', 'you', 'can', 'are', 'does', 'that', 'from', 'into', 'best', 'guide', 'vs', 'is', 'to', 'of', 'in', 'a', 'an', 'do', 'it', 'on', 'or', 'my', 'our', 'use', 'using', 'there', 'actually', 'really', '2026']);

@@ -1,0 +1,37 @@
+---
+// "Visit the India site?" card. It suggests, never redirects: the browser's time zone decides who sees it, closing it
+// is remembered, and people who came here from the other site have already chosen.
+import { IS_INDIA, OTHER_REGION } from '../region';
+interface Props { href: string }
+const { href } = Astro.props;
+const name = IS_INDIA ? 'global' : 'India';
+---
+<aside class="rhint" id="regionHint" data-india={String(IS_INDIA)} data-other={OTHER_REGION.url} aria-label="Region suggestion" hidden>
+  <p>Prices and accounts are different on our {name} site.</p>
+  <div>
+    <a href={href} class="btn btn-primary btn-sm">Go to {name} site</a>
+    <button type="button" class="btn btn-ghost btn-sm">Stay here</button>
+  </div>
+</aside>
+
+<script>
+  const hint = document.getElementById('regionHint');
+  const KEY = 'region-hint-closed';
+  if (hint) {
+    let closed = false;
+    try { closed = localStorage.getItem(KEY) === '1'; } catch {}
+    const close = () => { hint.hidden = true; try { localStorage.setItem(KEY, '1'); } catch {} };
+    const inIndia = ['Asia/Kolkata', 'Asia/Calcutta'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (document.referrer.startsWith(hint.dataset.other!)) close();
+    else if (!closed && inIndia !== (hint.dataset.india === 'true')) hint.hidden = false;
+    hint.querySelector('button')?.addEventListener('click', close);
+  }
+</script>
+
+<style>
+  .rhint { position: fixed; left: 22px; bottom: 22px; z-index: 56; width: min(340px, calc(100vw - 32px)); padding: 18px; border: 2px solid var(--ink); border-radius: var(--r-bold); background: #fff; box-shadow: var(--sh-hard-lg); }
+  .rhint[hidden] { display: none; }
+  .rhint p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+  .rhint div { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 640px) { .rhint { left: 16px; bottom: 16px; } }
+</style>

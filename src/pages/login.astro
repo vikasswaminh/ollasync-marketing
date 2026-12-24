@@ -1,0 +1,43 @@
+---
+// Global site only (astro.config.mjs drops it from the India build): accounts are separate per region, so ask first.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { REGIONS } from '../region';
+
+const choices = [REGIONS.global, REGIONS.in];
+---
+<Base title="Log in" description="Choose your region to log in to Ollasync." noindex>
+  <PageHero title="Log in to" titleAccent="Ollasync" lead="Choose the region you signed up in. Accounts are separate in each one." align="center" />
+  <section class="section" style="padding-top:12px">
+    <div class="container choose">
+      {choices.map((r) => (
+        <a href={r.appUrl} class="card card--bold card--hover choose__i" data-region={r.lang}>
+          <h2 class="h3">{r.label}</h2>
+          <span class="muted">{new URL(r.appUrl).host}</span>
+          <span class="choose__last" hidden>Last used</span>
+        </a>
+      ))}
+      <p class="muted choose__help">Not sure? If you already had an account before the US service opened, choose India.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Mark the region this browser opened last time. Storage can be blocked; the page works without it.
+  const KEY = 'login-region';
+  let last: string | null = null;
+  try { last = localStorage.getItem(KEY); } catch {}
+  document.querySelectorAll<HTMLElement>('[data-region]').forEach((card) => {
+    if (card.dataset.region === last) card.querySelector('.choose__last')?.removeAttribute('hidden');
+    card.addEventListener('click', () => { try { localStorage.setItem(KEY, card.dataset.region!); } catch {} });
+  });
+</script>
+
+<style>
+  .choose { max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .choose__i { display: grid; gap: 6px; align-content: start; padding: 28px; color: inherit; text-decoration: none; }
+  .choose__last { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; }
+  .choose__last[hidden] { display: none; }
+  .choose__help { grid-column: 1 / -1; text-align: center; font-size: 14px; }
+  @media (max-width: 640px) { .choose { grid-template-columns: 1fr; } }
+</style>

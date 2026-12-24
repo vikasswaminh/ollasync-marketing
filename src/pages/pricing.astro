@@ -1,4 +1,5 @@
 ---
+import { REGION, PRICE, IS_INDIA, money } from '../region';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -8,31 +9,32 @@ import StartupOffer from '../components/StartupOffer.astro';
 import { SITE } from '../consts';
 import { LANG_COUNT } from '../data/languages';
 
-const title = 'Video Meeting Pricing — Live Translation, Per Seat';
+const title = IS_INDIA ? 'Video Meeting Pricing in India — Live Translation' : 'Video Meeting Pricing — Live Translation, Per Seat';
 const description =
-  'Per-seat pricing for browser meetings with live translation, recordings and AI notes. Free for 50 people; Pro from $3.50 and Business from $13 per seat a month billed annually.';
+  `Per-seat pricing for browser meetings with live translation, recordings and AI notes. Free for 50 people; Pro from ${PRICE.proYear} and Business from ${PRICE.businessYear} per seat a month billed annually.`;
 
 // Prices set by the product owner 2026-11-30: annual billing is ~30% off monthly (Business rounded to $13).
 // Only what differs between plans is listed per tier; everything shared goes in the "every plan includes" row.
+const billed = (p: typeof REGION.pro) => `${money(p.yearTotal)} billed yearly · save ${money(p.saving)} a year`;
 const tiers = [
   {
     name: 'Free', tag: '',
-    monthly: { price: '$0', unit: 'free forever' },
-    annual: { price: '$0', unit: 'free forever' },
+    monthly: { price: PRICE.free, unit: 'free forever' },
+    annual: { price: PRICE.free, unit: 'free forever' },
     blurb: 'Try it in your next meeting.',
     features: ['30-minute meetings', 'Up to 50 people', '4 h translated voice a month'],
   },
   {
     name: 'Pro', tag: 'Most popular',
-    monthly: { price: '$5', unit: '/ seat · mo' },
-    annual: { price: '$3.50', unit: '/ seat · mo', was: '$5', note: '$42 billed yearly · save $18 a year' },
+    monthly: { price: PRICE.pro, unit: '/ seat · mo' },
+    annual: { price: PRICE.proYear, unit: '/ seat · mo', was: PRICE.pro, note: billed(REGION.pro) },
     blurb: 'For people who meet every day.',
     features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 100 people', '20 h translated voice a month', 'Cloud recording'],
   },
   {
     name: 'Business', tag: '',
-    monthly: { price: '$19', unit: '/ seat · mo' },
-    annual: { price: '$13', unit: '/ seat · mo', was: '$19', note: '$156 billed yearly · save $72 a year' },
+    monthly: { price: PRICE.business, unit: '/ seat · mo' },
+    annual: { price: PRICE.businessYear, unit: '/ seat · mo', was: PRICE.business, note: billed(REGION.business) },
     blurb: 'For teams that need control.',
     features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 300 people', 'Unlimited translated voice', 'SSO (OIDC, Entra ID) and team admin'],
     sales: true,
@@ -49,15 +51,15 @@ const included = [
 
 const faq = [
   { q: 'Is there a free trial?', a: 'Every plan starts free. The Free plan stays free with no time limit; Pro and Business can be started free too, and you choose monthly or annual billing when you upgrade.' },
-  { q: 'How much does annual billing save?', a: 'About 30%. Pro is $3.50 per seat a month billed annually ($42 a year) instead of $5, and Business is $13 per seat a month ($156 a year) instead of $19.' },
+  { q: 'How much does annual billing save?', a: `About 30%. Pro is ${PRICE.proYear} per seat a month billed annually (${money(REGION.pro.yearTotal)} a year) instead of ${PRICE.pro}, and Business is ${PRICE.businessYear} per seat a month (${money(REGION.business.yearTotal)} a year) instead of ${PRICE.business}.` },
   { q: 'Do guests need a seat?', a: 'No. Seats are for the people who host meetings. Participants and guests join from a link in the browser at no cost.' },
   { q: 'Are AI notes included?', a: 'Yes — AI transcripts, notes and action items are included on every plan. They are produced after the meeting from the recording; end-to-end-encrypted meetings are excluded by design.' },
   { q: 'Do you offer a dedicated deployment?', a: 'Yes — enterprises can run on dedicated / single-tenant cloud infrastructure with a DPA and a custom SLA. Tell us your scale and we’ll size it with you.' },
 ];
 
 const offer = (name: string, price: string, period: string) => ({
-  '@type': 'Offer', name, price, priceCurrency: 'USD', availability: 'https://schema.org/InStock',
-  ...(period && { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitText: period } }),
+  '@type': 'Offer', name, price, priceCurrency: REGION.currency, availability: 'https://schema.org/InStock',
+  ...(period && { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: REGION.currency, unitText: period } }),
 });
 const offerSchema = {
   '@context': 'https://schema.org',
@@ -67,10 +69,10 @@ const offerSchema = {
   brand: { '@type': 'Brand', name: 'Ollasync' },
   offers: [
     offer('Free', '0', ''),
-    offer('Pro — monthly', '5', 'per seat per month'),
-    offer('Pro — annual', '42', 'per seat per year'),
-    offer('Business — monthly', '19', 'per seat per month'),
-    offer('Business — annual', '156', 'per seat per year'),
+    offer('Pro — monthly', String(REGION.pro.month), 'per seat per month'),
+    offer('Pro — annual', String(REGION.pro.yearTotal), 'per seat per year'),
+    offer('Business — monthly', String(REGION.business.month), 'per seat per month'),
+    offer('Business — annual', String(REGION.business.yearTotal), 'per seat per year'),
   ],
 };
 ---
@@ -120,7 +122,7 @@ const offerSchema = {
         <span class="eyebrow-label">Every plan includes</span>
         <ul>{included.map((i) => <li><Icon name="check-circle" size={16} stroke="var(--teal)" /> {i}</li>)}</ul>
       </div>
-      <p class="center muted" style="margin-top:22px;font-size:14px">Guests join free from a link. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Prices in USD, excluding tax.</p>
+      <p class="center muted" style="margin-top:22px;font-size:14px">Guests join free from a link. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Prices in {REGION.currency}, excluding tax.</p>
       <p class="center muted" style="margin-top:8px;font-size:14px"><a href="/vs/#translation-pricing">Compare what Zoom, Teams, Meet and Webex charge for translation →</a></p>
     </div>
   </section>

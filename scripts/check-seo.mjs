@@ -6,7 +6,9 @@ const PAGE_SIZE = Number(readFileSync(new URL('../src/data/blogListing.ts', impo
 const TOPIC_SIZE = Number(readFileSync(new URL('../src/data/blogTopics.ts', import.meta.url), 'utf8').match(/TOPIC_PAGE_SIZE = (\d+)/)[1]);
 
 
-const root = resolve(process.argv[2] || 'dist');
+const INDIA = process.env.SITE_REGION === 'in'; // the in.ollasync.com build: no blog, INR prices, its own dashboard
+const SITE = INDIA ? 'https://in.ollasync.com' : 'https://www.ollasync.com';
+const root = resolve(process.argv[2] || (INDIA ? 'dist-in' : 'dist'));
 assert.ok(existsSync(join(root, 'index.html')), 'Build the site before running the SEO checks.');
 
 function* htmlFiles(directory) {
@@ -19,7 +21,7 @@ function* htmlFiles(directory) {
 
 const isFile = (path) => existsSync(path) && statSync(path).isFile();
 const imageFile = (url) => {
-  const path = new URL(url, 'https://www.ollasync.com').pathname;
+  const path = new URL(url, SITE).pathname;
   return path.startsWith('/') && isFile(join(root, decodeURIComponent(path)));
 };
 let pages = 0;
@@ -39,7 +41,7 @@ for (const file of htmlFiles(root)) {
     for (const [, value] of element.matchAll(/\b(?:src|srcset)="([^"]+)"/gi)) {
       for (const candidate of value.split(',')) {
         const url = candidate.trim().split(/\s+/)[0];
-        if (url.startsWith('/') || url.startsWith('https://www.ollasync.com/')) {
+        if (url.startsWith('/') || url.startsWith(`${SITE}/`)) {
           assert.ok(imageFile(url), `${label}: missing image ${url}`);
         }
       }
@@ -52,8 +54,8 @@ for (const file of htmlFiles(root)) {
   if (nav) {
     assert.equal((nav.match(/aria-current="page"/g) || []).length, 1, `${label}: only the current breadcrumb should have aria-current`);
     for (const [, href] of nav.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
-      const url = new URL(href, 'https://www.ollasync.com');
-      if (url.origin !== 'https://www.ollasync.com') continue;
+      const url = new URL(href, SITE);
+      if (url.origin !== SITE) continue;
       const destination = join(root, decodeURIComponent(url.pathname));
       assert.ok(isFile(destination) || isFile(join(destination, 'index.html')), `${label}: broken breadcrumb ${href}`);
     }
@@ -76,7 +78,7 @@ const listingPages = [...htmlByRoute].filter(([route]) => route === '/blog/' || 
 const listedArticles = new Map();
 for (const [route, html] of listingPages) {
   const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
-  assert.equal(canonical, `https://www.ollasync.com${route}`, `${route}: wrong canonical`);
+  assert.equal(canonical, `${SITE}${route}`, `${route}: wrong canonical`);
   const cards = [...html.matchAll(/<a\b[^>]*href="\/blog\/([^"/]+)\/"[^>]*class="(?:feat|post-card)[^"]*"/g)].map((match) => match[1]);
   assert.ok(cards.length > 0 && cards.length <= PAGE_SIZE, `${route}: expected 1–${PAGE_SIZE} article cards`);
   assert.equal(cards.length, new Set(cards).size, `${route}: duplicate article cards`);
@@ -101,8 +103,8 @@ for (const [route, html] of htmlByRoute) {
   if (/<meta\b[^>]*http-equiv="refresh"/i.test(html)) continue;
   for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
     if (!href || href.startsWith('#')) continue;
-    const url = new URL(href, 'https://www.ollasync.com');
-    if (url.origin !== 'https://www.ollasync.com') continue;
+    const url = new URL(href, SITE);
+    if (url.origin !== SITE) continue;
     if (url.pathname.startsWith('/desktop/')) continue; // release files: served from the bucket by public/_worker.js, never in dist
     if (!htmlByRoute.has(url.pathname) && !redirectedPaths.has(url.pathname) && !isFile(join(root, decodeURIComponent(url.pathname))) && !isFile(join(root, decodeURIComponent(url.pathname), 'index.html'))) {
       const sources = brokenInternalLinks.get(url.pathname) || [];
@@ -125,7 +127,7 @@ for (const [route, html] of htmlByRoute) {
   }
 }
 for (const [from, to] of redirects) {
-  if (from.includes('*')) continue;
+  if (from.includes('*') || to.startsWith('https://')) continue;
   assert.ok(htmlByRoute.has(to) || isFile(join(root, decodeURIComponent(to))) || isFile(join(root, decodeURIComponent(to), 'index.html')), `Redirect ${from} has no destination: ${to}`);
 }
 assert.equal(brokenInternalLinks.size, 0, `Broken internal links:\n${[...brokenInternalLinks].map(([url, routes]) => `${url} (${routes.length} pages; e.g. ${routes.slice(0, 2).join(', ')})`).join('\n')}`);
@@ -135,7 +137,7 @@ for (const route of articleRoutes) assert.ok(listedArticles.has(route.split('/')
 assert.equal(listingPages.length, Math.ceil(articleRoutes.length / PAGE_SIZE), 'Unexpected main blog page count');
 
 const hubRoutes = [...htmlByRoute.keys()].filter((route) => /^\/blog\/topics\/[^/]+\/$/.test(route));
-assert.equal(hubRoutes.length, 4, 'Expected four distinct blog topic hubs');
+assert.equal(hubRoutes.length, INDIA ? 0 : 4, 'Expected four distinct blog topic hubs');
 let topicListings = 0;
 for (const route of hubRoutes) {
   const slug = route.split('/')[3];
@@ -143,7 +145,7 @@ for (const route of hubRoutes) {
   const listed = new Set();
   for (const [pageRoute, html] of topicPages) {
     const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
-    assert.equal(canonical, `https://www.ollasync.com${pageRoute}`, `${pageRoute}: wrong canonical`);
+    assert.equal(canonical, `${SITE}${pageRoute}`, `${pageRoute}: wrong canonical`);
     const cards = [...html.matchAll(/<article\b[^>]*class="topic-card"[^>]*>[\s\S]*?<h3\b[^>]*>\s*<a\b[^>]*href="\/blog\/([^/]+)\//g)].map((match) => match[1]);
     assert.ok(cards.length > 0 && cards.length <= TOPIC_SIZE, `${pageRoute}: expected 1–${TOPIC_SIZE} topic cards`);
     for (const article of cards) {
@@ -159,13 +161,13 @@ for (const route of hubRoutes) {
 }
 const sitemap = readFileSync(join(root, 'sitemap-0.xml'), 'utf8');
 const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
-assert.ok(urls.has('https://www.ollasync.com/'), 'Homepage must be in the sitemap');
-for (const route of articleRoutes) assert.ok(urls.has(`https://www.ollasync.com${route}`), `${route}: missing from sitemap`);
+assert.ok(urls.has(`${SITE}/`), 'Homepage must be in the sitemap');
+for (const route of articleRoutes) assert.ok(urls.has(`${SITE}${route}`), `${route}: missing from sitemap`);
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
-assert.ok(robots.includes('Sitemap: https://www.ollasync.com/sitemap-index.xml'), 'robots.txt must reference the sitemap');
+assert.ok(robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`), 'robots.txt must reference the sitemap');
 const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
 assert.ok(llms.includes('dedicated hosted deployments') && !llms.includes('100 % cloud SaaS'), 'llms.txt must reflect current deployment options');
-for (const [, url] of llms.matchAll(/\]\((https:\/\/www\.ollasync\.com\/[^)]+)\)/g)) {
+for (const [, url] of llms.matchAll(/\]\((https:\/\/(?:www|in)\.ollasync\.com\/[^)]+)\)/g)) {
   if (url.endsWith('.xml')) continue;
   assert.ok(urls.has(url), `llms.txt references a URL not in the sitemap: ${url}`);
 }
@@ -184,6 +186,19 @@ assert.ok(!/softwareVersion|datePublished/.test(download), '/download/: structur
 // Plan limits (owner, 2026-12-04): Business meetings hold up to 300 people, Pro 100, Free 50.
 const pricing = htmlByRoute.get('/pricing/') || '';
 assert.ok(pricing.includes('Up to 300 people') && pricing.includes('Up to 100 people'), '/pricing/: Business must list up to 300 people and Pro up to 100');
+
+// Two regions (owner, 2026-12-24): separate accounts, so a link to the other region's dashboard sends people to a place
+// where their account does not exist. Only the global /login/ chooser names both. Prices follow the site's currency.
+const [ownApp, otherApp] = INDIA ? ['login.ollasync.com', 'login.us.ollasync.com'] : ['login.us.ollasync.com', 'login.ollasync.com'];
+for (const [route, html] of htmlByRoute) {
+  if (route === '/login/') continue;
+  assert.ok(!html.includes(`//${otherApp}`), `${route}: links to the other region's dashboard (${otherApp})`);
+  if (INDIA) assert.ok(!/\$(?:3\.50|5|13|19|42|156)(?!\d|[.,]\d)/.test(html), `${route}: shows a US dollar plan price`);
+  else if (!route.startsWith('/blog/')) assert.ok(!html.includes('₹'), `${route}: shows a rupee price`);
+}
+assert.ok(htmlByRoute.get('/').includes(`https://${ownApp}`), 'The homepage must link to its own dashboard');
+assert.equal(htmlByRoute.has('/login/'), !INDIA, 'Only the global site has the region chooser');
+for (const lang of ['en-IN', 'en', 'x-default']) assert.ok(pricing.includes(`hreflang="${lang}"`), `/pricing/: missing hreflang ${lang}`);
 
 // Brand rule (2026-12-03): the name is written "Ollasync". The earlier spelling may appear only as the schema alternateName.
 for (const [route, html] of htmlByRoute) {

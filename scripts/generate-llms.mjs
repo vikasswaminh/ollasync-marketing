@@ -1,16 +1,17 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const root = resolve(process.argv[2] || 'dist');
+const INDIA = process.env.SITE_REGION === 'in'; // the in.ollasync.com build has no blog
+const root = resolve(process.argv[2] || (INDIA ? 'dist-in' : 'dist'));
 const sitemap = readFileSync(join(root, 'sitemap-0.xml'), 'utf8');
 const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
-const site = 'https://www.ollasync.com';
+const site = INDIA ? 'https://in.ollasync.com' : 'https://www.ollasync.com';
 const link = (label, path) => {
   const url = new URL(path, site).href;
   if (!urls.has(url)) throw new Error(`llms.txt references a page absent from the sitemap: ${url}`);
   return `- [${label}](${url})`;
 };
-const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
+const rss = INDIA ? '' : readFileSync(join(root, 'rss.xml'), 'utf8');
 const entries = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {
   const title = item.match(/<title>([\s\S]*?)<\/title>/)?.[1];
   const url = item.match(/<link>([^<]+)<\/link>/)?.[1];
@@ -39,15 +40,17 @@ const text = [
   link('Contact', '/contact/'),
   '',
   '## Explore',
-  link('Blog', '/blog/'),
-  link('Multilingual meetings', '/blog/topics/multilingual-meetings/'),
-  link('Global training', '/blog/topics/global-training/'),
-  link('Secure collaboration', '/blog/topics/secure-collaboration/'),
-  link('Software comparisons', '/blog/topics/software-comparisons/'),
+  ...(INDIA ? [] : [
+    link('Blog', '/blog/'),
+    link('Multilingual meetings', '/blog/topics/multilingual-meetings/'),
+    link('Global training', '/blog/topics/global-training/'),
+    link('Secure collaboration', '/blog/topics/secure-collaboration/'),
+    link('Software comparisons', '/blog/topics/software-comparisons/'),
+  ]),
   link('Compare platforms', '/vs/'),
   link('Supported languages', '/languages/'),
   '',
-  '## Recent articles',
+  ...(INDIA ? [] : ['## Recent articles']),
   ...entries.slice(0, 30).map(({ title, url }) => `- [${title.replace(/&amp;/g, '&').replace(/[\[\]]/g, '')}](${url})`),
   '',
   `For the complete canonical URL inventory, see ${site}/sitemap-index.xml.`,

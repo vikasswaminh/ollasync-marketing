@@ -1,3 +1,4 @@
+import { REGION, IS_INDIA } from './region';
 import { LANG_COUNT } from './data/languages';
 // Public site configuration. Meetings and their capabilities are the product.
 // Language counts come from src/data/languages.ts.
@@ -5,9 +6,11 @@ import { LANG_COUNT } from './data/languages';
 export const SITE = {
   name: 'Ollasync',
   domain: 'ollasync.com',
-  // Canonical host is www (apex 301-redirects to www). Drives canonicals/OG/schema.
-  url: 'https://www.ollasync.com',
-  appUrl: 'https://login.ollasync.com',
+  // This build's own host (see region.ts). Drives canonicals/OG/schema.
+  url: REGION.url,
+  appUrl: REGION.appUrl,
+  // Accounts made before the split live on the India dashboard, so the global site asks which one to open.
+  loginUrl: IS_INDIA ? REGION.appUrl : '/login/',
   tagline: 'Meet beyond language.',
   description:
     `Browser-based video meetings with live translation in ${LANG_COUNT} languages, captions, screen sharing, recordings and AI meeting notes.`,
@@ -43,7 +46,7 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
       { label: 'Video meetings', href: '/features/video-meetings' },
       { label: 'AI meeting notes', href: '/features/ai' },
       { label: 'Recordings', href: '/features/recordings' },
-      { label: 'Windows app', href: '/download' },
+      { label: 'Desktop apps', href: '/download' },
       { label: 'Pricing', href: '/pricing' },
     ],
   },

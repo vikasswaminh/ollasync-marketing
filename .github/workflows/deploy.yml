@@ -33,6 +33,15 @@ jobs:
           npm run generate:llms
           npm run test:seo
 
+      - name: Build the India site (in.ollasync.com, into dist-in)
+        run: |
+          npm run build
+          node scripts/generate-llms.mjs dist-in
+          node scripts/check-seo.mjs dist-in
+          node scripts/mkt_csp_headers.mjs dist-in
+        env:
+          SITE_REGION: in
+
       - name: Desktop download route (who gets an answer, which names exist, every other page untouched)
         run: node --test scripts/desktop_worker.test.mjs
 
@@ -40,6 +49,13 @@ jobs:
         # public/_headers ships a __MKT_CSP__ placeholder; this writes the enforced policy from the BUILT pages and
         # fails the deploy on anything the policy would block. Without it the live site served the raw placeholder.
         run: node scripts/mkt_csp_headers.mjs dist
+      # India first: the global pages link to it, so it has to be up before they are.
+      - name: Deploy the India site to Cloudflare Pages
+        if: github.ref == 'refs/heads/main'
+        run: npx --yes wrangler@4 pages deploy dist-in --project-name ollasync-marketing-in --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Deploy to Cloudflare Pages
         if: github.ref == 'refs/heads/main'
         run: npx --yes wrangler@4 pages deploy dist --project-name ollasync-marketing --branch main --commit-dirty=true

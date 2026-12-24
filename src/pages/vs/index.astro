@@ -1,4 +1,5 @@
 ---
+import { PRICE } from '../../region';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
@@ -23,7 +24,7 @@ const description =
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow-label">What translation costs</span>
-        <h2 class="h2" style="margin-top:12px">Live voice translation from $5 per seat</h2>
+        <h2 class="h2" style="margin-top:12px">Live voice translation from {PRICE.pro} per seat</h2>
         <p class="muted" style="max-width:70ch;margin-top:10px">Most platforms sell meeting translation as an add-on or a higher tier. Here is what each one charges for it, from their own published prices.</p>
       </div>
       <div data-reveal><TranslationPricing /></div>

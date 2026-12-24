@@ -5,6 +5,7 @@
 // about how the engine works inside. Scenarios are plausible and generic (cities, never companies). Tips are advice
 // to the people speaking, never claims about the engine. The first three `lines` are languagePages.ts's lines for
 // the same language; the other three are our own translations of NEW_LINES, and the page labels all six as examples.
+import { PRICE } from '../region';
 import { EXAMPLE_LINES, LANGUAGE_PAGES } from './languagePages';
 
 export interface PairLine { en: string; xx: string }
@@ -161,7 +162,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'Can factory staff join from a phone?', a: 'Yes. Participants join from the link in a modern browser on a phone or a computer, with nothing to install and no account for invited guests. A supervisor walking the production floor can listen in spoken Chinese through earphones while the meeting carries on in English.' },
       { q: 'Can the Singapore team mix Chinese and English listeners?', a: 'Yes. Every participant chooses their own language. In a Singapore partner meeting, some colleagues can follow in Chinese while others stay on English, and one meeting can run up to five languages at the same time if teams from elsewhere join too.' },
       { q: 'Is it accurate enough to agree prices and quantities?', a: 'It is machine translation of live speech — very useful for following the discussion, not a substitute for a certified interpreter or a written agreement. Confirm prices, quantities and delivery dates in writing after the call, and show key figures on screen during it.' },
-      { q: 'What does it cost to add Chinese to our meetings?', a: 'Translated Chinese captions are included on every plan, including Free. Spoken Chinese is included by the hour: 4 hours a month on Free, 20 on Pro at $5 per seat a month, and unlimited on Business. Only hosts need a seat — suppliers and partners join as guests.' },
+      { q: 'What does it cost to add Chinese to our meetings?', a: `Translated Chinese captions are included on every plan, including Free. Spoken Chinese is included by the hour: 4 hours a month on Free, 20 on Pro at ${PRICE.pro} per seat a month, and unlimited on Business. Only hosts need a seat — suppliers and partners join as guests.` },
     ],
   },
   ja: {
@@ -211,7 +212,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'Is it Brazilian or European Portuguese?', a: 'There is one Portuguese option in the language list; it does not separate Brazilian and European variants. Speakers from Brazil, Portugal, Angola or Mozambique can all speak Portuguese and be followed in English. Where vocabulary differs between countries, show the key terms on screen.' },
       { q: 'Can field staff listen in Portuguese on their phones?', a: 'Yes. They join from the link in a mobile browser with nothing to install, choose Portuguese, and turn on the spoken voice. Captions and voice are separate choices, so someone in a noisy place can read instead. Spoken translation is included for 4 hours a month on Free, 20 on Pro and unlimited on Business.' },
       { q: 'Can we add Spanish for the rest of Latin America?', a: 'Yes. One meeting can run up to five languages at once and each participant picks their own. A Latin America review can have Portuguese listeners in Brazil, Spanish listeners in Mexico and Chile and English speakers in Miami, as long as no more than five languages are in use.' },
-      { q: 'Who needs a paid seat?', a: 'Only the people who host meetings. Guests — clients, candidates, distributors — join free from the link, with no account. Seats are $0 on Free, $5 on Pro and $19 on Business per month, or $3.50 and $13 per month billed annually, and translated captions are included on every plan.' },
+      { q: 'Who needs a paid seat?', a: `Only the people who host meetings. Guests — clients, candidates, distributors — join free from the link, with no account. Seats are ${PRICE.free} on Free, ${PRICE.pro} on Pro and ${PRICE.business} on Business per month, or ${PRICE.proYear} and ${PRICE.businessYear} per month billed annually, and translated captions are included on every plan.` },
     ],
   },
   ar: {
@@ -336,7 +337,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'Is it suitable for a plant safety briefing?', a: 'It helps everyone follow the briefing, but it is machine translation of live speech, not certified interpretation. For safety-critical steps, back the briefing with written instructions and a demonstration, and check understanding by asking people to repeat the key points in Telugu.' },
       { q: 'Do learners need to install anything?', a: 'No. Learners join from the link in a modern browser on a laptop or a phone, with nothing to install and no account for invited guests. They choose Telugu for captions, spoken voice or both, and the trainer keeps teaching in English.' },
       { q: 'Can a sales review include Telugu and Tamil listeners together?', a: 'Yes. Each person chooses their own language, and one meeting can run up to five at the same time. A South India review can have Telugu speakers in Andhra Pradesh and Tamil speakers in Chennai alongside English speakers, and each of them can speak their own language to be followed by the rest.' },
-      { q: 'How much spoken Telugu is included?', a: 'Translated Telugu captions are included on every plan. Spoken Telugu is included by the hour: 4 hours a month on Free, 20 on Pro at $5 per seat a month ($3.50 billed annually), and unlimited on Business. Only hosts need a seat; learners and guests join free.' },
+      { q: 'How much spoken Telugu is included?', a: `Translated Telugu captions are included on every plan. Spoken Telugu is included by the hour: 4 hours a month on Free, 20 on Pro at ${PRICE.pro} per seat a month (${PRICE.proYear} billed annually), and unlimited on Business. Only hosts need a seat; learners and guests join free.` },
     ],
   },
   mr: {
@@ -411,7 +412,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'Can family members abroad and in Gujarat meet this way?', a: 'Yes. Relatives in London or Toronto can follow in English while family in Vadodara follows in Gujarati, each choosing their own language. Everyone joins from the same link in a browser, with nothing to install and no account for invited guests.' },
       { q: 'Can older participants listen rather than read?', a: 'Yes. Each person chooses Gujarati captions, a spoken Gujarati voice, or both. Someone who finds captions on a phone screen hard to read can simply listen. Spoken translation is included for 4 hours a month on Free, 20 on Pro and unlimited on Business.' },
       { q: 'Can a Surat supplier and a Mumbai buyer use different languages?', a: 'Yes. One meeting can run up to five languages at once. A supplier can follow in Gujarati, a buyer in Mumbai in Marathi or Hindi, and an overseas client in English — all in the same call. Each of them can also speak their own language and be followed by the others.' },
-      { q: 'What does it cost a small business?', a: 'The Free plan costs nothing and includes translated captions, with meetings up to 30 minutes and 50 people. Pro is $5 per seat a month ($3.50 billed annually) with unlimited meetings up to 8 hours and 20 hours of spoken voice. Only hosts need a seat.' },
+      { q: 'What does it cost a small business?', a: `The Free plan costs nothing and includes translated captions, with meetings up to 30 minutes and 50 people. Pro is ${PRICE.pro} per seat a month (${PRICE.proYear} billed annually) with unlimited meetings up to 8 hours and 20 hours of spoken voice. Only hosts need a seat.` },
     ],
   },
   ml: {
@@ -461,7 +462,7 @@ export const LANGUAGE_PAIRS: Record<string, LanguagePair> = {
       { q: 'What script do the Punjabi captions use?', a: 'Gurmukhi, the script shown for Punjabi in the language list. People who speak Punjabi but do not read Gurmukhi can choose the spoken Punjabi voice instead, or as well. Captions and voice are separate choices for each person, so a crew can mix readers and listeners in one briefing.' },
       { q: 'Can teams in Canada, the UK and India join the same meeting?', a: 'Yes. Everyone joins from the same link in a modern browser, on a phone or a computer, with nothing to install and no account for invited guests. Each person chooses English or Punjabi — or another language, up to five in one meeting.' },
       { q: 'Is it suitable for safety training?', a: 'It helps people follow the training, but it is machine translation of live speech, not certified interpretation. Back safety-critical steps with written instructions and a practical demonstration, and check understanding before anyone starts work — for example by asking a driver to explain the step back in Punjabi.' },
-      { q: 'How much spoken Punjabi do we get?', a: 'Translated Punjabi captions are on every plan. Spoken Punjabi is included for 4 hours a month on Free, 20 hours on Pro and unlimited on Business. Pro is $5 per seat a month, or $3.50 billed annually, and only hosts need a seat.' },
+      { q: 'How much spoken Punjabi do we get?', a: `Translated Punjabi captions are on every plan. Spoken Punjabi is included for 4 hours a month on Free, 20 hours on Pro and unlimited on Business. Pro is ${PRICE.pro} per seat a month, or ${PRICE.proYear} billed annually, and only hosts need a seat.` },
     ],
   },
   ur: {

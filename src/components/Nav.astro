@@ -38,7 +38,7 @@ const isActive = (g: typeof NAV[number]) => {
     </nav>
 
     <div class="nav__cta">
-      <a href={SITE.appUrl} class="btn-ghost btn btn-sm">Log in</a>
+      <a href={SITE.loginUrl} class="btn-ghost btn btn-sm">Log in</a>
       <a href={SITE.appUrl} class="btn btn-primary btn-sm">Start free <span class="arrow">→</span></a>
       <button class="nav__toggle btn-ghost btn btn-sm" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <Icon name="menu" size={20} />
@@ -52,7 +52,7 @@ const isActive = (g: typeof NAV[number]) => {
         <a href={i.href}>{i.label}</a>
       ))}
       <div class="nav__mobile-cta">
-        <a href={SITE.appUrl} class="btn btn-ghost">Log in</a>
+        <a href={SITE.loginUrl} class="btn btn-ghost">Log in</a>
         <a href={SITE.appUrl} class="btn btn-primary">Start free</a>
       </div>
     </div>

@@ -2,6 +2,7 @@
 // One page per shipped language: "Teach in English, learners follow in <Language>". Every fact comes from
 // data/languages.ts (the product picker), the per-session cap, and the honest translation notes — no speaker
 // counts, no vendor names, no claims beyond what ships.
+import { PRICE } from '../../region';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
@@ -28,7 +29,7 @@ const faq = [
   { q: `Can some learners pick ${l.name} while others pick a different language?`, a: `Yes. Each learner chooses independently; one live session runs up to ${LANGS_PER_SESSION} different languages at the same time.` },
   { q: `Is the ${l.name} voice natural?`, a: indian ? 'A natural voice with an Indian accent reads the translation, and technical terms and numbers are spoken in English the way an Indian classroom hears them.' : `A natural ${l.name} voice reads the translation a beat behind the speaker; common technical terms are kept in English.` },
   { q: 'Is this certified interpretation?', a: 'No. It is machine translation of live speech — excellent for following a lesson, not a substitute for a certified interpreter where the stakes are legal or medical.' },
-  { q: `What does ${l.name} translation cost?`, a: `Translated ${l.name} captions are included on every plan, including Free. Spoken ${l.name} audio is included by the hour: 4 hours a month on Free, 20 hours on Pro ($5 per seat a month) and unlimited on Business. Only hosts need a seat — learners and guests join free.` },
+  { q: `What does ${l.name} translation cost?`, a: `Translated ${l.name} captions are included on every plan, including Free. Spoken ${l.name} audio is included by the hour: 4 hours a month on Free, 20 hours on Pro (${PRICE.pro} per seat a month) and unlimited on Business. Only hosts need a seat — learners and guests join free.` },
   { q: `Does ${l.name} translation work on a phone?`, a: 'Yes. Participants join from a modern browser on desktop or mobile, with nothing to install and no account needed for invited guests.' },
   { q: `Can a learner keep a recording in ${l.name}?`, a: `Yes. A participant can record the session on their own device in the language they are listening to — ${l.name} included — and nothing is uploaded to a server.` },
 ];

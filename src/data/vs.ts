@@ -1,3 +1,4 @@
+import { PRICE } from '../region';
 import { LANG_COUNT } from './languages';
 // Comparison pages. ACCURACY-CRITICAL: claims about competitors must be fair and
 // defensible. Competitors genuinely offer AI notes, optional E2EE and some EU
@@ -151,7 +152,7 @@ export const COMPETITORS: Competitor[] = [
     alongside: [
       "Webex is often bought with Cisco calling and room hardware, and that investment usually stays. Teams reach for Ollasync when a meeting needs spoken translation: Webex sells real-time translation as a paid add-on for captions, and its spoken translation for meetings is announced but not yet available.",
       "Use Ollasync for those sessions — a global customer briefing, training for a multilingual support team, a partner call across three countries — and keep Webex for everything else. External guests join from a browser link with no account and no client to install.",
-      "Pricing is published and per seat: free to start, then $5 or $19 per host a month, less on annual billing. There is no sales negotiation needed to switch translation on.",
+      `Pricing is published and per seat: free to start, then ${PRICE.pro} or ${PRICE.business} per host a month, less on annual billing. There is no sales negotiation needed to switch translation on.`,
     ],
     cells: [
       { state: 'yes', note: 'Webex AI Assistant' },
@@ -227,7 +228,7 @@ export const TRANSLATION_PRICING: TranslationPriceRow[] = [
     name: 'Ollasync',
     captions: 'Included on every plan',
     voice: `Included: 4 h a month on Free, 20 h on Pro, unlimited on Business`,
-    price: 'Free, or from $5',
+    price: `Free, or from ${PRICE.pro}`,
     priceNote: 'Per host seat. Guests and learners join free and hear the translation.',
     sources: [{ label: 'Ollasync pricing', url: '/pricing/' }],
   },

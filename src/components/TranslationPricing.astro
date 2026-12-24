@@ -1,4 +1,5 @@
 ---
+import { IS_INDIA } from '../region';
 import { TRANSLATION_PRICING, PRICES_CHECKED } from '../data/vs';
 ---
 <div class="tp-hint">Swipe to see more →</div>
@@ -9,7 +10,7 @@ import { TRANSLATION_PRICING, PRICES_CHECKED } from '../data/vs';
         <th scope="col">Platform</th>
         <th scope="col">Translated captions</th>
         <th scope="col">Spoken (voice) translation</th>
-        <th scope="col">Price for voice translation<span class="tp__unit">USD per user per month</span></th>
+        <th scope="col">Price for voice translation<span class="tp__unit">{IS_INDIA ? 'Per user per month' : 'USD per user per month'}</span></th>
       </tr>
     </thead>
     <tbody>
@@ -31,7 +32,7 @@ import { TRANSLATION_PRICING, PRICES_CHECKED } from '../data/vs';
       ))}
     </tbody>
   </table>
-  <p class="tp__foot">Published list prices from each vendor's own pages, checked {PRICES_CHECKED}. Annual billing unless noted; taxes excluded. Vendors change prices, so check the linked pages before you buy.</p>
+  <p class="tp__foot">Published list prices from each vendor's own pages, checked {PRICES_CHECKED}. Annual billing unless noted; taxes excluded.{IS_INDIA && ' Other vendors are shown in US dollars, as they publish them.'} Vendors change prices, so check the linked pages before you buy.</p>
 </div>
 <style>
   .tp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }

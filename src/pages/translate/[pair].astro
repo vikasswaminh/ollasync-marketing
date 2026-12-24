@@ -3,6 +3,7 @@
 // example lines, FAQ) lives in data/languagePairs.ts; this template holds only statements from
 // content-engine/product-facts.json — both directions (F28), a beat behind (F04), machine translation not certified
 // interpretation (F05), up to 5 languages (F02), plans and limits (F20/F22), guests join from a link (F08).
+import { PRICE } from '../../region';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
@@ -30,7 +31,7 @@ const description = longDescription.length <= 158 ? longDescription : longDescri
 const others = LANGUAGES.filter((x) => x.code !== 'en' && x.code !== l.code);
 const faq = [
   ...pair.faq,
-  { q: 'Do guests need an account or a paid seat?', a: 'No. Guests join from the meeting link in a modern browser on desktop or mobile, with nothing to install and no account. Only the people who host need a seat: Free is $0, Pro is $5 and Business is $19 per seat a month, or $3.50 and $13 a month billed annually.' },
+  { q: 'Do guests need an account or a paid seat?', a: `No. Guests join from the meeting link in a modern browser on desktop or mobile, with nothing to install and no account. Only the people who host need a seat: Free is ${PRICE.free}, Pro is ${PRICE.pro} and Business is ${PRICE.business} per seat a month, or ${PRICE.proYear} and ${PRICE.businessYear} a month billed annually.` },
   { q: 'How far behind the speaker is the translation?', a: 'A beat behind, like listening through an interpreter. Captions appear as soon as someone starts speaking and refine as the sentence completes; the spoken translation follows the speaker in the same way. Short, complete sentences and a good headset microphone help most.' },
 ];
 const pageUrl = new URL(`/translate/english-to-${pair.slug}/`, SITE.url).href;
@@ -120,9 +121,9 @@ const schema = {
         <p class="lead" style="margin-top:12px;max-width:62ch">Translated {name} captions are on every plan, Free included. Spoken {name} is included by the hour. Guests need no seat.</p>
       </div>
       <div class="grid grid-3" data-reveal>
-        <div class="card plan"><h3 class="h3">Free · $0</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>4 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>30-minute meetings, up to 50 people</li></ul></div>
-        <div class="card plan"><h3 class="h3">Pro · $5 per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>20 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 100 people</li></ul><p class="plan__note">$3.50 billed annually</p></div>
-        <div class="card plan"><h3 class="h3">Business · $19 per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited spoken translation</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 300 people</li></ul><p class="plan__note">$13 billed annually</p></div>
+        <div class="card plan"><h3 class="h3">Free · {PRICE.free}</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>4 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>30-minute meetings, up to 50 people</li></ul></div>
+        <div class="card plan"><h3 class="h3">Pro · {PRICE.pro} per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>20 h of spoken translation a month</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 100 people</li></ul><p class="plan__note">{PRICE.proYear} billed annually</p></div>
+        <div class="card plan"><h3 class="h3">Business · {PRICE.business} per seat a month</h3><ul class="check-list"><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{name} captions</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited spoken translation</li><li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>Unlimited meetings up to 8 h, 300 people</li></ul><p class="plan__note">{PRICE.businessYear} billed annually</p></div>
       </div>
       <p class="muted" style="margin-top:16px;font-size:14px"><a class="inline" href="/pricing/">Full pricing</a> · <a class="inline" href="/vs/#translation-pricing">what other platforms charge for translation</a></p>
     </div>

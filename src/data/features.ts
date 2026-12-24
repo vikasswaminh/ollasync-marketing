@@ -1,3 +1,4 @@
+import { PRICE } from '../region';
 import { LANG_COUNT, LANGS_PER_SESSION, LANG_LIST_SENTENCE } from './languages';
 // Product feature pages. Claims are whitepaper-accurate (cloud SaaS; a self-hosted option exists for regulated industries):
 //  - meeting media = encrypted in transit (DTLS-SRTP); OPT-IN per-meeting end-to-end encryption (NOT default)
@@ -253,7 +254,7 @@ export const FEATURES: Feature[] = [
         bullets: ['Attendance kept for every past session', 'Optional wrap-up email to the host', 'AI notes from recorded meetings — opt-in per workspace'] },
       { eyebrow: 'Plans and limits', title: 'Free to start, per seat when you grow.',
         body: 'The Free plan runs 30-minute meetings for up to 50 people. Pro and Business run unlimited meetings a month, up to 8 hours each, for up to 100 people on Pro and 300 on Business. Seats are for hosts — guests never need one. Business adds single sign-on (OIDC, Entra ID). Annual billing takes about 30% off; the pricing page has every plan side by side.',
-        bullets: ['Free: $0, 30-minute meetings, up to 50 people, 4 h translated voice a month', 'Pro: $5 per seat a month ($3.50 billed annually), 20 h translated voice a month, cloud recording', 'Business: $19 per seat a month ($13 billed annually), unlimited translated voice, SSO'] },
+        bullets: [`Free: ${PRICE.free}, 30-minute meetings, up to 50 people, 4 h translated voice a month`, `Pro: ${PRICE.pro} per seat a month (${PRICE.proYear} billed annually), 20 h translated voice a month, cloud recording`, `Business: ${PRICE.business} per seat a month (${PRICE.businessYear} billed annually), unlimited translated voice, SSO`] },
       { eyebrow: 'Security and deployment', title: 'Encrypted in transit, end-to-end when you need it.',
         body: 'Meeting media is encrypted in transit on every call. For sensitive conversations, turn on end-to-end encryption for that meeting: live translation still works, but the meeting cannot be recorded, transcribed or summarised — a deliberate trade. Ollasync runs in the browser as a cloud service and is also offered self-hosted for regulated industries such as healthcare, legal, finance and government. Controls and a data-processing agreement are set out on the security and DPA pages.' },
     ],
@@ -261,7 +262,7 @@ export const FEATURES: Feature[] = [
       'Meeting media is encrypted in transit on every call, with end-to-end encryption available per meeting for video, audio and screen share — encrypted in the browser under a key held by the participants. The security page sets out each layer.',
     faq: [
       { q: 'Do participants need to install anything?', a: 'No. Meetings run in any modern browser on desktop or mobile, with no download. Invited guests can join from a link without an account, gated by your waiting room.' },
-      { q: 'Is there a free plan?', a: 'Yes. The Free plan is $0 with 30-minute meetings for up to 50 people. Pro and Business add unlimited meetings a month, up to 8 hours each, for up to 100 people on Pro and 300 on Business.' },
+      { q: 'Is there a free plan?', a: `Yes. The Free plan is ${PRICE.free} with 30-minute meetings for up to 50 people. Pro and Business add unlimited meetings a month, up to 8 hours each, for up to 100 people on Pro and 300 on Business.` },
       { q: 'How many people can join?', a: 'Up to 300 people on Business, 100 on Pro and 50 on Free. See the pricing page for each plan’s limits.' },
       { q: 'How long can a meeting last?', a: 'Up to 30 minutes on Free, and up to 8 hours on Pro and Business, with unlimited meetings a month on both.' },
       { q: 'Do I need a 4K camera?', a: 'To send 4K you need a camera that captures it and a connection that can carry it. Video adapts down automatically when either is missing, and a low-data mode is there for weak networks.' },

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../consts';
+import { REGION } from '../region';
 import { LANG_COUNT } from '../data/languages';
 import { STARTUP, STAGES, FUNDING, TEAM_SIZES } from '../data/startups';
 
@@ -12,7 +13,7 @@ const title = `Ollasync for Startups: ${seats} ${plan} Seats Free for ${months} 
 const description = `Apply to the Ollasync startup program. Approved startups get ${seats} ${plan} seats free for ${months} months, with live translation, AI meeting notes and cloud recording.`;
 
 const benefits = [
-  { icon: 'users', title: `${seats} ${plan} seats`, body: `Free for ${months} months, worth $${value} at the monthly price. Guests join from a link and never need a seat.` },
+  { icon: 'users', title: `${seats} ${plan} seats`, body: `Free for ${months} months, worth ${value} at the monthly price. Guests join from a link and never need a seat.` },
   { icon: 'globe', title: 'Live translation', body: `Translated captions in ${LANG_COUNT} languages, and 20 hours of translated voice a month.` },
   { icon: 'video', title: 'Room to meet', body: 'Unlimited meetings a month, each up to 8 hours and 100 people, in the browser.' },
   { icon: 'sparkles', title: 'Notes and recordings', body: 'Cloud recording, plus AI transcripts, summaries and action items after the meeting.' },
@@ -121,6 +122,7 @@ const faq = [
           <label>How will your team use Ollasync? *<textarea name="use_case" rows="3" required maxlength="1500" placeholder="Who you meet, and in which languages"></textarea></label>
           <label>Were you referred by a person or organization? (optional)<input name="referral" type="text" maxlength="160" /></label>
         </fieldset>
+        <input type="hidden" name="site" value={REGION.label} />
         <div class="trap" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
         <button type="submit" class="btn btn-primary" disabled>Submit application</button>
         <p class="form__err" role="alert" id="startupError" hidden></p>
