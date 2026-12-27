@@ -92,7 +92,7 @@ const indiaSite = {
   hooks: {
     'astro:build:done': ({ dir }) => {
       const at = (path) => new URL(path, dir);
-      for (const path of ['blog/', 'login/', 'rss.xml', '_worker.js', '_routes.json']) rmSync(at(path), { recursive: true, force: true });
+      for (const path of ['blog/', 'login/', 'rss.xml', '_worker.js', '_routes.json', 'ollapen/downloads/']) rmSync(at(path), { recursive: true, force: true });
       for (const path of ['robots.txt', '.well-known/security.txt']) writeFileSync(at(path), readFileSync(at(path), 'utf8').replaceAll(GLOBAL_URL, SITE_URL));
       const redirects = readFileSync(at('_redirects'), 'utf8').split(/\r?\n/).filter((line) => !/^\/blog|\s\/blog/.test(line));
       writeFileSync(at('_redirects'), [...redirects, `/blog    ${GLOBAL_URL}/blog/    301`, `/blog/*    ${GLOBAL_URL}/blog/:splat    301`, '/login    https://login.ollasync.com/    302', ''].join('\n'));
@@ -126,7 +126,7 @@ export default defineConfig({
     ...(INDIA ? [indiaSite] : []),
     sitemap({
       // /licenses is noindex (OSS attribution page) — keep it out of the sitemap too.
-      filter: (page) => !/\/(thanks|licenses|login)\b/.test(new URL(page).pathname) && !(INDIA && new URL(page).pathname.startsWith('/blog')),
+      filter: (page) => !/\/(thanks|licenses|login|ollapen)\b/.test(new URL(page).pathname) && !(INDIA && new URL(page).pathname.startsWith('/blog')),
       serialize(item) {
         const pathname = new URL(item.url).pathname.replace(/^\/|\/$/g, '');
         const post = pathname.match(/^blog\/(.+)$/);

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 // Listing page sizes come from the site source, so the check follows any change to them.
@@ -182,6 +183,21 @@ assert.ok(download, 'The download page is missing');
 const downloadText = download.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' ');
 assert.ok(!/\b\d+\.\d+\.\d+\b|\bversion \d|release notes|changelog|what'?s new/i.test(downloadText), '/download/: shows a version number or release notes');
 assert.ok(!/softwareVersion|datePublished/.test(download), '/download/: structured data names a version or release date');
+
+// OllaPen (owner, 2026-12-27): the signed files must reach visitors unchanged, the page text shows no version, and the
+// Chrome ZIP is offered only in the dashboard. The India page links to the global site's copy.
+const pen = htmlByRoute.get('/ollapen/');
+assert.ok(pen, 'The OllaPen page is missing: the apps link to it');
+const penText = pen.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' ');
+assert.ok(!/\b\d+\.\d+\.\d+\b/.test(penText), '/ollapen/: shows a version number');
+const penFiles = new Set([...pen.matchAll(/href="([^"]*\/ollapen\/downloads\/[^"]+)"/g)].map((match) => match[1]));
+assert.equal(penFiles.size, 3, '/ollapen/: expected the Windows, Mac and Safari downloads');
+for (const href of penFiles) {
+  assert.ok(!/chrome/i.test(href), '/ollapen/: the Chrome ZIP belongs in the dashboard only');
+  if (INDIA) { assert.ok(href.startsWith('https://www.ollasync.com/'), `/ollapen/: ${href} is not on this site`); continue; }
+  const sum = createHash('sha256').update(readFileSync(join(root, href))).digest('hex');
+  assert.ok(penText.includes(sum), `/ollapen/: ${href} does not match the checksum on the page`);
+}
 
 // Plan limits (owner, 2026-12-04): Business meetings hold up to 300 people, Pro 100, Free 50.
 const pricing = htmlByRoute.get('/pricing/') || '';
