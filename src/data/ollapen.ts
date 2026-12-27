@@ -2,7 +2,7 @@ import { IS_INDIA, REGIONS } from '../region';
 // OllaPen, the free screen drawing tool (owner, 27 December 2026). The files sit in public/ollapen/downloads exactly as
 // supplied: never rename or repack them, the installers are signed. To replace one, add the new file and update its
 // entry here; scripts/check-seo.mjs compares every file with its checksum. File names carry a version, page text never does.
-// The Chrome ZIP is offered only in the dashboard until the extension is in the Chrome Web Store.
+// Chrome installs from the Chrome Web Store; the ZIP is never offered on this site.
 export type OllaPenFile = { button: string; file: string; bytes: number; sha256: string; needs: string };
 
 export const OLLAPEN: Record<'windows' | 'mac' | 'safari', OllaPenFile> = {
@@ -28,6 +28,9 @@ export const OLLAPEN: Record<'windows' | 'mac' | 'safari', OllaPenFile> = {
     needs: 'Mac with macOS 14 and Safari 26, or newer',
   },
 };
+
+/** Linked by ID only, so the link survives a new version or a new name in the store. */
+export const OLLAPEN_CHROME_URL = 'https://chromewebstore.google.com/detail/gahnhnebjclkiomghmijffddacjjnolk';
 
 /** The global site holds the only copy; the India page links to it. */
 export const ollaPenUrl = (f: OllaPenFile) => `${IS_INDIA ? REGIONS.global.url : ''}/ollapen/downloads/${f.file}`;

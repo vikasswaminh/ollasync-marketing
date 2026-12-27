@@ -1,17 +1,18 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { SITE } from '../consts';
-import { OLLAPEN, ollaPenUrl } from '../data/ollapen';
+import { OLLAPEN, OLLAPEN_CHROME_URL, ollaPenUrl } from '../data/ollapen';
 import logo from '../assets/ollapen/ollapen-logo-dark-text.png';
-import webPage from '../assets/ollapen/ollapen-web-page.png';
-import whiteboard from '../assets/ollapen/ollapen-whiteboard.png';
-import blackboard from '../assets/ollapen/ollapen-blackboard.png';
-import symbols from '../assets/ollapen/ollapen-symbols.png';
+// Lossless WebP copies of the supplied screenshots, served as they are with <img>. Do not run them through <Image>:
+// resizing and lossy compression blur the thin lines and small labels, and the files come out larger.
+import webPage from '../assets/ollapen/ollapen-web-page.webp';
+import whiteboard from '../assets/ollapen/ollapen-whiteboard.webp';
+import blackboard from '../assets/ollapen/ollapen-blackboard.webp';
+import symbols from '../assets/ollapen/ollapen-symbols.webp';
 
 const { windows, mac, safari } = OLLAPEN;
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
@@ -25,10 +26,9 @@ const tools = [
   { icon: 'check-circle', title: 'Numbered steps', body: 'Click to place 1, 2, 3 and walk people through a process in order.' },
   { icon: 'lock', title: 'Stays on your computer', body: 'Your drawings are kept on your own computer.' },
 ];
-const shots = [
+const boards = [
   { img: whiteboard, alt: 'Network diagram on the OllaPen whiteboard, with the firewall circled in red', title: 'Whiteboard', body: 'Start with a clean page when the idea isn’t on your screen yet.' },
-  { img: blackboard, alt: 'Network diagram on the OllaPen blackboard, with the dark toolbar', title: 'Blackboard', body: 'Light ink on a dark board, easier on the eyes in a dim room.' },
-  { img: symbols, alt: 'OllaPen symbol library showing cybersecurity symbols next to a diagram', title: '494 symbols', body: 'Search ready-made symbols for networking, cloud, AI and security diagrams.' },
+  { img: blackboard, alt: 'The same network diagram on the OllaPen blackboard, with the firewall circled in yellow', title: 'Blackboard', body: 'Light ink on a dark board, easier on the eyes in a dim room.' },
 ];
 const apps = [
   { f: windows, name: 'Windows', body: 'Draws over any program.', note: 'Windows shows the publisher as VICTOR CHASEX PRIVATE LIMITED, our parent company.' },
@@ -44,7 +44,7 @@ const faq = [
   { q: 'Is OllaPen free?', a: 'Yes. The Windows app, the Mac app and the browser extension are free.' },
   { q: 'What is the difference between the app and the browser extension?', a: 'The Windows and Mac apps draw over any program on your screen. The extension draws on web pages in your browser. Both have the same tools, and you can have both.' },
   { q: 'Where do my drawings go?', a: 'They stay on your own computer.' },
-  { q: 'When will OllaPen be available for Chrome?', a: 'It is coming soon to the Chrome Web Store. It will need Chrome 125 or newer.' },
+  { q: 'How do I add OllaPen to Chrome?', a: 'Open its page in the Chrome Web Store and click “Add to Chrome”. You need Chrome 125 or newer.' },
   { q: 'Can I delete “OllaPen for Safari” after setting it up?', a: 'No, keep it in Applications. Deleting it removes OllaPen from Safari.' },
 ];
 const schema = {
@@ -79,7 +79,7 @@ const schema = {
 
   <section class="section" style="padding-top:20px">
     <div class="container">
-      <Image class="shot" src={webPage} alt="Web page marked with a highlighter, a box, an arrow and numbered steps in OllaPen" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1200px" format="webp" quality={82} loading="eager" />
+      <img class="shot shot--hero" src={webPage.src} width={webPage.width} height={webPage.height} alt="Web page marked with a highlighter, a box, an arrow and numbered steps in OllaPen" decoding="async" />
     </div>
   </section>
 
@@ -101,10 +101,10 @@ const schema = {
   <section class="section" aria-labelledby="boards-h">
     <div class="container">
       <div class="section-head" data-reveal><h2 class="h2" id="boards-h">Or start from a blank board</h2></div>
-      <div class="grid grid-3" data-reveal>
-        {shots.map((s) => (
+      <div class="grid grid-2 boards" data-reveal>
+        {boards.map((s) => (
           <figure class="board">
-            <Image class="shot" src={s.img} alt={s.alt} widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 400px" format="webp" quality={80} />
+            <img class="shot shot--board" src={s.img.src} width={s.img.width} height={s.img.height} alt={s.alt} loading="lazy" decoding="async" />
             <figcaption><h3 class="h3">{s.title}</h3><p class="muted">{s.body}</p></figcaption>
           </figure>
         ))}
@@ -112,10 +112,20 @@ const schema = {
     </div>
   </section>
 
+  <section class="section" aria-labelledby="symbols-h">
+    <div class="container symbols" data-reveal>
+      <div>
+        <h2 class="h2" id="symbols-h">494 symbols, ready to use</h2>
+        <p class="lead">Search for a symbol and place it on your drawing: networking, cloud, AI, security and more.</p>
+      </div>
+      <img class="shot shot--symbols" src={symbols.src} width={symbols.width} height={symbols.height} alt="OllaPen symbol library showing cybersecurity symbols next to a diagram" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
   <section class="section" id="downloads" aria-labelledby="downloads-h">
     <div class="container">
       <div class="section-head" data-reveal>
-        <Image src={logo} alt="OllaPen" width={190} format="webp" quality={90} />
+        <img src={logo.src} alt="OllaPen" width="190" height="49" loading="lazy" decoding="async" />
         <h2 class="h2" id="downloads-h" style="margin-top:18px">Download OllaPen</h2>
       </div>
       <div class="grid grid-4" data-reveal>
@@ -132,7 +142,8 @@ const schema = {
           <h3 class="h3">Chrome</h3>
           <p>Draws on web pages.</p>
           <p class="dl__needs">Chrome 125 or newer</p>
-          <span class="dl__soon">Coming soon to the Chrome Web Store</span>
+          <a href={OLLAPEN_CHROME_URL} class="btn btn-primary btn-sm" target="_blank" rel="noopener">Add to Chrome</a>
+          <span class="muted dl__note">Opens the Chrome Web Store.</span>
         </div>
       </div>
       <details class="sums">
@@ -181,6 +192,14 @@ const schema = {
   .get__note { margin-top: 16px; font-size: 14px; }
   .get__note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   .shot { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: var(--r-bold); box-shadow: var(--sh-hard-lg); }
+  /* The boards leave out the empty right side of the screenshot, so the drawing is large enough to read. */
+  .shot--hero { max-width: 1280px; margin-inline: auto; } /* half the file width: sharp on 2x screens */
+  .shot--board { aspect-ratio: 1.12; object-fit: cover; object-position: left; }
+  .boards { gap: 32px; }
+  .symbols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 48px; align-items: center; }
+  .symbols .lead { margin-top: 16px; }
+  @media (max-width: 900px) { .symbols { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 620px) { .shot--symbols { aspect-ratio: .74; object-fit: cover; object-position: right; } }
   .board { margin: 0; }
   .board figcaption { margin-top: 18px; }
   .board p { margin-top: 6px; font-size: 15px; }
@@ -188,7 +207,6 @@ const schema = {
   .dl { display: flex; flex-direction: column; align-items: flex-start; }
   .dl .dl__needs { flex: 1; margin: 6px 0 18px; font-size: 14px; color: var(--ink-2); }
   .dl__note { margin-top: 14px; font-size: 13px; }
-  .dl__soon { padding: 8px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--bg-2); font-size: 14px; font-weight: 600; color: var(--ink-2); }
   .sums { margin-top: 24px; font-size: 14px; color: var(--muted); }
   .sums summary { cursor: pointer; }
   .sums dl { margin: 12px 0 0; display: grid; gap: 4px; }
