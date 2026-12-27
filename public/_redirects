@@ -133,3 +133,11 @@
 /blog/topics/secure-collaboration/page/2/    /blog/topics/secure-collaboration/    301
 /blog/topics/software-comparisons/page/3    /blog/topics/software-comparisons/    301
 /blog/topics/software-comparisons/page/3/    /blog/topics/software-comparisons/    301
+
+# Near-identical posts merged into one guide (owner approved, 2026-12-27)
+/blog/overcome-language-barriers-remote-teams    /blog/scale-global-training-program/    301
+/blog/overcome-language-barriers-remote-teams/    /blog/scale-global-training-program/    301
+/blog/reduce-training-localization-costs    /blog/scale-global-training-program/    301
+/blog/reduce-training-localization-costs/    /blog/scale-global-training-program/    301
+/blog/teach-english-translate-spanish-live    /blog/scale-global-training-program/    301
+/blog/teach-english-translate-spanish-live/    /blog/scale-global-training-program/    301

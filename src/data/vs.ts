@@ -152,7 +152,7 @@ export const COMPETITORS: Competitor[] = [
     alongside: [
       "Webex is often bought with Cisco calling and room hardware, and that investment usually stays. Teams reach for Ollasync when a meeting needs spoken translation: Webex sells real-time translation as a paid add-on for captions, and its spoken translation for meetings is announced but not yet available.",
       "Use Ollasync for those sessions — a global customer briefing, training for a multilingual support team, a partner call across three countries — and keep Webex for everything else. External guests join from a browser link with no account and no client to install.",
-      `Pricing is published and per seat: free to start, then ${PRICE.pro} or ${PRICE.business} per host a month, less on annual billing. There is no sales negotiation needed to switch translation on.`,
+      `Pricing is published and per seat: free to start, then ${PRICE.pro} or ${PRICE.business} per host a month, less on annual billing. Translation is part of the plan, not a separate licence.`,
     ],
     cells: [
       { state: 'yes', note: 'Webex AI Assistant' },
@@ -164,7 +164,7 @@ export const COMPETITORS: Competitor[] = [
     switchReasons: [
       'You want a modern, browser-native experience without a heavy client or enterprise suite.',
       'You want live translated audio for every attendee.',
-      'You want simple per-seat pricing rather than an enterprise negotiation.',
+      'You want translation included in the plan rather than bought as a separate yearly licence.',
     ],
     faq: [
       { q: 'Does Webex support end-to-end encryption?', a: 'Yes — Webex offers opt-in end-to-end encryption for meetings. Ollasync also offers optional per-meeting E2EE, in a lighter, browser-first product.' },
@@ -273,8 +273,8 @@ export const TRANSLATION_PRICING: TranslationPriceRow[] = [
     name: 'Cisco Webex',
     captions: 'Real-time translation paid add-on',
     voice: 'Not available in Webex Meetings yet (announced for early 2027)',
-    price: 'Not published',
-    priceNote: 'Paid plans and the translation add-on are quoted by Webex sales.',
+    price: 'From $37',
+    priceNote: 'Webex Meet ($12, billed yearly) plus the Real-Time Translation licence ($300 a year, or $25 a month). Captions only.',
     sources: [
       { label: 'Real-time translation', url: 'https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars' },
       { label: 'Webex pricing', url: 'https://pricing.webex.com/us/en/' },
