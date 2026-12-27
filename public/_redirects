@@ -1,7 +1,6 @@
 # Cloudflare Pages redirects. The old self-host landing page was retired (self-hosting is offered for regulated industries but has no landing page yet): a real 301, not a
 # 200 meta-refresh stub that search engines index as "Redirecting to…".
 /self-hosted    /pricing/   301
-/self-hosted/*  /pricing/   301
 
 # Retired products and meeting use-case URLs.
 /features/webinars    /features/video-meetings/    301
@@ -141,3 +140,6 @@
 /blog/reduce-training-localization-costs/    /blog/scale-global-training-program/    301
 /blog/teach-english-translate-spanish-live    /blog/scale-global-training-program/    301
 /blog/teach-english-translate-spanish-live/    /blog/scale-global-training-program/    301
+
+# Wildcards go last. Cloudflare counts every rule after the first wildcard towards a cap of 100 and drops the rest.
+/self-hosted/*  /pricing/   301

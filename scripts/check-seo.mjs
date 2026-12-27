@@ -95,6 +95,9 @@ const redirects = readFileSync(join(root, '_redirects'), 'utf8').split(/\r?\n/)
   .filter((line) => line.trim() && !line.trim().startsWith('#'))
   .map((line) => line.trim().split(/\s+/))
   .filter((parts) => parts.length >= 3 && parts[2] === '301');
+// Cloudflare Pages caps the rules from the first wildcard onwards at 100 and silently ignores the rest.
+const firstWildcard = redirects.findIndex(([from]) => /\*|\/:/.test(from));
+if (firstWildcard !== -1) assert.ok(redirects.length - firstWildcard <= 90, '_redirects: too many rules after the first wildcard; move wildcards to the end');
 const redirectedPaths = new Set(redirects.map(([from]) => from).filter((from) => !from.includes('*')));
 let internalLinks = 0;
 let contextualArticleLinks = 0;
