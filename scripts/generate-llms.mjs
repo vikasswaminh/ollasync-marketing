@@ -35,7 +35,7 @@ const text = [
   link('AI meeting notes', '/features/ai/'),
   link('Pricing and plan limits', '/pricing/'),
   link('Self-hosted Ollasync for regulated industries', '/self-hosted/'),
-  link('Startup program', '/startups/'),
+  link('OllaPen, a free screen drawing tool for Windows, Mac, Chrome and Safari', '/ollapen/'),
   link('Security and encryption', '/security/'),
   link('Compliance', '/compliance/'),
   link('Contact', '/contact/'),

@@ -18,7 +18,7 @@ const { windows, mac, safari } = OLLAPEN;
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 const title = 'OllaPen: Free Screen Drawing for Windows and Mac';
 const description =
-  'Draw on your screen while you teach or present. OllaPen is free for Windows and Mac, with pens, arrows, numbered steps, a whiteboard and 494 diagram symbols.';
+  'Draw on your screen while you teach or present. OllaPen is free for Windows, Mac, Chrome and Safari, with pens, arrows, numbered steps, a whiteboard and 494 symbols.';
 
 const tools = [
   { icon: 'sparkles', title: 'Pens and highlighter', body: 'Circle, underline or highlight the thing you are talking about.' },
@@ -54,10 +54,17 @@ const safariSteps = [
 const faq = [
   { q: 'Is OllaPen free?', a: 'Yes. The Windows app, the Mac app and the browser extension are free.' },
   { q: 'What is the difference between the app and the browser extension?', a: 'The Windows and Mac apps draw over any program on your screen. The extension draws on web pages in your browser. You can have both.' },
-  { q: 'Do lines stay attached when I move a symbol?', a: 'Yes. In the Windows, Mac and Safari versions, draw a line or an arrow between two symbols and it stays connected when you move either one.' },
-  { q: 'Where do my drawings go?', a: 'They stay on your own computer.' },
+  { q: 'Do lines stay attached when I move a symbol?', a: 'Yes. Draw a line or an arrow between two symbols and it stays connected when you move either one.' },
+  { q: 'Where do my drawings go?', a: 'They stay on your own computer. In Chrome and Safari, OllaPen also asks whether you want to keep them for your next visit to the page.' },
+  { q: 'Can I draw on a PDF?', a: 'Yes. The apps draw over any PDF on your screen. In Chrome, you can also open a PDF inside OllaPen, and your ink stays with each page as you scroll.' },
   { q: 'How do I add OllaPen to Chrome?', a: 'Open its page in the Chrome Web Store and click “Add to Chrome”. You need Chrome 125 or newer.' },
   { q: 'Can I delete “OllaPen for Safari” after setting it up?', a: 'No, keep it in Applications. Deleting it removes OllaPen from Safari.' },
+];
+const guides = [
+  { href: '/blog/screen-annotation-tools/', label: 'Screen annotation tools compared' },
+  { href: '/blog/epic-pen-alternatives/', label: 'Epic Pen alternatives' },
+  { href: '/blog/best-whiteboards-for-teaching/', label: 'Whiteboards for teaching' },
+  { href: '/blog/best-chrome-drawing-extensions/', label: 'Chrome extensions to draw on web pages' },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -65,14 +72,13 @@ const schema = {
   name: 'OllaPen',
   description,
   applicationCategory: 'EducationalApplication',
-  operatingSystem: 'Windows 11, macOS 14 or newer',
+  operatingSystem: 'Windows 11, macOS 14 or newer, Chrome',
   url: new URL('/ollapen/', SITE.url).href,
   publisher: { '@type': 'Organization', name: SITE.name },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 ---
-{/* noindex until the owner has tested the downloads. To launch: drop it here and in the sitemap filter (astro.config.mjs), then link the page. */}
-<Base title={title} description={description} schema={schema} noindex>
+<Base title={title} description={description} schema={schema}>
   <PageHero
     eyebrow="OllaPen · Free"
     eyebrowIcon="sparkles"
@@ -143,7 +149,7 @@ const schema = {
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 class="h2" id="more-h">More ways to explain it</h2>
-        <p class="lead" style="margin-top:12px">All of these are in the Windows, Mac and Safari downloads.</p>
+        <p class="lead" style="margin-top:12px">On Windows, Mac, Chrome and Safari.</p>
       </div>
       <div class="grid grid-4" data-reveal>
         {more.map((m) => <div class="card"><h3 class="h3">{m.title}</h3><p>{m.body}</p></div>)}
@@ -169,7 +175,7 @@ const schema = {
         ))}
         <div class="card dl">
           <h3 class="h3">Chrome</h3>
-          <p>Draws on web pages.</p>
+          <p>Draws on web pages and PDFs.</p>
           <p class="dl__needs">Chrome 125 or newer</p>
           <a href={OLLAPEN_CHROME_URL} class="btn btn-primary btn-sm" target="_blank" rel="noopener">Add to Chrome</a>
           <span class="muted dl__note">Opens the Chrome Web Store.</span>
@@ -197,6 +203,13 @@ const schema = {
         ))}
       </ol>
       <p class="muted" style="margin-top:18px">Keep the app: deleting it removes OllaPen from Safari. It is separate from the Mac app, which draws over any program.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guides-h">
+    <div class="container" data-reveal>
+      <h2 class="h2" id="guides-h">Guides for teachers and presenters</h2>
+      <ul class="guides">{guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
     </div>
   </section>
 
@@ -244,6 +257,8 @@ const schema = {
   .sums dl { margin: 12px 0 0; display: grid; gap: 4px; }
   .sums dt { font-weight: 600; color: var(--ink-2); }
   .sums dd { margin: 0 0 8px; font-size: 12.5px; overflow-wrap: anywhere; }
+  .guides { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .guides a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   .steps { list-style: none; margin: 0; padding: 0; }
   .steps__n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; }
 </style>

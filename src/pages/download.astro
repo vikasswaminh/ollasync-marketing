@@ -75,12 +75,25 @@ const faq = [
     </div>
   </section>
 
+  <section class="section" style="padding-top:20px" aria-labelledby="pen-h">
+    <div class="container">
+      <div class="card pen" data-reveal>
+        <div>
+          <h2 class="h3" id="pen-h">Also free: OllaPen</h2>
+          <p style="margin-top:8px">Draw on your screen while you teach or present. For Windows, Mac, Chrome and Safari.</p>
+        </div>
+        <a href="/ollapen/" class="btn btn-ghost">Get OllaPen</a>
+      </div>
+    </div>
+  </section>
+
   <Faq items={faq} title="Questions about the app" />
   <Cta title="Prefer the browser?" sub="Ollasync runs in the browser with nothing to install. Start a meeting with live translation, screen sharing, recordings and AI notes." />
 </Base>
 
 <style>
   .dl-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .pen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
   .steps { list-style: none; padding: 0; margin: 0; }
   .steps__n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; color: #fff; background: var(--blue); }
 </style>

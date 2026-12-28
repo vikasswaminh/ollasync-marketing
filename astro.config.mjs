@@ -126,7 +126,7 @@ export default defineConfig({
     ...(INDIA ? [indiaSite] : []),
     sitemap({
       // /licenses is noindex (OSS attribution page) — keep it out of the sitemap too.
-      filter: (page) => !/\/(thanks|licenses|login|ollapen)\b/.test(new URL(page).pathname) && !(INDIA && new URL(page).pathname.startsWith('/blog')),
+      filter: (page) => !/\/(thanks|licenses|login)\b/.test(new URL(page).pathname) && !(INDIA && new URL(page).pathname.startsWith('/blog')),
       serialize(item) {
         const pathname = new URL(item.url).pathname.replace(/^\/|\/$/g, '');
         const post = pathname.match(/^blog\/(.+)$/);

@@ -48,6 +48,7 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
       { label: 'Recordings', href: '/features/recordings' },
       { label: 'Desktop apps', href: '/download' },
       { label: 'Self-hosted', href: '/self-hosted' },
+      { label: 'OllaPen (free)', href: '/ollapen' },
       { label: 'Pricing', href: '/pricing' },
     ],
   },
@@ -65,7 +66,6 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Use cases', href: '/use-cases' },
-      { label: 'Startups', href: '/startups' },
       { label: 'Blog', href: '/blog' },
       { label: 'Security', href: '/security' },
       { label: 'Docs', href: '/docs' },

@@ -149,4 +149,8 @@
 /blog/best-alternatives-to-live-human-interpreters-for-corporate-events    /blog/alternatives-to-human-interpreters/    301
 /blog/best-alternatives-to-live-human-interpreters-for-corporate-events/    /blog/alternatives-to-human-interpreters/    301
 
+# The startup program closed on 28 December 2026.
+/startups    /pricing/    301
+/startups/    /pricing/    301
+
 # Wildcards go last. Cloudflare counts every rule after the first wildcard towards a cap of 100 and drops the rest.
