@@ -55,6 +55,7 @@ const faq = [
   { q: 'Do guests need a seat?', a: 'No. Seats are for the people who host meetings. Participants and guests join from a link in the browser at no cost.' },
   { q: 'Are AI notes included?', a: 'Yes — AI transcripts, notes and action items are included on every plan. They are produced after the meeting from the recording; end-to-end-encrypted meetings are excluded by design.' },
   { q: 'Do you offer a dedicated deployment?', a: 'Yes — enterprises can run on dedicated / single-tenant cloud infrastructure with a DPA and a custom SLA. Tell us your scale and we’ll size it with you.' },
+  { q: 'Can we run Ollasync on our own servers?', a: 'Yes, for regulated industries such as healthcare, legal, finance and government. Our team sets it up with yours, and it can run on a private network with no internet connection. Contact us for a quote.' },
 ];
 
 const offer = (name: string, price: string, period: string) => ({
@@ -122,7 +123,7 @@ const offerSchema = {
         <span class="eyebrow-label">Every plan includes</span>
         <ul>{included.map((i) => <li><Icon name="check-circle" size={16} stroke="var(--teal)" /> {i}</li>)}</ul>
       </div>
-      <p class="center muted" style="margin-top:22px;font-size:14px">Guests join free from a link. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Prices in {REGION.currency}, excluding tax.</p>
+      <p class="center muted" style="margin-top:22px;font-size:14px">Guests join free from a link. Need dedicated cloud? <a href="/contact">Talk to sales</a>. Regulated industry? See <a href="/self-hosted/">self-hosted Ollasync</a>. Prices in {REGION.currency}, excluding tax.</p>
       <p class="center muted" style="margin-top:8px;font-size:14px"><a href="/vs/#translation-pricing">Compare what Zoom, Teams, Meet and Webex charge for translation →</a></p>
     </div>
   </section>

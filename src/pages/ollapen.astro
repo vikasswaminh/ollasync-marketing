@@ -30,6 +30,17 @@ const boards = [
   { img: whiteboard, alt: 'Network diagram on the OllaPen whiteboard, with the firewall circled in red', title: 'Whiteboard', body: 'Start with a clean page when the idea isn’t on your screen yet.' },
   { img: blackboard, alt: 'The same network diagram on the OllaPen blackboard, with the firewall circled in yellow', title: 'Blackboard', body: 'Light ink on a dark board, easier on the eyes in a dim room.' },
 ];
+const more = [
+  { title: 'Spotlight', body: 'Darken everything except a circle around your pointer.' },
+  { title: 'Laser pointer', body: 'Point at something without leaving a mark.' },
+  { title: 'Sticky notes', body: 'Pin a short note beside the part it explains.' },
+  { title: 'Cover-up boxes', body: 'Hide an answer, a name or a price until you’re ready.' },
+  { title: 'Text in shapes', body: 'Double-click a shape or a line and type your label.' },
+  { title: 'More backgrounds', body: 'Pick from 19 more, on top of the white and black boards.' },
+  { title: 'Screenshots', body: 'Save the window, or only the area you select.' },
+  { title: 'Print or PDF', body: 'Give people a copy of your drawing to take away.' },
+];
+const symbolGroups = ['Networking', 'Cloud', 'AI and data', 'AI agents and RAG', 'AI inference and hardware', 'Cybersecurity', 'Software', 'System design', 'DevOps and containers', 'Flowchart', 'Stamps', 'AWS', 'Microsoft and Azure', 'Google Cloud', 'NVIDIA and AI products', 'Popular tools'];
 const apps = [
   { f: windows, name: 'Windows', body: 'Draws over any program.', note: 'Windows shows the publisher as VICTOR CHASEX PRIVATE LIMITED, our parent company.' },
   { f: mac, name: 'Mac', body: 'Draws over any program.', note: 'Signed, and approved by Apple.' },
@@ -42,7 +53,8 @@ const safariSteps = [
 ];
 const faq = [
   { q: 'Is OllaPen free?', a: 'Yes. The Windows app, the Mac app and the browser extension are free.' },
-  { q: 'What is the difference between the app and the browser extension?', a: 'The Windows and Mac apps draw over any program on your screen. The extension draws on web pages in your browser. Both have the same tools, and you can have both.' },
+  { q: 'What is the difference between the app and the browser extension?', a: 'The Windows and Mac apps draw over any program on your screen. The extension draws on web pages in your browser. You can have both.' },
+  { q: 'Do lines stay attached when I move a symbol?', a: 'Yes. In the Windows, Mac and Safari versions, draw a line or an arrow between two symbols and it stays connected when you move either one.' },
   { q: 'Where do my drawings go?', a: 'They stay on your own computer.' },
   { q: 'How do I add OllaPen to Chrome?', a: 'Open its page in the Chrome Web Store and click “Add to Chrome”. You need Chrome 125 or newer.' },
   { q: 'Can I delete “OllaPen for Safari” after setting it up?', a: 'No, keep it in Applications. Deleting it removes OllaPen from Safari.' },
@@ -116,9 +128,26 @@ const schema = {
     <div class="container symbols" data-reveal>
       <div>
         <h2 class="h2" id="symbols-h">494 symbols, ready to use</h2>
-        <p class="lead">Search for a symbol and place it on your drawing: networking, cloud, AI, security and more.</p>
+        <p class="lead">Search by name and place it on your drawing. Lines and arrows between symbols stay connected when you move them.</p>
       </div>
       <img class="shot shot--symbols" src={symbols.src} width={symbols.width} height={symbols.height} alt="OllaPen symbol library showing cybersecurity symbols next to a diagram" loading="lazy" decoding="async" />
+    </div>
+    <div class="container groups" data-reveal>
+      <h3 class="h3">Sixteen groups to pick from</h3>
+      <ul>{symbolGroups.map((g) => <li class="badge-soft">{g}</li>)}</ul>
+      <p class="muted">Product symbols are plain drawings with a short name. The names are trademarks of their owners.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2" id="more-h">More ways to explain it</h2>
+        <p class="lead" style="margin-top:12px">All of these are in the Windows, Mac and Safari downloads.</p>
+      </div>
+      <div class="grid grid-4" data-reveal>
+        {more.map((m) => <div class="card"><h3 class="h3">{m.title}</h3><p>{m.body}</p></div>)}
+      </div>
     </div>
   </section>
 
@@ -198,6 +227,9 @@ const schema = {
   .boards { gap: 32px; }
   .symbols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 48px; align-items: center; }
   .symbols .lead { margin-top: 16px; }
+  .groups { margin-top: 36px; }
+  .groups ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+  .groups p { font-size: 13px; }
   @media (max-width: 900px) { .symbols { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
   @media (max-width: 620px) { .shot--symbols { aspect-ratio: .74; object-fit: cover; object-position: right; } }
   .board { margin: 0; }

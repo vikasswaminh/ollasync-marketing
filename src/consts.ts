@@ -47,6 +47,7 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
       { label: 'AI meeting notes', href: '/features/ai' },
       { label: 'Recordings', href: '/features/recordings' },
       { label: 'Desktop apps', href: '/download' },
+      { label: 'Self-hosted', href: '/self-hosted' },
       { label: 'Pricing', href: '/pricing' },
     ],
   },

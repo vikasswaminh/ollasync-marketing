@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IS_INDIA } from '../region';
+import { LANG_COUNT, LANGS_PER_SESSION } from '../data/languages';
+
+// Every fact here was confirmed by the owner on 27 December 2026. Do not add install steps, supported platforms, a price,
+// model or vendor names, or certifications: customers get those from the team.
+const title = 'Self-Hosted Video Conferencing with Live Translation';
+const description =
+  'Run Ollasync on your own servers or private network. Self-hosted video meetings with live translation for healthcare, legal, finance and government teams.';
+
+const benefits = [
+  { icon: 'server', title: 'On your own servers', body: 'Meetings run on infrastructure you control, set up together with our team.' },
+  { icon: 'network', title: 'Works on a private network', body: 'People on the same office network can meet with no internet connection.' },
+  { icon: 'globe', title: 'Translation included', body: `Captions and spoken translation in ${LANG_COUNT} languages, with up to ${LANGS_PER_SESSION} in one meeting.` },
+  { icon: 'lock', title: 'End-to-end encryption', body: 'Turn it on for a sensitive meeting, and live translation keeps working.' },
+];
+const translation = [
+  { title: 'A model on your servers', body: 'Meeting audio is translated inside your own network. This is the choice for sites with no internet connection.' },
+  { title: 'Your own API account', body: 'Connect a translation service your organization already uses and has approved.' },
+  { title: 'We set it up for you', body: 'Tell us what your policies allow, and our team gets translation running.' },
+];
+const sectors = [
+  { icon: 'pulse', title: 'Healthcare', body: 'Care teams and patients who speak different languages.', href: '/use-cases/healthcare/' },
+  { icon: 'scale', title: 'Legal', body: 'Client meetings where confidentiality comes first.', href: '/use-cases/legal/' },
+  { icon: 'building', title: 'Finance', body: 'Client and team meetings under strict data rules.', href: '/use-cases/finance/' },
+  { icon: 'landmark', title: 'Government', body: 'Public service teams on private or closed networks.', href: '/use-cases/government/' },
+];
+const steps = [
+  { title: 'Tell us what you need', body: 'Your sector, how many people meet, which languages they speak, and whether the network is closed.' },
+  { title: 'We plan it together', body: 'Your IT and security teams go through the setup and the translation choice with ours.' },
+  { title: 'We set it up with you', body: 'Our team works with yours until your people are meeting.' },
+];
+const included = [
+  'Video meetings for up to 300 people, joined from a link in the browser',
+  'Live captions that show who is speaking',
+  'Screen sharing and whiteboard',
+  'End-to-end encrypted messaging built on the open MLS standard',
+  'Single sign-on with your identity provider (OIDC)',
+  'Audit logging',
+];
+const faq = [
+  { q: 'Who can use self-hosted Ollasync?', a: 'It’s offered to organizations in regulated industries, such as healthcare, legal, finance and government. Talk to us if your rules require meetings to stay on your own servers.' },
+  { q: 'Does it work without an internet connection?', a: 'Yes. Ollasync can run on a private office network, and people on that network can meet with no internet connection. For translation on a closed network, use a model on your own servers.' },
+  { q: 'Where does the translation run?', a: 'You choose. It can run on a model on your own servers, or through your own API account with a translation service. We can also set it up for you.' },
+  { q: 'Can we record an end-to-end encrypted meeting?', a: 'An end-to-end encrypted meeting can’t be recorded, transcribed or summarized, because only the participants hold the key. Live translation still works. You choose encryption for each meeting.' },
+  { q: 'Do we have to set it up ourselves?', a: 'No. Our team sets it up with yours.' },
+  { q: 'How do we get a quote?', a: 'Contact us with your sector, the number of people who meet and the languages they use. We’ll go through your setup and send you a quote.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Self-hosted Ollasync',
+  serviceType: 'Self-hosted video conferencing',
+  description,
+  provider: { '@type': 'Organization', name: 'Ollasync' },
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHero
+    eyebrow="Self-hosted"
+    eyebrowIcon="server"
+    crumbs={[{ label: 'Self-hosted' }]}
+    title="Video meetings on"
+    titleAccent="your own servers"
+    lead="For teams whose meetings have to stay in-house. Run Ollasync on your private network, with live translation your security team can approve."
+  >
+    <div class="hero-act" data-reveal>
+      <a href="/contact/" class="btn btn-primary">Talk to our team <span class="arrow">→</span></a>
+      <a href="#translation" class="btn btn-ghost">See translation options</a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="control-h">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 class="h2" id="control-h">Keep meetings under your control</h2></div>
+      <div class="grid grid-4" data-reveal>
+        {benefits.map((b) => (
+          <div class="card">
+            <div class="card__icon"><Icon name={b.icon} size={20} /></div>
+            <h3 class="h3">{b.title}</h3>
+            <p>{b.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="translation" aria-labelledby="translation-h">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2" id="translation-h">You decide where translation runs</h2>
+        <p class="lead" style="margin-top:12px">Translation means sending speech to a model. When you self-host, you pick which one and where it is.</p>
+      </div>
+      <div class="grid grid-3" data-reveal>
+        {translation.map((t) => <div class="card"><h3 class="h3">{t.title}</h3><p>{t.body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div data-reveal>
+        <h2 class="h2">What your team gets</h2>
+        <ul class="check-list">
+          {included.map((c) => <li><span class="tick"><Icon name="check" size={12} stroke="var(--teal)" /></span>{c}</li>)}
+        </ul>
+        <p style="margin-top:22px"><a class="link" href="/security/">How Ollasync protects meetings</a></p>
+      </div>
+      <div data-reveal>
+        <h2 class="h2">How it works</h2>
+        <ol class="steps">
+          {steps.map((s, i) => <li><span class="steps__n" aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p class="muted">{s.body}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sectors-h">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 class="h2" id="sectors-h">Made for regulated industries</h2></div>
+      <div class="grid grid-4" data-reveal>
+        {sectors.map((s) => (
+          <a class="card card--hover" href={s.href}>
+            <div class="card__icon"><Icon name={s.icon} size={20} /></div>
+            <h3 class="h3">{s.title}</h3>
+            <p>{s.body}</p>
+          </a>
+        ))}
+      </div>
+      {!IS_INDIA && <p class="muted" style="margin-top:24px">Still comparing? Read our guides to <a class="link" href="/blog/self-hosted-zoom-alternative/">self-hosted Zoom alternatives</a> and <a class="link" href="/blog/sovereign-video-conferencing/">sovereign video conferencing</a>.</p>}
+    </div>
+  </section>
+
+  <Faq items={faq} title="Self-hosting questions" />
+  <Cta
+    title="Plan your setup with us"
+    sub="Tell us about your network, your languages and your rules. We’ll show you how Ollasync would run on your side."
+    primary={{ label: 'Talk to our team', href: '/contact/' }}
+    secondary={{ label: 'See cloud pricing', href: '/pricing/' }}
+  />
+</Base>
+
+<style>
+  .hero-act { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .two .check-list { margin: 24px 0 0; padding: 0; }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 20px; }
+  .steps li { display: flex; gap: 16px; }
+  .steps h3 { font-size: 17px; margin-bottom: 6px; }
+  .steps__n { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; }
+  #translation { scroll-margin-top: 80px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 44px; } }
+</style>
