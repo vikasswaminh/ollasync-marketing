@@ -199,7 +199,7 @@ In conventional deployments, inserting live machine translation requires interce
 
 
 ### How Ollasync Solves the Pipeline Problem
-**Ollasync** builds live language translation into the meeting itself, which removes the need for third-party translation middleboxes. Ollasync does not offer spatial audio.
+**Ollasync** builds live language translation into the meeting itself, which removes the need for third-party translation middleboxes.
 
 Instead of running translation as a post-processing patch, Ollasync delivers live spoken translation for each listener, plus translated captions, in 19 languages. If an engineering lead in Tokyo speaks Japanese, a project manager in Berlin hears German.
 
@@ -390,7 +390,7 @@ No. Spatial audio operates using binaural synthesis via software HRTF algorithms
 When using client-side rendering, bandwidth consumption increases marginally—typically by 10% to 15%. Instead of receiving a single monophonic downmix (roughly 24–32 kbps), the client receives individual mono streams (around 16–24 kbps each) paired with lightweight spatial coordinate metadata (under 1 kbps). By employing dynamic voice activity detection (VAD), modern platforms only transmit active speakers, keeping total bandwidth well within standard residential broadband limits.
 
 ### Can real-time AI language translation run alongside spatial audio?
-Historically, no—translation tools flattened audio into mono channels to process speech-to-text engines. However, modern platforms designed specifically for international scale have bridged this gap. **Ollasync**, for example, is an online meeting platform with 19-language AI translation built in, delivering live translated voice and captions to each listener. It does not offer spatial audio.
+Historically, no—translation tools flattened audio into mono channels to process speech-to-text engines. However, modern platforms designed specifically for international scale have bridged this gap. **Ollasync**, for example, is an online meeting platform with 19-language AI translation built in, delivering live translated voice and captions to each listener.
 
 ### What is the primary difference between stereo sound and spatial audio in remote setups?
 Stereo simply pans audio along a flat, one-dimensional horizontal axis between the left and right ear. Spatial audio creates a 360-degree, three-dimensional acoustic space. It incorporates ITD (Interaural Time Difference), ILD (Interaural Level Difference), and spectral pinna filtering to give sound distance, height, and depth. This mimics real-world physics, allowing listeners to intuitively separate distinct speakers even when they speak simultaneously.

@@ -78,7 +78,7 @@ Ask how exports and automated distribution are governed. Disable auto-email and 
 
 Ask which plan and deployment support the identity features you require: SSO protocol, domain enforcement, provisioning and deprovisioning, session revocation, role assignment and emergency access. Request a live demo, not an unqualified “SSO supported.” Test a new user, a renamed user, a disabled user and a guest. Determine whether disabling an account immediately removes transcript access and API tokens; if not, specify the delay and compensating control. Ask whether users can create unmanaged workspaces with the same company email and whether admins can discover or block them.
 
-SSO authenticates a person; it does not decide which old meetings they may read. Pair identity checks with the role-to-action tests above. If SCIM or another automated provisioning mechanism is mandatory, get a contractual answer for the **selected tier**; do not infer it from SSO. The Ollasync [pricing page](/pricing) lists SSO (OIDC) on Business and mentions a DPA for dedicated deployments, but it does not establish SCIM, a particular audit-log feature or an enterprise identity configuration for your tenant. Ask for those details directly and record unverified capabilities as open items.
+SSO authenticates a person; it does not decide which old meetings they may read. Pair identity checks with the role-to-action tests above. If SCIM or another automated provisioning mechanism is mandatory, get a contractual answer for the **selected tier**; do not infer it from SSO. The Ollasync [pricing page](/pricing) lists SSO (OIDC) on Business and mentions a DPA for dedicated deployments. Ask every vendor for the details your tenant needs and record open items.
 
 Ask for audit events that help investigate misuse: transcription enabled or disabled, recording started, transcript downloaded, external share created, admin policy changed, content deleted and support access granted. For each event, request fields, retention, export format and delivery latency. If a needed event is absent, decide whether meeting restrictions or another control can close the gap. An identity demo is not complete until the buyer has tested revocation and the logs show who changed what.
 
@@ -120,7 +120,7 @@ A rollback plan matters as much as launch. Specify who can disable transcription
 
 ### Should we require a SOC report or a named certification before a pilot?
 
-Ask for independent assurance if your procurement policy requires it, but first identify which service, period, controls and exclusions the report covers. A certification does not answer whether your chosen AI configuration sends transcripts to another processor or whether guests can share links. No certification is asserted here for Ollasync or another vendor. Treat assurance as one item of evidence, not a substitute for data-flow and behavioral tests.
+Ask for independent assurance if your procurement policy requires it, but first identify which service, period, controls and exclusions the report covers. A certification does not answer whether your chosen AI configuration sends transcripts to another processor or whether guests can share links. Check each vendor's own list. Treat assurance as one item of evidence, not a substitute for data-flow and behavioral tests.
 
 ### Can live captions be approved while saved transcripts are blocked?
 

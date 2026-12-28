@@ -4,7 +4,8 @@ import { LANG_COUNT, LANGS_PER_SESSION, LANG_LIST_SENTENCE } from './languages';
 //  - meeting media = encrypted in transit (DTLS-SRTP); OPT-IN per-meeting end-to-end encryption (NOT default)
 //  - in-meeting chat/DMs = server-blind ONLY inside an E2EE meeting; otherwise transit-encrypted + server-side
 //  - recordings = access-controlled, in your workspace; AI = opt-in, post-meeting, never on E2EE meetings
-//  - do NOT claim standalone MLS "team messaging" (not shipped), SOC2/ISO, or self-host specifics (install steps, infrastructure).
+//  - do NOT claim standalone MLS "team messaging" (not shipped), SOC2/ISO, HIPAA, or self-host specifics (install steps, infrastructure).
+//  - owner rule 2026-12-27: say what Ollasync has. Never list what it lacks, and never run competitors down.
 //  - video goes up to 4K (product-facts F21); webinars are not offered (F20) — never position a feature as a webinar tool.
 // Written for MEETINGS (2026-11-25): metaTitles target the meeting keywords (real-time meeting translation, live
 // translated captions, 4K video meetings, AI meeting notes). Classroom copy lives on /virtual-classroom-software.
@@ -67,8 +68,8 @@ export const FEATURES: Feature[] = [
       { eyebrow: 'For India-first teams', title: 'Speak in English. Be heard in Kannada, Tamil or Hindi.',
         body: 'A lot of technical work in India happens in English with colleagues and customers who think in their mother tongue. Ten Indian languages are shipped — Hindi, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Malayalam, Punjabi and Urdu — with voices chosen for a natural Indian-English accent, so a technical walkthrough or customer call lands the way it is spoken in a real room.',
         bullets: ['Participants switch language mid-meeting without interrupting the speaker', 'One meeting, one delivery, every region follows', 'Captions to read, spoken audio on top for listening — each person decides'] },
-      { eyebrow: 'Honest about the edges', title: 'Machine translation of live speech — great for meetings, not certified interpretation.',
-        body: 'Translation follows a beat behind the speaker. Recognition quality follows microphone quality: a headset in a quiet room translates far better than a laptop mic in a café. For legal or medical settings where a certified interpreter is required, use one — we say that plainly rather than let you discover it in the wrong meeting.',
+      { eyebrow: 'Good to know', title: 'Machine translation of live speech — great for meetings, not certified interpretation.',
+        body: 'Translation follows a beat behind the speaker. Recognition quality follows microphone quality: a headset in a quiet room translates far better than a laptop mic in a café. For legal or medical settings where a certified interpreter is required, use one.',
         bullets: [`Up to ${LANGS_PER_SESSION} distinct languages per meeting`, 'Works in end-to-end encrypted meetings too', 'Translated voice: 4 hours a month on Free, 20 on Pro, unlimited on Business — see pricing'] },
     ],
     related: ['live-captions', 'video-meetings', 'ai', '/languages'],
@@ -392,8 +393,8 @@ export const FEATURES: Feature[] = [
         bullets: ['Access limited to the people the host allows', 'Never a public link', 'Keep, download or delete on your own schedule', 'A data-processing agreement is available'] },
       { eyebrow: 'From recording to notes', title: 'Turn an hour of video into a page of notes.',
         body: 'With AI notes switched on for the workspace, a recorded meeting is transcribed and summarised after it ends: a summary, the key topics and the action items. From the recording, the host can send those notes to everyone on the invite list, or to addresses they type, in one step — and anyone with access can ask an assistant questions about the meeting.' },
-      { eyebrow: 'Limits', title: 'What recording deliberately does not do.',
-        body: 'Some limits are there on purpose. Recording is never silent, and it is not available in meetings that need the strongest privacy. Others come from the plan: a recording can only be as long as the meeting it captures.',
+      { eyebrow: 'Plans and privacy', title: 'Everyone knows when a meeting is recorded.',
+        body: 'Recording is always visible to the people in the meeting. For the most sensitive conversations, choose end-to-end encryption instead, which keeps a meeting unrecorded. A recording runs as long as the meeting it captures.',
         bullets: ['No recording, transcript or notes in end-to-end encrypted meetings — a deliberate trade', 'No silent capture: everyone in the meeting can see it is being recorded', 'Free meetings run up to 30 minutes; Pro and Business meetings up to 8 hours each', 'Meetings hold up to 300 people on Business, 100 on Pro and 50 on Free'] },
     ],
     securityNote:

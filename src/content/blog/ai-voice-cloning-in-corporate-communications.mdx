@@ -209,7 +209,7 @@ Enterprise organizations face two options: assemble an ad-hoc stack using disjoi
 | Metric / Parameter | Ad-Hoc Microservice Stack (e.g., Zoom/Teams + DeepL + ElevenLabs APIs) | Legacy Enterprise Tech (e.g., Interprefy + Human Interpreters) | Ollasync (Integrated) |
 | :--- | :--- | :--- | :--- |
 | **Pipeline Latency** | 3,500ms – 5,000ms (High jitter risk) | ~1,000ms – 2,000ms (Human lag) | Live, as the speaker talks |
-| **Speaker Fidelity** | High, but uncalibrated across languages | N/A (Third-party voice actors) | Translated voice (no speaker voice cloning) |
+| **Speaker Fidelity** | High, but uncalibrated across languages | N/A (Third-party voice actors) | Synthetic translated voice |
 | **Native Language Reach** | Up to 29 (Varies by API integration) | Dependent on hired personnel | **19 Core Languages (Zero configuration)** |
 | **Hardware / Deployment** | Complex middleware development required | Proprietary RTP bridge hardware | **Browser-based, no client install** |
 | **Cost Profile** | $0.15–$0.30 per min/user (API compounding) | $150–$300/hr per interpreter + seats | **From $5 per seat a month** |
@@ -411,9 +411,9 @@ Modern neural networks operate across two model types:
 ---
 
 ### How does live translation preserve an executive's authentic voice?
-Ollasync does not clone the speaker's voice. It produces translated voice and captions for each listener, so the translated voice is not the executive's own voice.
+Ollasync works by live translation. Each listener picks a language and hears a synthetic voice speaking it, reads captions, or does both.
 
-Voice-cloning tools work differently, by applying a voice signature to synthesized speech. Ollasync does not offer that feature.
+Voice-cloning tools work differently, by applying a voice signature to synthesized speech.
 
 Because Ollasync supports **native 19-language AI translation**, a CEO can speak English during a live all-hands while employees in Tokyo, Berlin, or São Paulo hear a translation in Japanese, German, or Portuguese.
 

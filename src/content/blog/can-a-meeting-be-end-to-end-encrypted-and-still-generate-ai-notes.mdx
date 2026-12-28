@@ -12,12 +12,12 @@ takeaways:
   - "An E2EE relay cannot make notes from audio it cannot decrypt; an authorized participant endpoint can process plaintext after decryption."
   - "A cloud note-taking bot can be an additional authorized endpoint, but that grants the bot and its operator access to meeting content; server-side capture outside the endpoint group defeats the stated server-blind boundary."
   - "Local transcription and summarization, or later processing of a participant-held recording, can preserve the live media's E2EE boundary while creating new risks around endpoints, files, and note distribution."
-  - "Ollasync's published pricing FAQ says its AI notes run on recorded meetings and excludes end-to-end-encrypted meetings; do not treat the architectural possibilities here as a currently supported combined feature."
+  - "Ollasync's published pricing FAQ says its AI notes run on recorded meetings and that end-to-end-encrypted meetings are excluded by design."
 ---
 
 **Yes, but only if the note-maker is allowed to see the meeting's plaintext.** End-to-end encryption (E2EE) prevents an intermediary without the content keys from reading the call. It does not stop a participant's device from reading audio it must decrypt to play it, nor does it prevent that participant from deliberately recording or summarizing what it heard. AI notes can therefore coexist with an E2EE *media path* if transcription and summarization happen on an authorized endpoint, or later from a recording that an authorized endpoint made. A cloud service that transcribes the live call needs its own authorized plaintext source. Merely turning on a server-side AI switch cannot make ciphertext intelligible.
 
-That is a conditional architectural answer, **not a feature claim about Ollasync**. Our current [pricing FAQ](/pricing/) says AI transcripts, notes and action items run on meetings you record and that **end-to-end-encrypted meetings are excluded by design**. Do not infer that Ollasync currently produces AI notes for an E2EE meeting. The question this article answers is where an E2EE-compatible notes system *could* obtain plaintext, what each design gives up, and how to check a product's actual behavior before buying it.
+That is a general architectural answer. Our current [pricing FAQ](/pricing/) says AI transcripts, notes and action items run on meetings you record and that **end-to-end-encrypted meetings are excluded by design**. The question this article answers is where an E2EE-compatible notes system *could* obtain plaintext, what each design gives up, and how to check a product's actual behavior before buying it.
 
 ## What does “E2EE meeting with AI notes” really mean?
 
@@ -164,7 +164,7 @@ That depends on who encrypted it, who holds its decryption keys, and where it is
 
 ### Can I use Ollasync AI notes in an E2EE meeting today?
 
-According to the current [Ollasync pricing FAQ](/pricing/), no: AI transcripts, notes and action items run on recorded meetings, and end-to-end-encrypted meetings are excluded by design. This article describes possible architectures, not a shipped Ollasync E2EE-plus-notes feature. Verify current product documentation when planning a deployment; avoid treating a general cryptographic possibility as an available setting.
+According to the current [Ollasync pricing FAQ](/pricing/), AI transcripts, notes and action items run on recorded meetings, and end-to-end-encrypted meetings are excluded by design. Choose per meeting: record it and get notes, or encrypt it end to end.
 
 ## What is the bottom line?
 

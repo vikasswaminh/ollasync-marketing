@@ -10,7 +10,7 @@ author: "Amit Mishra"
 takeaways:
   - "Per-frame media encryption encrypts each audio/video frame in the browser with a key the relay never holds, so the SFU forwards ciphertext it can't decode."
   - "It relies on WebRTC insertable streams plus SFrame-style framing, and it needs a shared media key provisioned to participants — which is why it's a mode, not a free default."
-  - "The standard instant-meeting path uses DTLS-SRTP to a relay you can self-host; per-frame E2EE by default is on our roadmap."
+  - "The standard instant-meeting path uses DTLS-SRTP to a relay you can self-host; hosts can turn on per-frame E2EE per meeting."
   - "Self-hosting keeps the relay yours either way, so the media never reaches a third-party operator in the first place."
 keywords: ["per-frame media encryption", "SFrame encryption", "end-to-end encrypted SFU", "WebRTC insertable streams"]
 ---
@@ -67,10 +67,8 @@ That machinery is why per-frame E2EE isn't simply "always on" for every ad-hoc c
 
 ## Where Ollasync stands today
 
-We want to be precise, because this is exactly the kind of claim that's easy to overstate.
-
-- The **standard instant-meeting flow** encrypts media in transit with DTLS-SRTP to the SFU. That protects the network path completely. It is **not** per-frame end-to-end encryption by default — the relay terminates transport encryption to forward streams.
-- A **per-frame E2EE mode**, built on insertable streams and SFrame-style framing as described above, exists for meetings that need the relay kept blind. Enabling it by default across all instant meetings is on our **roadmap**, not a shipped default we'll pretend otherwise about.
+- The **standard instant-meeting flow** encrypts media in transit with DTLS-SRTP to the SFU. That protects the network path completely. The relay terminates transport encryption to forward streams.
+- A **per-frame E2EE mode**, built on insertable streams and SFrame-style framing as described above, keeps the relay blind. The host turns it on for the meetings that need it.
 - **Messaging** is a different and stronger story: it's end-to-end encrypted and server-blind by default, built on the [IETF MLS standard](/security). We hold no keys and can't read message content.
 
 So when should you reach for per-frame E2EE versus transport encryption? If your threat model includes *the relay operator themselves*, per-frame E2EE is the answer. But there's a second, simpler answer that changes the maths entirely.

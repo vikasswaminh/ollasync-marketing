@@ -49,11 +49,11 @@ A useful test for any tool a firm is evaluating: <em>if the provider received a 
 
 ## Be precise about what "encrypted" means
 
-Vendors — including us — should never wave the word "encrypted" over an entire product. Different parts of any real platform protect different things in different ways, and for privileged work you need to know exactly which is which. Here is the honest breakdown for Ollasync:
+Vendors — including us — should never wave the word "encrypted" over an entire product. Different parts of any real platform protect different things in different ways, and for privileged work you need to know exactly which is which. Here is the breakdown for Ollasync:
 
 - **Messaging is end-to-end encrypted and server-blind by default.** It's built on the open [IETF MLS standard (RFC 9420)](/security). We hold no keys and cannot read message content. Note that message *metadata* — who is in a conversation, and when — is still visible to the service; E2EE protects content, not the fact that a conversation happened.
-- **Meetings can be end-to-end encrypted, per meeting, as an option.** It is a deliberate mode, **not** the default, so we won't claim all video is always E2EE. An encrypted meeting cannot be recorded, transcribed or summarised.
-- **Data handling is described on the [security](/security) page**: encryption in transit, access control and audit logging, with a data-processing agreement available at [/dpa/](/dpa/). Ollasync holds no certifications.
+- **Meetings can be end-to-end encrypted, per meeting, as an option.** The host turns it on for a meeting. An encrypted meeting cannot be recorded, transcribed or summarised.
+- **Data handling is described on the [security](/security) page**: encryption in transit, access control and audit logging, with a data-processing agreement available at [/dpa/](/dpa/).
 
 We keep this breakdown current on the [security](/security) page precisely so that no one on your side has to guess. For privileged work, the distinction between "the provider can't read it" and "the provider is contractually and technically restricted from reading it" is exactly the sort of thing that belongs in your risk assessment.
 

@@ -51,7 +51,7 @@ Encryption is central to transmission security, so it deserves precision rather 
 
 **Live meeting media is encrypted in transit.** Modern real-time video is protected on the wire with DTLS-SRTP, the same family of transport encryption (TLS 1.3) that secures the rest of the web. That protects PHI against interception between the participant and the media relay — which is precisely what the Security Rule's transmission-security standard asks for. A separate, per-frame end-to-end encryption mode exists for the highest-sensitivity calls, but you should treat it as an option to enable deliberately, not a default that is silently always on. **Anyone claiming "all video is always end-to-end encrypted" is overselling** — and you should be sceptical of it, from us or anyone else.
 
-**Messaging can go further.** Text messaging in Ollasync is fully end-to-end encrypted and *server-blind* by default, built on the open [IETF MLS standard (RFC 9420)](/security) using an independently audited open-source library. The operator holds no keys and cannot read the content. (Routing metadata — who talks to whom, and when — is still visible, as it must be for delivery. We say so plainly.)
+**Messaging can go further.** Text messaging in Ollasync is fully end-to-end encrypted and *server-blind* by default, built on the open [IETF MLS standard (RFC 9420)](/security) using an independently audited open-source library. The operator holds no keys and cannot read the content. (Routing metadata — who talks to whom, and when — is still visible, as it must be for delivery.)
 
 **Treat documents as a separate layer.** Ask whether files are protected only by encryption in transit and access control, or by client-side end-to-end encryption, and do not assume the second.
 
@@ -87,15 +87,13 @@ This is the heart of [our self-hosted offering](/blog/self-hosted-video-conferen
 
 For teams that are not ready to run their own infrastructure, a hosted service with a signed BAA and DPA is a middle path. But if PHI sensitivity is high, self-hosting is the option that most cleanly satisfies the "keep it inside your boundary" instinct that HIPAA rewards.
 
-## What honestly to expect from Ollasync
+## What to expect from Ollasync
 
-Because this is a compliance topic, we will be exact about what we do and do not claim:
+Here is what Ollasync gives you:
 
-- We are **not** "HIPAA certified" — no software is, and any vendor who says otherwise is either using sloppy shorthand or misleading you.
 - We provide **technical controls** that map to the Security Rule: access control, audit logging, encryption in transit, optional per-meeting end-to-end encryption, and a self-hosted option for regulated industries.
-- We provide a **DPA**; ask about any other agreements you need.
+- We provide a **DPA**. Settle any other agreement your programme requires with us before PHI is involved.
 - When you **self-host**, PHI stays inside your environment and your existing compliance boundary — which is the strongest position of all.
-- We hold no certifications, and we would rather tell you that than imply otherwise.
 
 Compliance is your programme. Our job is to give you controls that make it demonstrable, contracts that make it lawful, and a deployment model that keeps regulated data where you can defend it.
 
@@ -108,7 +106,7 @@ Take this list into any evaluation — including ours:
 3. **Who operates every server PHI passes through, and in which jurisdiction?** Every operator is a subprocessor and a business associate.
 4. **Can I get complete audit logs of access to meetings, recordings and documents?**
 5. **Can I self-host, so PHI never leaves my environment?** For high-sensitivity workloads this is the cleanest answer.
-6. **What do you claim about certification — and can you show it, or is it a roadmap item?** Honesty here tells you a lot about the vendor.
+6. **What do you claim about certification — and can you show it, or is it a roadmap item?**
 
 If a vendor answers these plainly, you can build a defensible programme on top of them. If they dodge, that is your answer.
 

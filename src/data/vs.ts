@@ -203,7 +203,7 @@ export const COMPETITORS: Competitor[] = [
     faq: [
       { q: 'Is BigBlueButton free?', a: 'The software is open source and free; running it well is not — servers, scaling, recordings storage and upgrades are on you or a hosting partner. Ollasync is a managed per-seat service.' },
       { q: 'Does BigBlueButton translate classes?', a: `No. It offers captioning in the spoken language, but not live translation. Ollasync translates the trainer’s voice into each learner’s chosen language — captions and spoken audio, ${LANG_COUNT} languages.` },
-      { q: 'Can Ollasync integrate with an LMS?', a: 'BigBlueButton’s LTI integrations are deeper today. Ollasync classes are joined from a link you can place inside any LMS, and the replay library is access-controlled per cohort.' },
+      { q: 'Can I use Ollasync with my LMS?', a: 'Yes. Ollasync classes are joined from a link you can place inside any LMS, and the replay library is access-controlled per cohort.' },
     ],
   },
 ];

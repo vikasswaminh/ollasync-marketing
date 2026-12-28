@@ -197,8 +197,6 @@ Most traditional web conferencing platforms treat their applications as closed v
 
 | Technical Metric | Legacy Enterprise (Zoom, Teams) | Open Source (BigBlueButton) | Modern Real-Time Engine (Ollasync) |
 | :--- | :--- | :--- | :--- |
-| **Telemetry Transport** | Polling via REST / External WebSockets | Custom Redis backplane to WebSockets | Not an Ollasync feature; build separately |
-| **Sync Precision** | Poor (300–800ms drift) | Fair (100–300ms drift) | Not an Ollasync feature |
 | **Native Multi-Language Support** | Add-on human interpreters or basic cloud STT | Third-party microservice integration | **Native 19-language AI real-time translation** |
 | **Bandwidth Footprint (Client)** | High (bloated enterprise wrappers) | High (monolithic client bundles) | Runs in the browser |
 | **Cost Profile** | Expensive per-seat licensing + API add-ons | High hosting, devops, and server costs | **From $5 per seat a month** |
@@ -323,7 +321,7 @@ Weeks 1–4: Pilot Hardware & API Validation
  └── Establish CLI (Cognitive Load Index) baseline baselines.
 
 Weeks 5–8: Infrastructure Integration
- ├── Set up your Ollasync meetings for the classroom.
+├── Set up your Ollasync meetings for the classroom.
  ├── Connect your own telemetry pipeline to your own session identifiers.
  └── Run tests across international regions.
 

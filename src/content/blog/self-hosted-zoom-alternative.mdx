@@ -1,76 +1,206 @@
 ---
-title: "The self-hosted Zoom alternative: what it actually means"
-description: "Why Zoom itself can't really be self-hosted, what a genuinely self-hostable alternative looks like, and the residency and compliance benefits of owning it."
+title: "Top 10 Self-Hosted Zoom Alternatives (2026)"
+description: "Ten video meeting tools you can run on your own servers, compared on licence, server needs, group size and the work they leave to your IT team."
 pubDate: 2026-07-06
+updatedDate: 2026-12-27
 category: "Comparisons"
 cover: "/blog-cover-alternatives.png"
 pillarSlug: "secure-zoom-alternatives"
-readTime: 8
+readTime: 12
 author: "Amit Mishra"
 takeaways:
-  - "Zoom is a cloud service; it can't meaningfully be self-hosted — legacy on-prem connectors still route through or depend on Zoom's cloud."
-  - "A genuinely self-hostable alternative runs entirely on infrastructure you operate, with no vendor operator in the media path."
-  - "The real benefits are data residency, a clean compliance boundary, and the option of fully air-gapped operation."
-  - "Ollasync is an online meeting platform with live translation, available as cloud SaaS and as a self-hosted option for regulated industries."
-keywords: ["self-hosted Zoom alternative", "on-premise Zoom alternative", "Zoom alternative you can host", "self-hosted video conferencing"]
+  - "Jitsi Meet is the best first choice for general meetings, and BigBlueButton for teaching. Both are free, open-source software."
+  - "Nextcloud Talk and Element Call make sense when you also want files or chat on your own servers."
+  - "Pexip Infinity suits organisations with SIP and H.323 meeting rooms."
+  - "Zoom Node runs parts of Zoom on your premises, but you still manage it from Zoom's cloud."
+  - "The software may be free. The server, bandwidth, updates and on-call hours aren't."
+keywords: ["self-hosted zoom alternative", "self-hosted zoom alternatives", "on-premise zoom alternative", "open source zoom alternative", "self-hosted video conferencing"]
+itemList:
+  - { name: "Jitsi Meet", url: "https://jitsi.org/jitsi-meet/" }
+  - { name: "BigBlueButton", url: "https://bigbluebutton.org/" }
+  - { name: "Nextcloud Talk", url: "https://nextcloud.com/talk/" }
+  - { name: "LaSuite Meet", url: "https://github.com/suitenumerique/meet" }
+  - { name: "OpenTalk", url: "https://opentalk.eu/en" }
+  - { name: "Element Call", url: "https://github.com/element-hq/element-call" }
+  - { name: "Pexip Infinity", url: "https://www.pexip.com/products/self-hosted" }
+  - { name: "Ollasync", url: "/" }
+  - { name: "MiroTalk SFU", url: "https://github.com/miroslavpejic85/mirotalksfu" }
+  - { name: "Galene", url: "https://galene.org/" }
+faq:
+  - { q: "Can I self-host Zoom?", a: "Not the whole service. Zoom Node lets a company run some Zoom modules, such as meeting traffic, recordings or chat storage, in its own data centre. You register and manage it through Zoom's cloud, and you buy it through Zoom's sales team." }
+  - { q: "What is the best free self-hosted Zoom alternative?", a: "Jitsi Meet for general meetings and BigBlueButton for classes. Both are free, open-source software, but you pay for the server, the bandwidth and the time to look after it." }
+  - { q: "What server do I need for self-hosted video meetings?", a: "Jitsi's handbook suggests 4 dedicated CPU cores and 8 GB of memory, or 4 GB for a small setup. BigBlueButton asks for 8 cores and 16 GB. Recording needs more on both." }
+  - { q: "Is self-hosted video more secure than Zoom?", a: "It gives you more control, which isn't the same thing. You decide where the server is and who can reach it. You also become responsible for updates, access and monitoring." }
+  - { q: "Which self-hosted tools have end-to-end encryption?", a: "Element Call is encrypted end to end. Jitsi Meet has it as an option on Chromium-based browsers for audio, video and screen sharing. Ollasync offers it as a setting for each meeting." }
+sources:
+  - { url: "https://www.zoom.com/en/products/zoom-node/", publisher: "Zoom", accessDate: "2026-12-27", claim: "Zoom Node hosts Zoom modules on customer infrastructure and is registered and managed through the Zoom cloud" }
+  - { url: "https://github.com/jitsi/jitsi-meet", publisher: "Jitsi (GitHub)", accessDate: "2026-12-27", claim: "Apache 2.0 licence" }
+  - { url: "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-requirements/", publisher: "Jitsi Handbook", accessDate: "2026-12-27", claim: "4 dedicated cores, 8 GB memory (4 GB for small setups), 1 Gbit/s for small organisations; one Jibri per simultaneous recording" }
+  - { url: "https://jitsi.org/security/", publisher: "Jitsi", accessDate: "2026-12-27", claim: "End-to-end encryption covers audio, video and screen sharing, not chat or polls" }
+  - { url: "https://docs.bigbluebutton.org/administration/install/", publisher: "BigBlueButton Docs", accessDate: "2026-12-27", claim: "Dedicated Ubuntu 24.04 server, 16 GB memory, 8 CPU cores, 500 GB disk (50 GB without recording), 250 Mbit/s" }
+  - { url: "https://docs.bigbluebutton.org/support/faq/", publisher: "BigBlueButton Docs", accessDate: "2026-12-27", claim: "LGPL 3.0; about 200 simultaneous users per server and no single session above 200" }
+  - { url: "https://nextcloud-talk.readthedocs.io/en/latest/scalability/", publisher: "Nextcloud Talk Docs", accessDate: "2026-12-27", claim: "Calls without the High-performance back-end are peer to peer and suit small groups; the back-end raises active and passive participant numbers" }
+  - { url: "https://nextcloud.com/pricing/", publisher: "Nextcloud", accessDate: "2026-12-27", claim: "Enterprise subscriptions from 100 users at €71.29, €104.99 or €204.75 per user a year" }
+  - { url: "https://github.com/suitenumerique/meet", publisher: "LaSuite (GitHub)", accessDate: "2026-12-27", claim: "MIT licence, LiveKit, meetings above 100 people, recording, transcription in beta, Kubernetes or Docker Compose" }
+  - { url: "https://www.numerique.gouv.fr/sinformer/espace-presse/souverainete-numerique-etat-visio/", publisher: "French government (DINUM)", accessDate: "2026-12-27", claim: "French state departments are moving to Visio" }
+  - { url: "https://opentalk.eu/en/prices", publisher: "OpenTalk", accessDate: "2026-12-27", claim: "Cloud plans free, €7.50 and €12.50 per user a month excluding VAT; on-premises on request" }
+  - { url: "https://docs.opentalk.eu/", publisher: "OpenTalk Docs", accessDate: "2026-12-27", claim: "Administration and Docker Compose installation guides" }
+  - { url: "https://github.com/element-hq/element-call", publisher: "Element (GitHub)", accessDate: "2026-12-27", claim: "AGPL 3.0 or commercial licence, built on Matrix and LiveKit, end-to-end encrypted" }
+  - { url: "https://element.io/server-suite", publisher: "Element", accessDate: "2026-12-27", claim: "Community edition for non-professional deployments and evaluations; Pro edition for professional use; air-gapped option" }
+  - { url: "https://docs.pexip.com/admin/admin_intro.htm", publisher: "Pexip Docs", accessDate: "2026-12-27", claim: "Self-hosted in your own data centre or a private or public cloud; SIP, H.323 and WebRTC" }
+  - { url: "https://github.com/miroslavpejic85/mirotalksfu", publisher: "MiroTalk (GitHub)", accessDate: "2026-12-27", claim: "AGPL 3.0 with paid one-time licences for closed-source use; Docker, Node.js or one-click install" }
+  - { url: "https://galene.org/", publisher: "Galene", accessDate: "2026-12-27", claim: "MIT licence; about 300 lecture participants per core, about 20 people with cameras on per core; no end-to-end encryption" }
+related: ["self-hosted-video-conferencing", "secure-zoom-alternatives", "top-10-zoom-alternatives-europe-2026"]
 ---
 
-"Self-hosted Zoom" is one of the most-searched phrases in enterprise video, and it runs into a wall almost immediately: you can't really self-host Zoom. That's not a knock on Zoom — it's simply a cloud product, and cloud products live on the vendor's servers by design. If your requirement is that meetings run on infrastructure *you* control, you're not looking for a way to host Zoom. You're looking for a self-hostable alternative built for that from the start.
+If you want video meetings on your own servers, start with Jitsi Meet for everyday calls or BigBlueButton for teaching. Both are free and open source. Look at Nextcloud Talk if you already run Nextcloud, and at Pexip if you have a building full of meeting-room hardware.
 
-This post explains why the distinction matters, what a genuinely self-hostable platform looks like, and what you actually gain by owning the deployment.
+Before you pick, decide who'll fix it at 9 a.m. on a Monday when nobody can join. That question rules out more tools than any feature list.
 
-## Why Zoom can't really be self-hosted
+## Quick picks
 
-Zoom is excellent at what it's designed to be: a globally available, cloud-operated meeting service that works for hundreds of millions of people. For general business use, that's exactly what most organisations want, and it offers an optional end-to-end encryption mode for calls that need it.
+| Tool | Best for | Licence | What to know first |
+| --- | --- | --- | --- |
+| Jitsi Meet | Everyday meetings | Apache 2.0 | Recording needs extra servers |
+| BigBlueButton | Classes and training | LGPL 3.0 | Needs its own Ubuntu server |
+| Nextcloud Talk | Teams already on Nextcloud | AGPL 3.0 | Bigger calls need an extra back-end |
+| LaSuite Meet | Public bodies with a platform team | MIT | Transcription is in beta |
+| OpenTalk | Organisations that want a German vendor | Vendor offer | On-premises price on request |
+| Element Call | Encrypted chat and calls together | AGPL 3.0 or commercial | Works alongside a Matrix server |
+| Pexip Infinity | SIP and H.323 meeting rooms | Commercial | No public price |
+| Ollasync | Live translation in regulated industries | Commercial | Self-hosting is arranged with our team |
+| MiroTalk SFU | Developers who want to customise | AGPL 3.0, or a paid licence | A small project with frequent releases |
+| Galene | Lectures on a small server | MIT | One CPU core serves a big audience |
 
-But "cloud-operated" is the whole architecture, not a deployment option you can flip. A few clarifications people often ask about:
+## Can't you just self-host Zoom?
 
-- **The media runs in the vendor's cloud.** Your audio and video are routed through servers Zoom operates. Even with the optional E2EE mode enabled — which does keep the content encrypted from the operator — the *infrastructure* is still theirs, in their jurisdiction, under their operational control.
-- **On-premise connectors are niche and legacy.** Zoom has historically offered on-premise components aimed at very large deployments. In practice these are narrow, they still depend on Zoom's cloud for signalling, account and management functions, and they're a specialist path bolted onto a cloud-first platform — not "run the whole thing yourself, disconnected."
-- **The trust boundary doesn't move.** Data residency options let you influence *where* some data sits, but the vendor still operates the service and remains in the trust path. That's a meaningfully different posture from *you run it*.
+Partly. Zoom sells something called Zoom Node, which runs pieces of Zoom inside your own data centre: meeting traffic, recordings, chat storage and a few others. For a bank that has already standardised on Zoom, it could be the right answer.
 
-None of this is a flaw. It's what a consumer-and-enterprise cloud service is. It just isn't self-hosting, and it's worth being honest about that before you spend a procurement cycle looking for a setting that doesn't exist.
+But the control panel stays in Zoom's cloud. You register Zoom Node there, manage it there and buy it through Zoom's sales team. If your rule is "this must work with no outside company involved", Zoom Node doesn't meet it. The tools below come closer, though you should still check each one for outside services such as push notifications or address lookups.
 
-<div class="callout">
-The plain version: with a cloud service you're choosing <em>whose cloud</em> and <em>which region</em>. With a self-hostable platform you're choosing <em>your own infrastructure</em>. Those are different questions, and only one of them removes the operator from the path.
-</div>
+## How we chose
 
-## What a genuinely self-hostable alternative looks like
+We read each project's documentation, code repository and price page on 27 December 2026. We haven't installed all ten and load-tested them, so you won't find speed scores here. Where we give a server size or a group limit, it's the project's own number.
 
-A platform you can truly host yourself is designed so that every component runs on infrastructure you operate — and, crucially, so that nothing needs to call home to the vendor to work.
+Every tool had to run on servers you choose. The order goes roughly from the widest use to the narrowest, and it isn't a score. Ollasync is ours, and we put it where we think it fits.
 
-The defining property is the absence of a mandatory dependency on a service the vendor runs. When there's no phone-home, no default egress and no external control plane, the deployment can live entirely inside your boundary, up to and including a network with no internet access at all.
+## 1. Jitsi Meet
 
-You don't give up the modern experience to get there. A browser-first platform gives guests a **no-download, one-click** join whether it's running in a public cloud or inside your firewall. Control and a good experience aren't a trade-off any more.
+Jitsi is where most people should start. You send a link, people open it in a browser, and that's the whole experience. It's released under Apache 2.0, one of the more relaxed open-source licences, so your legal team is unlikely to object.
 
-## What you actually gain
+**Server:** the handbook suggests 4 dedicated CPU cores and 8 GB of memory, or 4 GB for a small setup. It says a 1 Gbit/s connection is enough for a small organisation.
 
-The reason to self-host isn't ideology — it's four concrete outcomes that a cloud service structurally can't offer.
+**Watch out for recording.** Jitsi records with a separate component called Jibri, and each one handles a single recording at a time. If three teams record at once, you need three, with at least 8 GB of memory each. It's easy to miss when you're sizing the first server.
 
-### Data residency
+End-to-end encryption is available on Chromium-based browsers. It covers audio, video and screen sharing, but not chat or polls.
 
-When you run the platform, the data physically sits where you put it — your region, your datacentre, your national infrastructure — and stays there. There's no need to trust a region setting or a subprocessor list, because there's no third party holding the data to begin with.
+**Choose it if** you want plain meetings, quickly, and have someone comfortable with Linux. If you'd like to try it before you build anything, the public site at meet.jit.si is free.
 
-### A clean compliance boundary
+## 2. BigBlueButton
 
-Auditors count subprocessors. Every external service that touches regulated data is another thing to assess, document and defend. When the software runs on your own estate, sensitive meetings and recordings stay inside controls you've *already* established — there's nothing new to add to the audit scope. This is the core of the [self-hosted](/blog/self-hosted-video-conferencing/) argument.
+BigBlueButton is built for teachers. It has a whiteboard everyone can draw on, breakout rooms, polls and shared notes, and it connects to Moodle and other learning systems.
 
-### No operator in the path
+**Server:** more than Jitsi. The project asks for a dedicated Ubuntu 24.04 machine with 16 GB of memory, 8 CPU cores and 500 GB of disk. You can drop the disk to 50 GB if you don't record.
 
-Self-hosting removes the vendor from the data path entirely. There's no operator who *could* be compelled to hand over data they don't hold, and — for organisations concerned about foreign legal reach over cloud providers — the platform runs under **your** jurisdiction, not a vendor's. For teams outside the US specifically, running on non-US infrastructure you control is often the whole point.
+**Group size:** plan for about 200 people per server in total, and never more than 200 in one session. A university with thousands of students will need several servers.
 
-### Air-gapped operation
+There are two surprises. BigBlueButton doesn't come with an admin panel, so most schools add a front end called Greenlight or start sessions from their LMS. And you can't upgrade version 3.0 in place to 4.0, so budget for a fresh server.
 
-The most sensitive environments can't use any internet-connected SaaS, full stop. A platform designed to run fully disconnected — updated through your own controlled process, authenticated against your own internal identity — clears a bar that no cloud service can.
+**Choose it if** your meetings are lessons.
 
-## How Ollasync is positioned
+## 3. Nextcloud Talk
 
-Ollasync is an online meeting platform with live translation, used in the browser. It is available as cloud SaaS, and also as a **self-hosted option** for regulated industries such as healthcare, legal, finance and government.
+If your files and calendars already live in Nextcloud, Talk adds calls and chat in the same place, with the same accounts.
 
-Ollasync offers optional per-meeting end-to-end encryption (an encrypted meeting cannot be recorded, transcribed or summarised). Ollasync holds no certifications such as SOC 2 or ISO, so assess it against your own requirements. See the [security](/security) page for what each layer protects.
+Without extra software, calls go directly between people's devices. That works well for a small group. As more people join, each laptop has to send its video to everyone else. For bigger calls you add what Nextcloud calls the High-performance back-end. The docs give typical figures of 30 to 50 active people with it, and hundreds more who only watch.
 
-## The bottom line
+**Cost:** the software is free. Paid support starts at 100 users, at €71.29 per user a year for the first tier.
 
-If your search for a "self-hosted Zoom" keeps hitting dead ends, that's because the answer isn't a hidden Zoom setting — it's a platform architected to run on your own infrastructure from day one. Zoom remains a strong general-purpose cloud tool with an optional E2EE mode. But when *where the servers run* is part of your requirement, you need self-hosting as a first-class design centre, not a legacy add-on.
+**Choose it if** you already run Nextcloud or want to replace several cloud tools at once.
 
-For the fuller landscape of secure options, read the pillar guide to [secure Zoom alternatives](/blog/secure-zoom-alternatives). To see a direct feature-by-feature view, read [Ollasync vs Zoom](/vs/zoom), explore what running it yourself looks like on the [self-hosted](/blog/self-hosted-video-conferencing/) page, or check the specifics on our [security](/security) page.
+## 4. LaSuite Meet
+
+This one comes from the French government. It's the open-source project behind Visio, the meeting tool that France is rolling out across its state departments. The code has an MIT licence, so anyone can use it.
+
+It's built on LiveKit and tuned for meetings of more than 100 people. You get recording and phone dial-in. Transcription and summaries are in beta, and end-to-end encryption is listed as coming soon.
+
+The French team runs it on Kubernetes. There's a Docker Compose route too, but you should expect to be comfortable with either.
+
+**Choose it if** you have a platform team and like that a government depends on the same code.
+
+## 5. OpenTalk
+
+OpenTalk comes from Germany's Heinlein Group and is aimed at public bodies and companies that care where their supplier is based. It has breakout rooms, voting and recording, plus phone dial-in on the higher plan.
+
+You can try the hosted version first: it's free for up to 5 people, then €7.50 or €12.50 per user a month before VAT. For your own data centre, you ask for a quote. The administration docs are public and cover a Docker Compose install, so your team can see what's involved before anyone talks to sales.
+
+**Choose it if** you want a European supplier and a contract, but also want to read the manual first.
+
+## 6. Element Call
+
+Element Call adds group video to Matrix, an open network for encrypted chat. Calls are encrypted end to end.
+
+You're setting up a messaging system here, so treat it as a bigger project than a meeting server. Element offers a free Community edition, which it describes as for non-professional deployments and evaluations. The Pro edition is for organisations and is sold by the seat. There's also an air-gapped version for networks with no internet connection.
+
+**Choose it if** secure chat matters as much as video.
+
+## 7. Pexip Infinity
+
+Pexip solves a different problem. Say you have 40 meeting rooms with Cisco or Poly equipment that cost a fortune, and you need them to join the same meeting as people on laptops. Pexip Infinity connects SIP and H.323 room systems, Microsoft Teams Rooms and ordinary browsers.
+
+It runs in your own data centre or in a private or public cloud. There's no public price, so you'll need a quote.
+
+**Choose it if** you have room hardware worth keeping.
+
+## 8. Ollasync
+
+Ollasync is our product. Its reason to be on this list is live translation: each person picks one of [19 languages](/languages/) and reads captions, hears a spoken translation, or both, with up to 5 languages in one meeting.
+
+Most customers use the cloud version. For healthcare, legal, finance and government teams, we also offer a self-hosted setup, which our team sets up with you. [Talk to us](/contact/) about what you need.
+
+A meeting can be [end-to-end encrypted](/security/) for sensitive conversations, and live translation keeps working in it. For everything else, you can record the meeting and get a transcript, a summary and action items. Meetings hold up to 300 people, and guests join from a link without an account.
+
+**Choose it if** your meetings cross languages and you want them on infrastructure you control.
+
+## 9. MiroTalk SFU
+
+MiroTalk SFU packs in a lot: recording, a REST API, an embeddable widget and links to Slack and Mattermost. You can install it with Docker, Node.js or a one-click script.
+
+Read the licence before you build on it. Under AGPL 3.0, changes you make to a service other people use have to be shared. If you'd rather keep your version private, the author sells one-time licences.
+
+New releases come often, so plan a regular time to update.
+
+**Choose it if** you're a developer adding video to your own product and you want to change how it looks.
+
+## 10. Galene
+
+Galene was written for university lectures and has been used at Université de Paris and Sorbonne Université. It does very little, and that's its charm. There's no big stack to manage, and the relay that helps people behind strict firewalls is built in.
+
+The project says one CPU core can serve about 300 people watching a lecture. For a meeting where everyone has a camera on, that drops to about 20. Those numbers are worth remembering for any tool here, because cameras cost far more than viewers.
+
+Galene's design trusts the server and doesn't use end-to-end encryption, so run it on a machine you control.
+
+**Choose it if** you teach large groups on a small budget and like software you can understand in an afternoon.
+
+## What self-hosting really costs
+
+The licence is usually the cheap part. Put these in your budget:
+
+- **Servers.** Plan for your busiest hour. Add a second machine if meetings can't stop when the first one does.
+- **Bandwidth.** Video sent to 50 people leaves your server about 50 times. Ask your host what outgoing traffic costs.
+- **A TURN server.** Some office and hotel networks block direct video. Without a relay, a few guests will see a black screen, and you won't know why.
+- **Updates.** Browsers change every few weeks and sometimes break video. Someone has to notice.
+- **Support.** Guests who can't join will call you, not a vendor.
+
+If nobody owns those jobs, a hosted tool will probably serve you better. Our guide to [running your own video conferencing](/blog/self-hosted-video-conferencing/) goes through the setup in more detail.
+
+## How to test your top two
+
+1. Install each one on a rented server for a month. Don't start with your own hardware.
+2. Run a real meeting with your usual number of people, cameras on.
+3. Have someone join from a phone on mobile data, and someone from the strictest office network you can find.
+4. Record it, then find the file. See how long that takes.
+5. Restart the server mid-meeting and watch what people see.
+6. Apply an update, and write down how long it took and what broke.
+
+Whichever tool your team still likes after step 6 is the one to keep. If you decide that hosting isn't worth it, compare the options in our list of [Zoom alternatives](/blog/top-10-zoom-alternatives-2026/).
