@@ -144,5 +144,9 @@
 /blog/compliance-governance-enterprise-guide/    /blog/sovereign-video-conferencing/    301
 /blog/best-closed-captioning-and-live-translation-tools-for-deaf-employees    /blog/live-captioning-tools/    301
 /blog/best-closed-captioning-and-live-translation-tools-for-deaf-employees/    /blog/live-captioning-tools/    301
+/blog/what-is-the-best-ai-powered-virtual-classroom-platform    /blog/best-virtual-classroom-software/    301
+/blog/what-is-the-best-ai-powered-virtual-classroom-platform/    /blog/best-virtual-classroom-software/    301
+/blog/best-alternatives-to-live-human-interpreters-for-corporate-events    /blog/alternatives-to-human-interpreters/    301
+/blog/best-alternatives-to-live-human-interpreters-for-corporate-events/    /blog/alternatives-to-human-interpreters/    301
 
 # Wildcards go last. Cloudflare counts every rule after the first wildcard towards a cap of 100 and drops the rest.
