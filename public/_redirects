@@ -141,5 +141,9 @@
 /blog/teach-english-translate-spanish-live    /blog/scale-global-training-program/    301
 /blog/teach-english-translate-spanish-live/    /blog/scale-global-training-program/    301
 
+# Data sovereignty guide replaced by the sovereign video conferencing comparison
+/blog/compliance-governance-enterprise-guide    /blog/sovereign-video-conferencing/    301
+/blog/compliance-governance-enterprise-guide/    /blog/sovereign-video-conferencing/    301
+
 # Wildcards go last. Cloudflare counts every rule after the first wildcard towards a cap of 100 and drops the rest.
 /self-hosted/*  /pricing/   301
