@@ -1,6 +1,6 @@
 ---
 title: "Secure Zoom alternatives (2026): a buyer's guide"
-description: "A practical 2026 buyer's guide to secure Zoom alternatives: the six criteria that matter for sensitive work — self-hosting, default E2EE, data residency, server-blind messaging, deal rooms and open standards."
+description: "A practical 2026 buyer's guide to secure Zoom alternatives: the five criteria that matter for sensitive work: self-hosting, default E2EE, data residency, server-blind messaging and open standards."
 pubDate: 2026-07-24
 category: "Comparisons"
 cover: "/blog-cover-alternatives.png"
@@ -10,7 +10,7 @@ author: "Amit Mishra"
 takeaways:
   - "The big platforms are capable and most now offer optional E2EE — but it's opt-in, cloud-operated, and rarely the default."
   - "For regulated teams the deciding factors are self-hosting, data residency and jurisdiction, not just whether a tick-box says 'encrypted'."
-  - "Score any alternative against six concrete criteria: self-hosting, default E2EE, residency, server-blind messaging, deal rooms and open standards."
+  - "Score any alternative against five concrete criteria: self-hosting, default E2EE, residency, server-blind messaging and open standards."
   - "Ollasync offers a self-hosted option for regulated industries and optional per-meeting end-to-end encryption."
 keywords: ["secure Zoom alternatives", "encrypted Zoom alternative", "private video conferencing", "secure video conferencing"]
 ---
@@ -27,8 +27,7 @@ Security isn't a single switch. For real-time collaboration it breaks into disti
 2. **Is content end-to-end encrypted — and by default?** Optional E2EE you have to remember to enable is not the same as default protection.
 3. **Which jurisdiction reaches the data?** Data residency controls *where* bytes sit; jurisdiction controls *who can compel* them.
 4. **Is messaging server-blind?** Chat, files and DMs are often the softest target and the least scrutinised.
-5. **Can it handle confidential documents natively?** Sensitive meetings usually come with sensitive files — NDAs, data rooms, due diligence.
-6. **Is it built on open standards?** Open, audited protocols beat proprietary black boxes you can't inspect.
+5. **Is it built on open standards?** Open, audited protocols beat proprietary black boxes you can't inspect.
 
 Let's take each in turn.
 
@@ -65,13 +64,7 @@ Meetings get the security headlines; the chat alongside them often doesn't. Yet 
 
 **Server-blind** messaging means the provider genuinely cannot read message content, because it never holds the keys. Systems built on open standards such as IETF MLS (RFC 9420) can be end-to-end encrypted and server-blind *by default*. (To be precise: metadata such as room membership, message size and timing is still visible to the infrastructure — E2EE protects content, not the fact that a conversation happened.)
 
-### 5. Confidential deal rooms
-
-Sensitive meetings rarely travel alone. A fundraise, an M&A process, a board pack or a due-diligence exercise brings documents that need controlled, auditable, often NDA-gated access. Bolting a general file-share onto a video tool isn't the same as a purpose-built confidential space.
-
-Native **deal rooms** — access-controlled, NDA-gated, with a clear audit trail — are something the mainstream conferencing platforms rarely offer as a first-class feature. Check any vendor's claims here carefully, including ours.
-
-### 6. Open standards
+### 5. Open standards
 
 Proprietary encryption you can't inspect asks you to trust a vendor's word. Open standards let you — or independent researchers — verify the design. The building blocks worth looking for are named and public: **IETF MLS (RFC 9420)** for group messaging, **DTLS-SRTP** and **SFrame** for media, **Opus** for audio, **OIDC/SSO** for identity. A platform built on these is one you can reason about, rather than a black box.
 
@@ -83,10 +76,9 @@ Use this as a scoring sheet for any tool you evaluate — including ours. The ma
 | --- | --- | --- |
 | **Self-host / on-prem / air-gap** | Rare; usually a bolt-on if offered | Self-hosted option for regulated industries |
 | **E2EE for meetings** | Optional, opt-in, cloud-operated | Optional per-meeting E2EE (an encrypted meeting cannot be recorded, transcribed or summarised) |
-| **Server-blind messaging** | Generally readable by operator | Not claimed here |
+| **Server-blind messaging** | Generally readable by operator | End-to-end encrypted messaging on the open MLS standard |
 | **Data residency** | Regional options available | Cloud, or self-hosted |
 | **Jurisdiction** | Often US-reachable (CLOUD Act) | Self-hosting puts the data under your own control |
-| **Confidential deal rooms** | Not a first-class feature | Not claimed here |
 | **Open standards** | Varies; often proprietary modes | WebRTC, TLS, OIDC single sign-on (Business plan) |
 
 No single tool "wins" every row for every buyer. A marketing team running public webinars has very different needs from a law firm handling privileged files. The value of the table is that it forces the question *which rows matter to us?* before a procurement decision, not after.
@@ -108,7 +100,7 @@ The host turns on end-to-end encryption per meeting. The platform also gives you
 
 ## How to choose
 
-Score your top candidates against the six criteria, weighted for your own risk. Then go deeper on the platforms that clear your bar:
+Score your top candidates against the five criteria, weighted for your own risk. Then go deeper on the platforms that clear your bar:
 
 - [Ollasync vs Zoom](/vs/zoom) — self-hosting and optional per-meeting E2EE versus optional cloud E2EE.
 - [Ollasync vs Microsoft Teams](/vs/microsoft-teams) — leaving the Microsoft cloud trust boundary.

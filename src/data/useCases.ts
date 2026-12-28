@@ -146,8 +146,8 @@ export const USE_CASES: UseCase[] = [
       'Encrypted video conferencing for the public sector. Keep citizen and official data access-controlled and auditable — with SSO to your own directory.',
     eyebrow: 'For public sector',
     title: 'Secure communications for',
-    titleAccent: 'foreign legal reach',
-    lead: 'Encrypted meetings, recordings and document rooms — access-controlled and auditable, so citizen data and sensitive deliberations stay governed and contained the reach of foreign statutes.',
+    titleAccent: 'public service',
+    lead: 'Browser meetings with single sign-on, host controls and audit logging, plus end-to-end encryption you can turn on for the most sensitive sessions.',
     pains: [
       { title: 'Consumer tools, official data', body: 'Citizen conversations and briefing documents on consumer platforms sit outside your governance and audit reach.' },
       { title: 'Records & audit obligations', body: 'Official deliberations need retention, access control and an audit trail your policies can stand behind.' },
@@ -155,9 +155,9 @@ export const USE_CASES: UseCase[] = [
     ],
     helps: [
       { icon: 'globe', title: 'Live translation', body: 'Multilingual briefings and public sessions — every participant follows in their own language.' },
-      { icon: 'shield', title: 'Access-controlled rooms', body: 'Role-gated rooms with audit logging — who joined, who saw what, and when.' },
+      { icon: 'shield', title: 'Access-controlled rooms', body: 'Waiting rooms, passcodes and a room lock, with a record of who joined.' },
       { icon: 'fingerprint', title: 'Your identity provider', body: 'OIDC single sign-on into the agency’s own directory (Entra ID, Keycloak and more) — meetings tied to your identities.' },
-      { icon: 'route', title: 'Audit & access control', body: 'Waiting rooms, role scoping, and a full audit trail of who joined, accessed and downloaded what.' },
+      { icon: 'route', title: 'Audit & access control', body: 'Role-based access and audit logging, with attendance kept for every past session.' },
     ],
     complianceTitle: 'Governed by design',
     compliance: [
@@ -168,11 +168,11 @@ export const USE_CASES: UseCase[] = [
     ],
     scenario: {
       title: 'An inter-agency briefing, kept contained',
-      body: 'A ministry runs an encrypted inter-agency briefing on Ollasync. Officials sign in through the agency’s own directory; the briefing documents live in a role-gated room with audited access; the data stays in the EU under EU law, and the sensitive discussion is end-to-end encrypted so no operator can read it.',
+      body: 'A ministry runs an encrypted inter-agency briefing on Ollasync. Officials sign in through the agency’s own directory; the host admits them from the waiting room and shares the briefing on screen, and the sensitive discussion is end-to-end encrypted so no operator can read it.',
     },
     faq: [
       { q: 'Where is our data hosted?', a: 'In your workspace on our hosted service, access-controlled, with a DPA covering processing and retention. Storage is private and reachable only through short-lived signed links, so there is no public bucket in the path.' },
-      { q: 'Can our most sensitive sessions be end-to-end encrypted?', a: 'Yes — meetings can be end-to-end encrypted per meeting, with the key held in participants’ browsers and never by us. Your legal team owns the final determination; the hosting and operation are built to keep data in the EU.' },
+      { q: 'Can our most sensitive sessions be end-to-end encrypted?', a: 'Yes — meetings can be end-to-end encrypted per meeting, with the key held in participants’ browsers and never by us. An encrypted meeting is never recorded, transcribed or summarised.' },
       { q: 'Can we use our own identity system?', a: 'Yes. Ollasync integrates with your OIDC identity provider for single sign-on into your existing directory, with no dependency on a third-party identity SaaS.' },
     ],
   },

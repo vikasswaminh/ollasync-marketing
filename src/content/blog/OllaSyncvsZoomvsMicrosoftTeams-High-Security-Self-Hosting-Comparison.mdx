@@ -10,7 +10,7 @@ author: "Amit Mishra"
 keywords: ["Ollasync vs Zoom", "Zoom vs Microsoft Teams security", "self-hosted video conferencing comparison", "secure video meetings", "server blind messaging comparison", "E2EE video conferencing"]
 takeaways:
   - "Zoom and Microsoft Teams are excellent cloud-first products, but their strongest encryption modes are optional, not default."
-  - "Security isn't a single checkbox: it spans deployment infrastructure, default E2EE, legal jurisdiction, server-blind messaging, data room handling, auditable crypto, and identity control."
+  - "Security isn't a single checkbox: it spans deployment infrastructure, default E2EE, legal jurisdiction, server-blind messaging, auditable crypto, and identity control."
   - "For regulated, cross-border, or privileged work (healthcare, legal, M&A, defense), the architectural gaps between multi-tenant SaaS and self-hosted infrastructure are critical."
   - "Ollasync is an online meeting platform with live translation that is also available as a self-hosted option for regulated industries, with optional per-meeting end-to-end encryption."
 ---
@@ -41,9 +41,9 @@ Before the scorecards, here is a quick, honest sketch of each contender — what
 - **Microsoft Teams:** The connective tissue of Microsoft 365 — chat, files, calendar, calls, and meetings stitched into one workspace. Its strength is depth of enterprise integration (Outlook, SharePoint, Entra ID). Its security model features compliance certifications and an EU Data Boundary, but it is fundamentally a cloud service Microsoft operates on your behalf.
 - **Ollasync:** An online meeting platform with live translation in 19 languages, available as cloud SaaS and as a <a href="/blog/self-hosted-video-conferencing/">self-hosted option</a> for regulated industries such as healthcare, legal, finance and government. Meetings can optionally be end-to-end encrypted per meeting (an encrypted meeting cannot be recorded, transcribed or summarised).
 
-## The seven criteria that actually decide "secure"
+## The six criteria that actually decide "secure"
 
-A vendor comparison chart with a column of green checkmarks tells you almost nothing unless you know what each checkmark is certifying. Here are the seven concrete criteria we hold every platform to:
+A vendor comparison chart with a column of green checkmarks tells you almost nothing unless you know what each checkmark is certifying. Here are the six concrete criteria we hold every platform to:
 
 1. **Where does it actually run?** 
    Self-hosted, single-tenant, on-premise, or air-gapped deployment means media servers, recordings, and documents sit on infrastructure you operate. Multi-tenant cloud SaaS puts a third-party operator permanently in the data path.
@@ -53,11 +53,9 @@ A vendor comparison chart with a column of green checkmarks tells you almost not
    Data residency is geography (which city stores the bytes). Jurisdiction is legal reach (which government can compel access under statutes like the US CLOUD Act). A US-headquartered provider storing data in Frankfurt is still subject to US court orders.
 4. **Is the messaging layer server-blind?** 
    "Server-blind" means the operator structurally cannot decrypt message content because endpoints derive and hold the keys out of band.
-5. **Can it handle confidential documents natively?** 
-   Sensitive meetings generate documents requiring controlled, NDA-gated access with audit logging, rather than unmonitored file-share links.
-6. **Is the cryptography built on open, auditable standards?** 
+5. **Is the cryptography built on open, auditable standards?** 
    Open standards (IETF MLS RFC 9420, DTLS-SRTP, SFrame, Opus, OIDC) allow independent verification rather than blind trust in proprietary code.
-7. **How tightly is identity and access controlled?** 
+6. **How tightly is identity and access controlled?** 
    Single sign-on via your existing IdP (OIDC/SAML), role-based access control, ephemeral session tokens, and SIEM audit logging.
 
 ## The master comparison table
@@ -204,7 +202,7 @@ Residency defines the physical country where data is stored. Jurisdiction define
 
 ## How to actually choose
 
-There is no single universal answer. The sound approach is to score your shortlist against the seven criteria:
+There is no single universal answer. The sound approach is to score your shortlist against the six criteria:
 1. Identify which conversations carry regulatory, legal, or competitive risk.
 2. Determine whether third-party cloud operation is acceptable for those workflows.
 3. Choose general cloud tools (Zoom/Teams) for everyday collaboration, and sovereign self-hosted infrastructure (Ollasync) for your high-security perimeter.

@@ -286,8 +286,6 @@ Under E2EE, intermediate servers process only unreadable ciphertext. To generate
 - **Client-Side Recording:** A participant's local client device decrypts the incoming streams, renders the meeting layout, encodes the resulting composite video, and uploads the final file to secure storage.
 - **Cryptographic Bot Participant:** An authenticated, headless virtual participant joins the meeting key hierarchy as a legitimate endpoint, decrypting and recording the session with explicit client consent.
 
-For workflows requiring strict compliance recording without compromising cloud zero-trust boundaries, organizations deploy dedicated architectures like encryption-gated [deal rooms](/features/video-meetings/).
-
 #### 2. Active Speaker Detection & Layout Switching
 In standard SFU environments, servers evaluate unencrypted audio streams to identify the primary speaker and promote their video stream to high resolution.
 

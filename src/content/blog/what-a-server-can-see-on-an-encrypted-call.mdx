@@ -60,13 +60,9 @@ Two things change that:
 
 Even for encrypted media, then, some metadata is inherent: that a call is happening, between how many endpoints, for how long, at roughly what bandwidth. What changes with self-hosting isn't the existence of that metadata — it's *whose* servers hold it.
 
-## Documents: a different control set
-
-To keep the picture complete: documents shared in a deal room are **encrypted in transit and access-controlled**, with NDA gating and audit logging of who opened what. For documents, the server *can* process the content (to preview, index, watermark and permission it), and the protection comes from strict access control rather than server-blindness. Different layer, different answer. We spell this out on the [video meetings feature page](/features/video-meetings/).
-
 ## The design principle: structurally unable, not merely promising
 
-Notice the pattern across all three layers. The strongest privacy claim isn't "we promise not to look". It's **"we built the system so we can't."**
+Notice the pattern across both layers. The strongest privacy claim isn't "we promise not to look". It's **"we built the system so we can't."**
 
 - For messaging, we don't hold the keys, so reading content isn't a policy we choose to honour — it's something the architecture makes impossible for us.
 - For media, self-hosting removes us from the path entirely, so there's no operator who *could* be compelled to produce content they never had.

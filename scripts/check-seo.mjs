@@ -221,7 +221,8 @@ assert.equal(htmlByRoute.has('/login/'), !INDIA, 'Only the global site has the r
 for (const lang of ['en-IN', 'en', 'x-default']) assert.ok(pricing.includes(`hreflang="${lang}"`), `/pricing/: missing hreflang ${lang}`);
 
 // Owner rule (2026-12-27): the site says what Ollasync has. It never lists what Ollasync lacks or announces what isn't there yet.
-const LACKS = /(?:Ollasync|\bwe)\s+(?:currently\s+)?(?:holds? (?:no|none)\b(?! (?:message )?keys?)|(?:does not|doesn't|do not|don't) (?:(?:yet|currently) )?(?:hold(?! the keys)|offer|claim|host|provide|include|integrate|clone)\b|is not (?:yet )?(?:an? |webinar)|has no (?!separate))|webinars?[^.]{0,40}(?:coming soon|not offered)|no webinars yet|not a webinar platform|certification roadmap|SOC 2 Type 1|on our roadmap|badge we don't hold/i;
+// It also never claims deal rooms, which don't exist, or says where the hosted service keeps data.
+const LACKS = /(?:Ollasync|\bwe)\s+(?:currently\s+)?(?:holds? (?:no|none)\b(?! (?:message )?keys?)|(?:does not|doesn't|do not|don't) (?:(?:yet|currently) )?(?:hold(?! the keys)|offer|claim|host|provide|include|integrate|clone)\b|is not (?:yet )?(?:an? |webinar)|has no (?!separate))|webinars?[^.]{0,40}(?:coming soon|not offered)|no webinars yet|not a webinar platform|certification roadmap|SOC 2 Type 1|on our roadmap|badge we don't hold|not offered as EU|NDA[- ]gat(?:ed|ing)|document rooms|confidential deal rooms|live media in Germany|(?:the|keep) data (?:stays )?in the EU/i;
 for (const [route, html] of htmlByRoute) {
   const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;|’/g, "'").replace(/\s+/g, ' ');
   const hit = text.match(LACKS) || (html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '').match(LACKS);
