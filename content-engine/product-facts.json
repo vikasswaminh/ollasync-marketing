@@ -128,7 +128,7 @@
     },
     {
       "id": "F26",
-      "text": "Ollasync runs in the browser as a cloud service, and is also offered self-hosted for regulated industries (healthcare, legal, finance, government). Self-hosted works on a private network without internet; translation runs on the customer's own model or API account, and we can set it up.",
+      "text": "Ollasync runs in the browser as a cloud service, and is also offered self-hosted for regulated industries (healthcare, legal, finance, government). It can run offline on a private network; translation uses their own model or API.",
       "source": "operator confirmation 2026-11-06; private network and translation options 2026-12-27; /pricing/ FAQ (dedicated deployments); /blog/self-hosting-pillar/"
     },
     {
