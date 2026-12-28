@@ -66,6 +66,10 @@ test('only the release file names exist; other names and methods are a 404 witho
   for (const method of ['POST', 'PUT', 'DELETE']) assert.equal((await s.ask('/desktop.json', V4, method)).status, 404, method)
   assert.deepEqual(s.reads, [])
   assert.equal((await s.ask('/desktop/OllasyncStudio-0.9.3-portable.exe')).status, 200)
+  const mac = site('*', { 'desktop/OllasyncStudio-0.9.3-mac-arm64.dmg': 'dmg', 'desktop/other.dmg': 'x' })
+  const dmg = await mac.ask('/desktop/OllasyncStudio-0.9.3-mac-arm64.dmg')
+  assert.deepEqual([dmg.status, dmg.headers.get('content-type'), dmg.headers.get('content-disposition')], [200, 'application/x-apple-diskimage', 'attachment'])
+  assert.equal((await mac.ask('/desktop/other.dmg')).status, 404)
   assert.equal((await s.ask('/' + SETUP)).status, 404, 'a release name that was never uploaded')
 })
 

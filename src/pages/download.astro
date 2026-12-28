@@ -12,6 +12,8 @@ const description =
 
 // The apps are offered inside each region's dashboard, because each one opens only that region's service (owner,
 // 24 December 2026). No version, date or release notes here: those belong in the dashboard too (3 December 2026).
+// The one file offered here itself: the Mac app (owner, 28 December 2026). Windows stays in the dashboard.
+const macApp = 'https://www.ollasync.com/desktop/OllasyncStudio-0.9.26-mac-arm64.dmg';
 const reasons = [
   { icon: 'video', title: 'Its own window', body: 'Meetings open in their own window instead of one browser tab among many. Sign in once and you stay signed in.' },
   { icon: 'layers', title: 'Share your screen', body: 'Present to everyone in the meeting from the app, without hunting for the right browser tab.' },
@@ -42,6 +44,10 @@ const faq = [
     <div class="dl-actions" data-reveal>
       <a href={SITE.loginUrl} class="btn btn-primary">Log in to download</a>
       <a href={SITE.appUrl} class="btn btn-ghost">Create a free account</a>
+    </div>
+    <div class="dl-actions dl-mac" data-reveal>
+      <a href={macApp} class="btn btn-ghost">Download for Mac</a>
+      <span>For Macs with Apple silicon (M1 or later), macOS 13 or later</span>
     </div>
   </PageHero>
 
@@ -93,6 +99,7 @@ const faq = [
 
 <style>
   .dl-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .dl-mac { margin-top: 14px; align-items: center; }
   .pen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
   .steps { list-style: none; padding: 0; margin: 0; }
   .steps__n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; color: #fff; background: var(--blue); }
