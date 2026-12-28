@@ -1,7 +1,7 @@
 import { LANG_COUNT, LANGS_PER_SESSION, LANG_LIST_SENTENCE } from './languages';
 // Vertical landing pages. Content is honesty-bound: no "certified"/"compliant"
 // claims — we provide controls + a DPA as the compliance boundary.
-// 100% cloud SaaS; no self-host/air-gap. Crypto: optional per-meeting
+// Cloud SaaS, plus self-hosted for regulated industries (can run on a private network). Crypto: optional per-meeting
 // E2EE (media + chat, AES-GCM, key in the browser); docs = access-controlled, not E2EE;
 // do NOT claim standalone MLS "messaging".
 export interface UseCase {
