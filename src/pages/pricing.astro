@@ -1,5 +1,5 @@
 ---
-import { REGION, PRICE, IS_INDIA, money } from '../region';
+import { REGION, PRICE, IS_INDIA, OFFER, money } from '../region';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -12,7 +12,7 @@ const title = IS_INDIA ? 'Video Meeting Pricing in India — Live Translation' :
 const description =
   `Per-seat pricing for browser meetings with live translation, recordings and AI notes. Free for 50 people; Pro from ${PRICE.proYear} and Business from ${PRICE.businessYear} per seat a month billed annually.`;
 
-// Prices set by the product owner 2026-11-30: annual billing is ~30% off monthly (Business rounded to $13).
+// Prices set by the product owner: src/region.ts (global 2026-12-29).
 // Only what differs between plans is listed per tier; everything shared goes in the "every plan includes" row.
 const billed = (p: typeof REGION.pro) => `${money(p.yearTotal)} billed yearly · save ${money(p.saving)} a year`;
 const tiers = [
@@ -28,14 +28,16 @@ const tiers = [
     monthly: { price: PRICE.pro, unit: '/ seat · mo' },
     annual: { price: PRICE.proYear, unit: '/ seat · mo', was: PRICE.pro, note: billed(REGION.pro) },
     blurb: 'For people who meet every day.',
-    features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 100 people', '20 h translated voice a month', 'Cloud recording'],
+    offer: OFFER?.pro,
+    features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 100 people', '20 h translated voice a month', ...(IS_INDIA ? ['Cloud recording'] : [])],
   },
   {
     name: 'Business', tag: '',
     monthly: { price: PRICE.business, unit: '/ seat · mo' },
     annual: { price: PRICE.businessYear, unit: '/ seat · mo', was: PRICE.business, note: billed(REGION.business) },
     blurb: 'For teams that need control.',
-    features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 300 people', 'Unlimited translated voice', 'SSO (OIDC, Entra ID) and team admin'],
+    offer: OFFER?.business,
+    features: ['Unlimited meetings a month', 'Up to 8 hours per meeting', 'Up to 300 people', 'Unlimited translated voice', ...(IS_INDIA ? [] : ['Cloud recording, 10 GB per seat']), 'SSO (OIDC, Entra ID) and team admin'],
     sales: true,
   },
 ];
@@ -45,14 +47,16 @@ const included = [
   'Video up to 4K in the browser',
   'Screen sharing & whiteboard',
   'Local recording',
-  'AI notes after the meeting',
+  IS_INDIA ? 'AI notes after the meeting' : 'AI notes',
 ];
 
 const faq = [
   { q: 'Is there a free trial?', a: 'Every plan starts free. The Free plan stays free with no time limit; Pro and Business can be started free too, and you choose monthly or annual billing when you upgrade.' },
-  { q: 'How much does annual billing save?', a: `About 30%. Pro is ${PRICE.proYear} per seat a month billed annually (${money(REGION.pro.yearTotal)} a year) instead of ${PRICE.pro}, and Business is ${PRICE.businessYear} per seat a month (${money(REGION.business.yearTotal)} a year) instead of ${PRICE.business}.` },
+  { q: 'How much does annual billing save?', a: `${IS_INDIA ? 'About 30%' : '23% on Pro and 33% on Business'}. Pro is ${PRICE.proYear} per seat a month billed annually (${money(REGION.pro.yearTotal)} a year) instead of ${PRICE.pro}, and Business is ${PRICE.businessYear} per seat a month (${money(REGION.business.yearTotal)} a year) instead of ${PRICE.business}.` },
   { q: 'Do guests need a seat?', a: 'No. Seats are for the people who host meetings. Participants and guests join from a link in the browser at no cost.' },
-  { q: 'Are AI notes included?', a: 'Yes — AI transcripts, notes and action items are included on every plan. They are produced after the meeting from the recording; end-to-end-encrypted meetings are excluded by design.' },
+  { q: 'Are AI notes included?', a: IS_INDIA ? 'Yes — AI transcripts, notes and action items are included on every plan. They are produced after the meeting from the recording; end-to-end-encrypted meetings are excluded by design.'
+    : 'Yes, on every plan: a live notetaker writes them during the meeting. Notes made afterwards from a recording need cloud recording, which comes with Business. End-to-end-encrypted meetings are excluded by design.' },
+  ...(OFFER ? [{ q: 'How does the opening offer work?', a: `New Pro and Business subscriptions started by ${OFFER.until} are ${OFFER.percent}% off: the first 3 months on monthly billing, or the first year on annual billing. It is applied for you on the payment page, and the normal price follows after that.` }] : []),
   { q: 'Do you offer a dedicated deployment?', a: 'Yes — enterprises can run on dedicated / single-tenant cloud infrastructure with a DPA and a custom SLA. Tell us your scale and we’ll size it with you.' },
   { q: 'Can we run Ollasync on our own servers?', a: 'Yes, for regulated industries such as healthcare, legal, finance and government. Our team sets it up with yours, and it can run on a private network with no internet connection. Contact us for a quote.' },
 ];
@@ -83,15 +87,16 @@ const offerSchema = {
     crumbs={[{ label: 'Pricing' }]}
     title="Simple pricing that"
     titleAccent="starts at free"
-    lead="Every plan starts free. Pay yearly and save 30%."
+    lead={`Every plan starts free. Pay yearly and save ${REGION.annualSaving}.`}
     align="center"
   />
   <section class="section" style="padding-top:24px">
     <div class="container pricing" data-billing="annual">
       <div class="billing" role="group" aria-label="Billing period" data-reveal>
         <button type="button" class="billing__opt" data-set="monthly" aria-pressed="false">Monthly</button>
-        <button type="button" class="billing__opt" data-set="annual" aria-pressed="true">Annual <span class="billing__save">Save 30%</span></button>
+        <button type="button" class="billing__opt" data-set="annual" aria-pressed="true">Annual <span class="billing__save">Save {REGION.annualSaving}</span></button>
       </div>
+      {OFFER && <p class="offer" data-offer-end={OFFER.end} data-reveal><strong>{OFFER.percent}% off Pro and Business</strong> for your first 3 months, or your first year on annual billing. For subscriptions started by {OFFER.until}.</p>}
       <div class="tiers" data-reveal>
         {tiers.map((t) => (
           <div class={`tier ${t.tag ? 'tier--pop' : ''}`}>
@@ -106,6 +111,7 @@ const offerSchema = {
                     <span class="tier__amount">{p.price}</span><span class="tier__unit">{p.unit}</span>
                   </div>
                   <p class="tier__note">{'note' in p ? p.note : period === 'monthly' && t.name !== 'Free' ? 'Billed monthly' : ' '}</p>
+                  {'offer' in t && t.offer && OFFER && <p class="tier__offer" data-offer-end={OFFER.end}>{period === 'monthly' ? `${t.offer.month} a month for your first 3 months` : `${t.offer.year} for your first year`}</p>}
                 </div>
               );
             })}
@@ -131,6 +137,8 @@ const offerSchema = {
 </Base>
 
 <script>
+  // The opening offer goes away by itself when it ends.
+  document.querySelectorAll<HTMLElement>('[data-offer-end]').forEach((el) => { if (Date.now() > Date.parse(el.dataset.offerEnd!)) el.remove(); });
   // Monthly / annual toggle. Both prices are in the HTML; this only flips which one shows.
   const root = document.querySelector<HTMLElement>('.pricing');
   root?.querySelectorAll<HTMLButtonElement>('.billing__opt').forEach((btn) => {
@@ -160,6 +168,8 @@ const offerSchema = {
   .tier__amount { font-size: 38px; font-weight: 660; letter-spacing: -.03em; }
   .tier__unit { color: var(--muted); font-size: 14px; }
   .tier__note { font-size: 13px; color: var(--teal); font-weight: 600; min-height: 20px; margin-bottom: 8px; }
+  .tier__offer { font-size: 13.5px; font-weight: 700; color: var(--blue-dark); margin: -4px 0 10px; }
+  .offer { width: max-content; max-width: 100%; margin: -14px auto 30px; padding: 10px 18px; border-radius: var(--r-lg); background: var(--teal-050); color: var(--ink); font-size: 15px; text-align: center; }
   .tier__sales { font-size: 13px; text-align: center; min-height: 20px; margin-bottom: 14px; }
   .tier .check-list li { font-size: 14px; }
 

@@ -108,8 +108,8 @@
     },
     {
       "id": "F22",
-      "text": "Per seat a month: Free $0 (30-minute meetings, 50 people), Pro $5, Business $19; billed annually (30% off) Pro $3.50, Business $13. Pro and Business: unlimited meetings a month, up to 8 h each; Business adds SSO (OIDC, Entra ID). Guests need no seat. Translated voice a month: 4 h Free, 20 h Pro, unlimited Business.",
-      "source": "src/pages/pricing.astro tiers; Free limits, annual prices and Business self-serve set by the product owner 2026-11-30"
+      "text": "Per seat a month: Free $0 (30-minute meetings, 50 people), Pro $12.99, Business $29.99; billed annually Pro $9.99, Business $19.99. Pro and Business: unlimited meetings a month, up to 8 h each; Business adds cloud recording and SSO (OIDC, Entra ID); local recording is on every plan. Guests need no seat. Translated voice a month: 4 h Free, 20 h Pro, unlimited Business.",
+      "source": "src/pages/pricing.astro tiers; Free limits and Business self-serve set by the product owner 2026-11-30, prices and cloud recording on Business 2026-12-29"
     },
     {
       "id": "F23",

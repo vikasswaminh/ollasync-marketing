@@ -38,7 +38,7 @@ That model is obsolete.
 
 Modern global demand generation requires native, real-time localization built directly into the video pipeline—not layered on top of it through brittle middleware. While legacy video platforms monetize international growth through compounding add-ons, purpose-built platforms have rewritten the unit economics. 
 
-Ollasync, for example, is an online meeting platform that includes live translation in 19 languages, with no external plugins or third-party token packs. Live voice translation is included from $5 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)).
+Ollasync, for example, is an online meeting platform that includes live translation in 19 languages, with no external plugins or third-party token packs. Live voice translation is included from $12.99 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)).
 
 To understand how you're overpaying today, you have to look at the billing architecture Zoom doesn't advertise on its pricing page.
 
@@ -198,7 +198,7 @@ Here is the actual cost modeling for an enterprise running **four 60-minute glob
 
 | Line Item | Zoom + Third-Party Bot (e.g., Wordly/Kudo) | Zoom Translated Captions (Text Only) | Ollasync (19-Language Live Translation) |
 | :--- | :--- | :--- | :--- |
-| **Base Platform License** | Zoom Workplace Enterprise: ~$250/yr/host | Zoom Workplace Enterprise: ~$250/yr/host | Per seat: Pro $5 or Business $19 a month |
+| **Base Platform License** | Zoom Workplace Enterprise: ~$250/yr/host | Zoom Workplace Enterprise: ~$250/yr/host | Per seat: Pro $12.99 or Business $29.99 a month |
 | **Webinar 500 License** | $990/year | $990/year | Meetings of up to 300 people on Business |
 | **Translation Layer Cost** | ~$150/hour/stream × 10 langs = **$6,000/month** ($72,000/yr) | $5/host/mo add-on (Text-only, limited language pairs) | Included |
 | **Operational Labor** | ~3 hrs/event setting up external bots & channel routing | ~0.5 hrs/event verifying native text toggles | Choose a language in the meeting |
@@ -231,7 +231,7 @@ Instead of deploying synthetic "bot" attendees to siphon and re-encode audio, Ol
 
 1. **Fewer Hops:** Ollasync does the translation inside the meeting, so there are no third-party middleware APIs between the speaker and the listener.
 2. **True Multilingual Voice Synthesis:** Zoom’s internal add-on only outputs static captions. Ollasync delivers real-time voice translation across 19 languages, letting attendees listen to the session in their primary language instead of reading subtitles.
-3. **Clear Pricing:** Live voice translation is included in Ollasync's per-seat plans (Pro $5, Business $19 per seat a month), with no third-party per-minute audio routing.
+3. **Clear Pricing:** Live voice translation is included in Ollasync's per-seat plans (Pro $12.99, Business $29.99 per seat a month), with no third-party per-minute audio routing.
 4. **No "Bot Failure" Points:** Virtual interpretation bots frequently drop calls, hit Zoom API rate limits, or get booted by overzealous room security settings. With Ollasync, translation is built into the meeting, with no bot to drop.
 
 When you abandon disconnected **zoom translation add-ons** for a unified audio and translation engine, global webinars stop feeling like disjointed rebroadcasts. They operate the way live events should: instantaneous, stable, and cost-effective.# Chapter 4: The ROI Playbook—Escaping the Add-On Tax
@@ -261,7 +261,7 @@ Here is what the real math looks like over a 12-month period for a mid-market co
 
 | Cost Category | Zoom + Third-Party Add-Ons | Ollasync |
 | :--- | :--- | :--- |
-| **Core Webinar Licensing** | $3,400/yr (Zoom Webinars 1,000 seats) | Per seat: Pro $5 or Business $19 a month |
+| **Core Webinar Licensing** | $3,400/yr (Zoom Webinars 1,000 seats) | Per seat: Pro $12.99 or Business $29.99 a month |
 | **Translation Engine / Add-on** | $12,000–$28,000/yr (Third-party RSI / AI tokens) | Included (19 languages) |
 | **Integration & AV Ops Staff** | $9,600/yr (Setup, audio channel patching, monitoring) | Self-serve |
 | **Drop-off / Churn Risk** | High (Audio latency, mismatched caption sync) | Test with your own audience |
@@ -381,7 +381,7 @@ The fundamental flaw of the add-on approach is treating translation as a post-pr
 | **Language Support** | Pay-per-language tiers (often 6–10) | 19 languages included |
 | **Hardware Overhead** | Virtual audio cables / dual machines | Standard browser |
 | **Attendee Interface** | Split screens, secondary URLs, or complex channel toggling | Single interface; attendees choose their language |
-| **Total Cost Structure** | High base Zoom cost + variable add-on pricing + operator labor | Per-seat pricing: $0–$19 per seat a month |
+| **Total Cost Structure** | High base Zoom cost + variable add-on pricing + operator labor | Per-seat pricing: $0–$29.99 per seat a month |
 
 ### The Engineering Shift: Why Native Architecture Wins
 
@@ -409,7 +409,7 @@ While baseline add-on licenses start anywhere from $50 to $500 per month, the re
 Zoom natively offers live-translated captions (subtitles) on select premium business tiers, but its support for native, real-time *spoken audio translation* (synthetic voice dubbing) without human interpreters is non-existent. To achieve real-time speech-to-speech translation in Zoom, you must either hire professional simultaneous human interpreters or purchase and configure complex third-party AI audio translation add-ons.
 
 ### How is Ollasync priced compared with Zoom translation add-ons?
-Ollasync is an online meeting platform that builds speech translation into the meeting rather than relying on multi-vendor API chains. It delivers real-time translation across 19 languages, priced per seat: Free ($0), Pro ($5 per seat a month) and Business ($19 per seat a month).
+Ollasync is an online meeting platform that builds speech translation into the meeting rather than relying on multi-vendor API chains. It delivers real-time translation across 19 languages, priced per seat: Free ($0), Pro ($12.99 per seat a month) and Business ($29.99 per seat a month).
 
 ### What security risks do transcription and translation bots introduce?
 Third-party add-ons typically send raw, unencrypted room audio to external servers for processing. This creates compliance challenges under GDPR, SOC 2, and HIPAA. If your organization handles sensitive financial, healthcare, or proprietary product data, admitting an external bot into a private executive session violates enterprise data governance policies. With Ollasync, translation happens inside the meeting itself rather than through a separate bot, and a self-hosted option is available for regulated industries.

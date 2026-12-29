@@ -3,7 +3,8 @@
 // Accounts are separate: each site sends people to its own dashboard.
 declare const __SITE_REGION__: 'global' | 'in';
 
-const plan = (month: number, year: number) => ({ month, year, yearTotal: year * 12, saving: (month - year) * 12 });
+const cents = (n: number) => Math.round(n * 100) / 100;
+const plan = (month: number, year: number) => ({ month, year, yearTotal: cents(year * 12), saving: cents((month - year) * 12) });
 
 export const REGIONS = {
   global: {
@@ -14,8 +15,11 @@ export const REGIONS = {
     currency: 'USD',
     symbol: '$',
     numberLocale: 'en-US',
-    pro: plan(5, 3.5),
-    business: plan(19, 13),
+    pro: plan(12.99, 9.99),
+    business: plan(29.99, 19.99),
+    annualSaving: 'up to 33%',
+    // The plan that includes cloud recording on this site's dashboard.
+    cloudPlan: 'Business',
   },
   in: {
     url: 'https://in.ollasync.com',
@@ -25,9 +29,10 @@ export const REGIONS = {
     currency: 'INR',
     symbol: '₹',
     numberLocale: 'en-IN',
-    // The USD prices at 92.85 (23 December 2026), rounded to a nearby price ending in 9.
     pro: plan(469, 329),
     business: plan(1769, 1209),
+    annualSaving: '30%',
+    cloudPlan: 'Pro',
   },
 };
 
@@ -36,7 +41,7 @@ export const REGION = REGIONS[REGION_KEY];
 export const IS_INDIA = REGION_KEY === 'in';
 export const OTHER_REGION = IS_INDIA ? REGIONS.global : REGIONS.in;
 
-/** 5 → "$5", 3.5 → "$3.50", 1769 → "₹1,769" */
+/** 5 → "$5", 9.99 → "$9.99", 1769 → "₹1,769" */
 export const money = (n: number) =>
   REGION.symbol + n.toLocaleString(REGION.numberLocale, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 
@@ -47,4 +52,12 @@ export const PRICE = {
   proYear: money(REGION.pro.year),
   business: money(REGION.business.month),
   businessYear: money(REGION.business.year),
+};
+
+/** The opening offer of the global site: half price, given by itself on the payment page to subscriptions started before `end`. */
+const END = '2027-02-01T07:59:59Z';
+export const OFFER = IS_INDIA || Date.now() > Date.parse(END) ? null : {
+  percent: 50, end: END, until: '31 January 2027',
+  pro: { month: money(6.5), year: money(59.94) },
+  business: { month: money(15), year: money(119.94) },
 };

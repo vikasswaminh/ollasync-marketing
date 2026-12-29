@@ -56,7 +56,7 @@ The matrix below provides an empirical baseline to compare Zoom, Webex, Microsof
 | **Meeting Paradigm** | Real-time synchronous video, persistent team channels | Real-time synchronous video, webinars, team chat | Real-time synchronous video, SIP calling, enterprise boards | Real-time video meetings with screen sharing, whiteboard and breakout rooms |
 | **Security & Compliance Tier** | Microsoft Purview, SOC 2, HIPAA, FedRAMP Moderate | SOC 2 Type II, HIPAA, ISO 27001, FedRAMP Moderate | FedRAMP High, Zero-Trust E2EE, FIPS 140-2, HIPAA | Optional per-meeting end-to-end encryption; no certifications held |
 | **User Experience Friction** | Moderate-to-High (Resource intensive, complex navigation) | Low (Industry standard for intuitive single-click joining) | Moderate (Hardware-optimized, dense configuration options) | Low (used in the browser) |
-| **Standard Enterprise Pricing** | Included in M365 ($6.00–$22.00+/user/mo) or Standalone | $13.32–$21.99/user/mo (Enterprise custom quotes) | $14.50–$25.00+/user/mo (Enterprise agreements) | Free $0; Pro $5; Business $19 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)) |
+| **Standard Enterprise Pricing** | Included in M365 ($6.00–$22.00+/user/mo) or Standalone | $13.32–$21.99/user/mo (Enterprise custom quotes) | $14.50–$25.00+/user/mo (Enterprise agreements) | Free $0; Pro $12.99; Business $29.99 per seat a month ([see how translation pricing compares](/vs/#translation-pricing)) |
 
 ---
 
@@ -166,7 +166,7 @@ This chapter provides a technical, architectural, and financial comparison of th
 | **Post-Meeting Automation** | Static text summary via AI Companion | Text summary via Copilot (requires M365 license) | AI summary + Webex Assistant action items | AI meeting notes, transcripts and action items; recordings |
 | **Data Privacy & AI Training** | Opt-in policy (historical telemetry friction) | Tenant-isolated; inherits Azure compliance tier | Strict enterprise compliance (Zero public LLM training) | Optional per-meeting end-to-end encryption (cannot be recorded, transcribed or summarised); self-hosted option |
 | **Ecosystem Dependency** | Standalone; relies on marketplace plugins | Deep lock-in to Microsoft 365 / Azure | Deep lock-in to Cisco Networking & Room Hardware | Used in the browser |
-| **Base Enterprise Pricing (PUPM)** | $19.99 (Business Plus) | $12.50 (E3 base) + add-ons | $25.00 (Enterprise Suite) | Free $0; Pro $5; Business $19 per seat a month |
+| **Base Enterprise Pricing (PUPM)** | $19.99 (Business Plus) | $12.50 (E3 base) + add-ons | $25.00 (Enterprise Suite) | Free $0; Pro $12.99; Business $29.99 per seat a month |
 | **True AI Cost per User (PUPM)** | Included (Basic) / Add-ons for custom models | +$30.00 (Microsoft 365 Copilot) | +$30.00 (Webex AI Assistant Enterprise) | Translated voice: 4 h/month on Free, 20 h on Pro, unlimited on Business |
 
 ---
@@ -267,7 +267,7 @@ Zoom Workplace (Ent. + Storage) ████████████████
 1. **Microsoft Teams:** $42/user/month (E5 Base) + $30/user/month (Copilot) = **$72/user/month ($864/year per seat)**.
 2. **Cisco Webex:** $25/user/month (Enterprise) + $30/user/month (AI Suite) = **$55/user/month ($660/year per seat)**.
 3. **Zoom Workplace:** $19.99/user/month + Cloud Storage/Phone Add-ons = **~$30–$40/user/month ($360–$480/year per seat)**.
-4. **Ollasync:** Priced per seat: Free $0, Pro $5 and Business $19 per seat a month. Guests and learners join without a paid seat.
+4. **Ollasync:** Priced per seat: Free $0, Pro $12.99 and Business $29.99 per seat a month. Guests and learners join without a paid seat.
 
 ---
 
@@ -456,7 +456,7 @@ To systematically **compare Zoom, Webex, and Microsoft Teams** alongside Ollasyn
 | **System Resource Impact** | Very High (Electron Bloat) | Moderate to High | High (Hardware Drivers) | **Used in the browser** |
 | **AI Workflows** | Paid Add-on (Copilot) | Tiered Companion | Webex Assistant (Tiered) | **Live translation and AI meeting notes** |
 | **Meeting Setup Friction** | High for external guests | Moderate (Client prompts) | Moderate (Plugin checks) | **Join in the browser; guests join without a paid seat** |
-| **Total Cost of Ownership** | High (Bundling traps) | High (Sprawling add-ons) | High (Licensing + Hardware) | **Free $0; Pro $5; Business $19 per seat a month** |
+| **Total Cost of Ownership** | High (Bundling traps) | High (Sprawling add-ons) | High (Licensing + Hardware) | **Free $0; Pro $12.99; Business $29.99 per seat a month** |
 | **Developer Extensibility** | Complex Graph API | REST / Webhook Limits | RoomOS / Legacy SDKs | **Not specified** |
 | **End-to-End Encryption** | Configurable / Conditional | Available (Select plans) | Enterprise-grade | **Optional per-meeting E2EE** |
 
@@ -471,7 +471,7 @@ Legacy Cost Creep:
 Base License + AI Add-on ($20-30/user) + Cloud Storage + Webinar Add-on + External Dialing = $60+/user/month
 
 Ollasync:
-Free $0, Pro $5, Business $19 per seat a month, with live voice translation included (4 h/month Free, 20 h Pro, unlimited Business)
+Free $0, Pro $12.99, Business $29.99 per seat a month, with live voice translation included (4 h/month Free, 20 h Pro, unlimited Business)
 ```
 
 Ollasync is priced per seat, and guests and learners join without a paid seat.
