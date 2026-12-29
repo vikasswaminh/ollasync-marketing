@@ -1,4 +1,4 @@
-import { PRICE } from '../region';
+import { PRICE, REGION } from '../region';
 import { LANG_COUNT, LANGS_PER_SESSION, LANG_LIST_SENTENCE } from './languages';
 // Product feature pages. Claims are whitepaper-accurate (cloud SaaS; a self-hosted option exists for regulated industries):
 //  - meeting media = encrypted in transit (DTLS-SRTP); OPT-IN per-meeting end-to-end encryption (NOT default)
