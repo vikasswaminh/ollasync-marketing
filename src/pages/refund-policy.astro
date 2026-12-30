@@ -1,0 +1,29 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../consts';
+---
+<LegalLayout
+  title="Refund & Cancellation Policy"
+  description="How to cancel an Ollasync plan, when you can get a full refund, and how to ask for one."
+  updated="30 December 2026"
+  crumb="Refunds"
+>
+  <p>This policy covers paid Ollasync plans bought online. Ollasync is provided by {SITE.legalName}.</p>
+
+  <h2>Cancel any time</h2>
+  <p>The workspace owner can cancel in the dashboard, under Settings → Billing. Your plan stays active until the end of the time you have paid for. After that you are not charged again, and the workspace moves to the Free plan.</p>
+
+  <h2>Full refund within 7 days</h2>
+  <p>If Ollasync is not right for you, ask within 7 days of your first payment and we refund that payment in full. This applies to monthly and yearly plans. The paid plan ends when the refund is made, and the workspace moves to the Free plan.</p>
+  <p>After those 7 days, and for renewals, payments already made are not refunded, except where the law requires it.</p>
+
+  <h2>How to ask for a refund</h2>
+  <p>Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> from the workspace owner’s email address and tell us the name of the workspace. You do not need to give a reason.</p>
+  <p>The money goes back to the payment method you used. Your bank may need several working days to show it.</p>
+
+  <h2>Orders by agreement</h2>
+  <p>If you have a signed order or agreement with us, its cancellation and refund terms apply instead of this page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. See also our <a href="/terms">Terms of Service</a> and <a href="/pricing">pricing</a>.</p>
+</LegalLayout>

@@ -33,7 +33,7 @@ const { otherSiteURL } = Astro.props;
       ))}
     </div>
     <div class="footer__bottom">
-      <span>© {new Date().getFullYear()} {SITE.name}. Meetings with live translation and AI notes.</span>
+      <span>© {new Date().getFullYear()} {SITE.name}. Operated by {SITE.legalName}.</span>
       <span style="font-size:13px">Region: <strong>{REGION.label}</strong> · <a href={otherSiteURL} style="text-decoration:underline">{OTHER_REGION.label}</a></span>
     </div>
   </div>

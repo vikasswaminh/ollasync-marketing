@@ -8,6 +8,8 @@ export const SITE = {
   domain: 'ollasync.com',
   // This build's own host (see region.ts). Drives canonicals/OG/schema.
   url: REGION.url,
+  // The company behind the service, as registered. Shown in the footer, terms, contact and refund policy.
+  legalName: 'VICTOR CHASEX PRIVATE LIMITED',
   appUrl: REGION.appUrl,
   // Accounts made before the split live on the India dashboard, so the global site asks which one to open.
   loginUrl: IS_INDIA ? REGION.appUrl : '/login/',
@@ -77,6 +79,7 @@ export const FOOTER: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
+      { label: 'Refunds', href: '/refund-policy' },
       { label: 'DPA', href: '/dpa' },
       // 'Open-source licenses' (/licenses) is deliberately unlinked. The page still builds and is
       // still reachable at its URL, but it is the ONE page exempted from scripts/mkt_no_leak.sh —
